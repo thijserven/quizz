@@ -1,9 +1,10 @@
 import { ListChecks, type LucideIcon, Timer, Trophy } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
-import { IntegerInput, Textarea } from '@/components/Input';
+import { IntegerInput } from '@/components/Input';
 import { MediaPicker } from '@/components/MediaPicker';
 import { QuestionImage } from '@/components/QuestionImage';
 import { QuestionMedia } from '@/components/QuestionMedia';
+import { RichTextEditor } from '@/components/RichTextEditor';
 import { TagInput } from '@/components/TagInput';
 import { Button } from '@/components/ui/button';
 import { hasQuestionImage, isSlideType } from '@/helpers';
@@ -171,13 +172,10 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
       {/* Explanation */}
       {!isSlide && (
         <section>
-          <Textarea
-            noMargin
-            label="Explanation (shown after timer)"
-            rows={3}
-            className="resize-y"
+          <p className="mb-2 text-sm font-medium">Explanation (shown after timer)</p>
+          <RichTextEditor
             value={q.explanation ?? ''}
-            onChange={(e) => onChange('explanation', e.target.value || undefined)}
+            onChange={(v) => onChange('explanation', v || undefined)}
             placeholder="Why is this the answer?"
           />
           {hasExpImage && (

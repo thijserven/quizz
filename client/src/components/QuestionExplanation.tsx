@@ -1,6 +1,7 @@
 import { Lightbulb } from 'lucide-react';
 import { QuestionImage } from '@/components/QuestionImage';
 import { QuestionMedia } from '@/components/QuestionMedia';
+import { RichText } from '@/components/RichText';
 import { hasQuestionImage, hasText } from '@/helpers';
 
 interface Props {
@@ -29,7 +30,10 @@ export function QuestionExplanation({
         Explanation
       </p>
       {hasText(explanation) && (
-        <p className="text-[1.2rem] font-medium leading-relaxed text-foreground">{explanation}</p>
+        <RichText
+          html={explanation}
+          className="text-[1.2rem] font-medium leading-relaxed text-foreground"
+        />
       )}
       {hasImage && (
         <QuestionImage

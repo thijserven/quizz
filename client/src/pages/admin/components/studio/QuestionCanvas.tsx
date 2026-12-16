@@ -1,8 +1,9 @@
 import { Check, GripVertical, ImageIcon, Plus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { MapPicker } from '@/components/GeoMap';
-import { Input, IntegerInput, Textarea } from '@/components/Input';
+import { Input, IntegerInput } from '@/components/Input';
 import { MediaPicker } from '@/components/MediaPicker';
+import { RichTextEditor } from '@/components/RichTextEditor';
 import { Button } from '@/components/ui/button';
 import { countBlanks, isImageUrl, optionLetter, quadColor, quadIcon } from '@/helpers';
 import { usePointerReorder } from '@/hooks/usePointerReorder';
@@ -51,13 +52,10 @@ export function QuestionCanvas({ q, ops, onChange }: Props) {
               allow={['image', 'gif']}
               label="Add an image to this slide (optional)"
             />
-            <Textarea
-              noMargin
-              label="Body text (optional)"
-              rows={4}
-              className="resize-y"
+            <p className="mb-2 text-sm font-medium">Body text (optional)</p>
+            <RichTextEditor
               value={q.explanation ?? ''}
-              onChange={(e) => onChange('explanation', e.target.value || undefined)}
+              onChange={(v) => onChange('explanation', v || undefined)}
               placeholder="What are the next questions about?"
             />
           </>

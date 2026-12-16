@@ -1467,3 +1467,57 @@
   height: clamp(28px, 2.6vw, 48px);
   font-size: clamp(20px, 2.2vw, 36px);
 }
+
+/* Rich text (body / explanation) — shared by editor and player render */
+.rich-text > * + * {
+  margin-top: 0.5em;
+}
+.rich-text h1 {
+  font-size: 1.6em;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.rich-text h2 {
+  font-size: 1.35em;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.rich-text h3 {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.rich-text ul,
+.rich-text ol {
+  padding-left: 1.4em;
+  text-align: left;
+}
+.rich-text ul {
+  list-style: disc;
+}
+.rich-text ol {
+  list-style: decimal;
+}
+.rich-text blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 0.8em;
+  text-align: left;
+}
+.rich-text a {
+  text-decoration: underline;
+}
+.rich-text mark {
+  color: inherit;
+  border-radius: 0.2em;
+  padding: 0 0.15em;
+}
+.rich-text p:empty::after,
+.rich-text p > br:only-child {
+  content: "";
+}
+.rich-text p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted-foreground);
+}

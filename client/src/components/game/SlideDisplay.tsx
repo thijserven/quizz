@@ -1,6 +1,7 @@
 import { LeaderboardList } from '@/components/game/LeaderboardList';
 import { QuestionImage } from '@/components/QuestionImage';
 import { QuestionText } from '@/components/QuestionText';
+import { RichText } from '@/components/RichText';
 import { hasQuestionImage } from '@/helpers';
 import type { SlidePayload } from '@/types';
 
@@ -41,12 +42,11 @@ export function SlideDisplay({ slide, stage, playerId }: Props) {
       )}
 
       {slide.body && (
-        <p
-          className="w-full whitespace-pre-line text-muted-foreground"
+        <RichText
+          html={slide.body}
+          className="w-full text-muted-foreground"
           style={{ fontSize: stage ? 'clamp(1.3rem, 2.4vw, 2.4rem)' : '1.1rem' }}
-        >
-          {slide.body}
-        </p>
+        />
       )}
 
       {standings &&
