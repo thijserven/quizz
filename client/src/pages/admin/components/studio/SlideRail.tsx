@@ -1,4 +1,5 @@
-import { GripVertical, Plus, X } from 'lucide-react';
+import { Copy, GripVertical, MoreHorizontal, Plus, Trash2 } from 'lucide-react';
+import { DropdownMenu } from 'radix-ui';
 import type { QuestionWithKey } from '@/helpers';
 import { isSlideType, quadColor } from '@/helpers';
 import { usePointerReorder } from '@/hooks/usePointerReorder';
@@ -11,6 +12,7 @@ interface Props {
   onSelect: (i: number) => void;
   onAdd: () => void;
   onRemove: (i: number) => void;
+  onDuplicate: (i: number) => void;
   /** Move a slide from one position to another (drag handle / arrow keys). */
   onMove?: (from: number, to: number) => void;
   /** Vertical sidebar (desktop) or horizontal strip (mobile). */
@@ -24,6 +26,7 @@ export function SlideRail({
   onSelect,
   onAdd,
   onRemove,
+  onDuplicate,
   onMove,
   layout = 'vertical',
   className,
@@ -127,22 +130,45 @@ export function SlideRail({
                   <GripVertical className="size-3.5" />
                 </button>
               )}
-              {questions.length > 1 && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onRemove(i);
-                  }}
-                  title="Delete slide"
-                  className={cn(
-                    'absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-white',
-                    horizontal ? 'opacity-100' : 'hidden group-hover:flex',
-                  )}
-                >
-                  <X className="size-3" />
-                </button>
-              )}
+              <DropdownMenu.Root>
+                <DropdownMenu.Trigger asChild>
+                  <button
+                    type="button"
+                    aria-label={`Slide ${i + 1} actions`}
+                    title="Slide actions"
+                    className={cn(
+                      'absolute -right-1.5 -top-1.5 h-5 w-5 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-sm',
+                      horizontal
+                        ? 'flex'
+                        : 'hidden group-focus-within:flex group-hover:flex data-[state=open]:flex',
+                    )}
+                  >
+                    <MoreHorizontal className="size-3" />
+                  </button>
+                </DropdownMenu.Trigger>
+                <DropdownMenu.Portal>
+                  <DropdownMenu.Content
+                    align="end"
+                    sideOffset={4}
+                    className="z-50 min-w-32 rounded-lg border border-border bg-popover p-1 text-sm text-popover-foreground shadow-md"
+                  >
+                    <DropdownMenu.Item
+                      onSelect={() => onDuplicate(i)}
+                      className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 outline-none data-highlighted:bg-muted"
+                    >
+                      <Copy className="size-3.5" /> Duplicate
+                    </DropdownMenu.Item>
+                    {questions.length > 1 && (
+                      <DropdownMenu.Item
+                        onSelect={() => onRemove(i)}
+                        className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-destructive outline-none data-highlighted:bg-destructive/10"
+                      >
+                        <Trash2 className="size-3.5" /> Delete
+                      </DropdownMenu.Item>
+                    )}
+                  </DropdownMenu.Content>
+                </DropdownMenu.Portal>
+              </DropdownMenu.Root>
             </div>
           );
         })}

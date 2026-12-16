@@ -207,6 +207,13 @@ export function QuizStudio({
     setActive((a) => Math.max(0, Math.min(a, questions.length - 2)));
   }
 
+  function duplicateSlide(i: number) {
+    // Deep clone (options/blanks are nested arrays); withKey gives the copy a fresh key.
+    const copy = withKey(structuredClone(questions[i]));
+    setQuestions((prev) => [...prev.slice(0, i + 1), copy, ...prev.slice(i + 1)]);
+    setActive(i + 1);
+  }
+
   function handleSave() {
     const prepared = questions.map((q) => ({
       ...stripTrailingEmptyOptions(normalizeQuestion(q)),
@@ -355,6 +362,7 @@ export function QuizStudio({
           onSelect={setActive}
           onAdd={addSlide}
           onRemove={removeSlide}
+          onDuplicate={duplicateSlide}
         />
 
         <SlideRail
@@ -364,6 +372,7 @@ export function QuizStudio({
           onSelect={setActive}
           onAdd={addSlide}
           onRemove={removeSlide}
+          onDuplicate={duplicateSlide}
           onMove={moveSlide}
         />
 
