@@ -1,13 +1,26 @@
 import { Lightbulb } from 'lucide-react';
-import { hasText } from '@/helpers';
+import { QuestionImage } from '@/components/QuestionImage';
+import { QuestionMedia } from '@/components/QuestionMedia';
+import { hasQuestionImage, hasText } from '@/helpers';
 
 interface Props {
   explanation?: string;
+  explanationImageUrl?: string;
+  explanationMediaUrl?: string;
+  explanationMediaType?: 'audio' | 'video';
   className?: string;
 }
 
-export function QuestionExplanation({ explanation, className }: Props) {
-  if (!hasText(explanation)) return null;
+export function QuestionExplanation({
+  explanation,
+  explanationImageUrl,
+  explanationMediaUrl,
+  explanationMediaType,
+  className,
+}: Props) {
+  const hasImage = hasQuestionImage(explanationImageUrl);
+  const hasMedia = !!explanationMediaType && !!explanationMediaUrl;
+  if (!hasText(explanation) && !hasImage && !hasMedia) return null;
 
   return (
     <div className={className ?? 'mt-6 rounded-2xl border zync-gs px-6 py-5'}>
@@ -15,7 +28,19 @@ export function QuestionExplanation({ explanation, className }: Props) {
         <Lightbulb aria-hidden className="size-4" />
         Explanation
       </p>
-      <p className="text-[1.2rem] font-medium leading-relaxed text-foreground">{explanation}</p>
+      {hasText(explanation) && (
+        <p className="text-[1.2rem] font-medium leading-relaxed text-foreground">{explanation}</p>
+      )}
+      {hasImage && (
+        <QuestionImage
+          src={explanationImageUrl}
+          alt="Explanation"
+          className="mx-auto mt-3 max-h-[320px] max-w-full rounded-xl object-contain"
+        />
+      )}
+      {hasMedia && (
+        <QuestionMedia url={explanationMediaUrl} kind={explanationMediaType} className="mt-3" />
+      )}
     </div>
   );
 }

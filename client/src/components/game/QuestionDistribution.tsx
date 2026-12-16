@@ -170,7 +170,7 @@ export function QuestionDistribution({
         })}
       </div>
 
-      <QuestionExplanation explanation={results.explanation} />
+      <QuestionExplanation {...results} />
     </>
   );
 }

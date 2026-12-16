@@ -318,6 +318,9 @@ export function mapDbQuestionToImport(q: {
   time_sec: number;
   image_url?: string | null;
   explanation?: string | null;
+  explanation_image_url?: string | null;
+  explanation_media_url?: string | null;
+  explanation_media_type?: 'audio' | 'video' | null;
   range_min?: number | null;
   range_max?: number | null;
   question_type?: QuestionType;
@@ -338,6 +341,9 @@ export function mapDbQuestionToImport(q: {
     timeSec: q.time_sec,
     imageUrl: q.image_url ?? undefined,
     explanation: q.explanation ?? undefined,
+    explanationImageUrl: q.explanation_image_url ?? undefined,
+    explanationMediaUrl: q.explanation_media_url ?? undefined,
+    explanationMediaType: q.explanation_media_type ?? undefined,
     rangeMin: q.range_min ?? undefined,
     rangeMax: q.range_max ?? undefined,
     questionType: q.question_type ?? 'multiple_choice',

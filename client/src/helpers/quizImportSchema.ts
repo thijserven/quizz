@@ -279,6 +279,20 @@ const QUIZ_IMPORT_SCHEMA_OBJECT = {
           type: 'string',
           description: 'Shown on the results screen after reveal; title_slide: the body text',
         },
+        explanationImageUrl: {
+          type: 'string',
+          description:
+            'Image/GIF URL shown with the explanation (ignored if explanationMediaUrl set)',
+        },
+        explanationMediaUrl: {
+          type: 'string',
+          description: 'YouTube URL shown with the explanation (supports ?t=SECONDS start offset)',
+        },
+        explanationMediaType: {
+          type: 'string',
+          enum: ['audio', 'video'],
+          description: 'audio: sound only; video: embedded player',
+        },
         rangeMin: { type: 'number', description: 'closest_to slider minimum' },
         rangeMax: { type: 'number', description: 'closest_to slider maximum' },
         mediaUrl: {
@@ -390,8 +404,7 @@ export function parseQuizImportJson(
 }
 
 export type ParsedQuizTranslation =
-  | { ok: true; payload: QuizTranslationPayload }
-  | { ok: false; error: string };
+  { ok: true; payload: QuizTranslationPayload } | { ok: false; error: string };
 
 /**
  * Parse and validate a pasted translation JSON before uploading it against an

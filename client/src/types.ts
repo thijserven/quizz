@@ -66,6 +66,9 @@ export interface Question {
   order_index: number;
   image_url?: string;
   explanation?: string;
+  explanation_image_url?: string;
+  explanation_media_url?: string;
+  explanation_media_type?: 'audio' | 'video';
   range_min?: number;
   range_max?: number;
   question_type: QuestionType;
@@ -142,6 +145,9 @@ export interface QuestionPayload {
   readRemaining?: number;
   imageUrl?: string;
   explanation?: string;
+  explanationImageUrl?: string;
+  explanationMediaUrl?: string;
+  explanationMediaType?: 'audio' | 'video';
   questionType: QuestionType;
   correctAnswer?: string;
   rangeMin?: number;
@@ -186,6 +192,9 @@ export interface QuestionResults {
   /** Per-option vote counts (option-based question types only) */
   answerDistribution?: number[];
   explanation?: string;
+  explanationImageUrl?: string;
+  explanationMediaUrl?: string;
+  explanationMediaType?: 'audio' | 'video';
   rangeMin?: number;
   rangeMax?: number;
   closestRanking?: LeaderboardEntry[];
@@ -212,6 +221,9 @@ export type AnswerKey = Pick<
   | 'rangeMin'
   | 'rangeMax'
   | 'explanation'
+  | 'explanationImageUrl'
+  | 'explanationMediaUrl'
+  | 'explanationMediaType'
 >;
 
 /** Lobby/host view of a connected player. */
@@ -266,6 +278,9 @@ export interface ImportQuestion {
   timeSec?: number;
   imageUrl?: string;
   explanation?: string;
+  explanationImageUrl?: string;
+  explanationMediaUrl?: string;
+  explanationMediaType?: 'audio' | 'video';
   rangeMin?: number;
   rangeMax?: number;
   questionType?: QuestionType;

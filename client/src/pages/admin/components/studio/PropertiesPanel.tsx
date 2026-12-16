@@ -1,8 +1,12 @@
 import { ListChecks, type LucideIcon, Timer, Trophy } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { IntegerInput, Textarea } from '@/components/Input';
+import { MediaPicker } from '@/components/MediaPicker';
+import { QuestionImage } from '@/components/QuestionImage';
+import { QuestionMedia } from '@/components/QuestionMedia';
 import { TagInput } from '@/components/TagInput';
-import { isSlideType } from '@/helpers';
+import { Button } from '@/components/ui/button';
+import { hasQuestionImage, isSlideType } from '@/helpers';
 import { cn } from '@/lib/utils';
 import type { ImportQuestion } from '@/types';
 import type { questionOps } from './questionOps';
@@ -43,6 +47,9 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
   const { type } = ops;
   const supportsMulti = type === 'multiple_choice' || type === 'multi_select';
   const isSlide = isSlideType(type);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const hasExpImage = hasQuestionImage(q.explanationImageUrl);
+  const hasExpMedia = !!q.explanationMediaType && !!q.explanationMediaUrl;
 
   return (
     <div className="flex flex-col gap-6 p-4">
@@ -172,6 +179,41 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
             value={q.explanation ?? ''}
             onChange={(e) => onChange('explanation', e.target.value || undefined)}
             placeholder="Why is this the answer?"
+          />
+          {hasExpImage && (
+            <QuestionImage
+              src={q.explanationImageUrl}
+              alt="Explanation"
+              className="mt-2 max-h-40 w-full rounded-lg object-contain"
+            />
+          )}
+          {hasExpMedia && (
+            <QuestionMedia
+              url={q.explanationMediaUrl}
+              kind={q.explanationMediaType}
+              autoPlay={false}
+              className="mt-2"
+            />
+          )}
+          <div className="mt-2 flex gap-2">
+            <Button type="button" size="sm" variant="secondary" onClick={() => setPickerOpen(true)}>
+              {hasExpImage || hasExpMedia ? 'Replace media' : 'Add image, video or audio'}
+            </Button>
+            {(hasExpImage || hasExpMedia) && (
+              <Button
+                type="button"
+                size="sm"
+                variant="destructive"
+                onClick={() => ops.clearExplanationMedia()}
+              >
+                Remove
+              </Button>
+            )}
+          </div>
+          <MediaPicker
+            open={pickerOpen}
+            onClose={() => setPickerOpen(false)}
+            onPick={(m) => ops.setExplanationMedia(m.kind, m.url)}
           />
         </section>
       )}

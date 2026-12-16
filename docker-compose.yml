@@ -1,10 +1,11 @@
 services:
   app:
     image: ghcr.io/lawndlwd/quizz:latest
+    platform: linux/amd64
     restart: unless-stopped
     ports:
       # APP_BIND=127.0.0.1 keeps the app reachable only through a reverse proxy.
-      - "${APP_BIND:-0.0.0.0}:${APP_PORT:-3000}:3000"
+      - '${APP_BIND:-0.0.0.0}:${APP_PORT:-3000}:3000'
     environment:
       - DATA_DIR=/data
       # Set these in a .env file next to this compose file. No insecure defaults:
@@ -20,6 +21,7 @@ services:
     volumes:
       - ./data:/data
       - ./avatars:/data/avatars
+      - ./media:/data/media
 
   # Optional HTTPS for a server dedicated to Quizz. Start with: --profile caddy
   # Skip it if the server already has a reverse proxy.
@@ -31,8 +33,8 @@ services:
     depends_on:
       - app
     ports:
-      - "80:80"
-      - "443:443"
+      - '80:80'
+      - '443:443'
     environment:
       # Passed only when set: without it, Caddy serves plain HTTP on port 80.
       - DOMAIN

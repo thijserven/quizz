@@ -21,6 +21,9 @@ interface Props {
     | 'rangeMin'
     | 'rangeMax'
     | 'explanation'
+    | 'explanationImageUrl'
+    | 'explanationMediaUrl'
+    | 'explanationMediaType'
   >;
   /** Player view: highlight chosen vs correct options */
   myChosenIndex?: number | null;
@@ -163,7 +166,7 @@ export function QuestionReveal({
           })}
         </div>
       )}
-      <QuestionExplanation explanation={results.explanation} />
+      <QuestionExplanation {...results} />
     </>
   );
 }

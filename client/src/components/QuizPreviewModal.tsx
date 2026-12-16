@@ -169,6 +169,9 @@ export function QuizPreviewModal({ title, questions, onClose }: Props) {
     | 'rangeMin'
     | 'rangeMax'
     | 'explanation'
+    | 'explanationImageUrl'
+    | 'explanationMediaUrl'
+    | 'explanationMediaType'
   > = {
     questionType: type,
     options: q.options ?? [],
@@ -186,6 +189,9 @@ export function QuizPreviewModal({ title, questions, onClose }: Props) {
     rangeMin: q.rangeMin,
     rangeMax: q.rangeMax,
     explanation: q.explanation,
+    explanationImageUrl: q.explanationImageUrl,
+    explanationMediaUrl: q.explanationMediaUrl,
+    explanationMediaType: q.explanationMediaType,
   };
 
   const showImage = hasQuestionImage(q.imageUrl);

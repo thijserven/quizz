@@ -26,14 +26,7 @@ import { ResultsScreen } from './components/ResultsScreen';
 import { WaitingScreen } from './components/WaitingScreen';
 
 type Phase =
-  | 'waiting'
-  | 'countdown'
-  | 'question'
-  | 'answered'
-  | 'results'
-  | 'slide'
-  | 'podium'
-  | 'ended';
+  'waiting' | 'countdown' | 'question' | 'answered' | 'results' | 'slide' | 'podium' | 'ended';
 
 export default function Game() {
   const { sessionId } = useParams<{ sessionId: string }>();

@@ -1,11 +1,5 @@
 export type SoundName =
-  | 'tick'
-  | 'blip'
-  | 'correct'
-  | 'wrong'
-  | 'drumroll'
-  | 'fanfare'
-  | 'heartbeat';
+  'tick' | 'blip' | 'correct' | 'wrong' | 'drumroll' | 'fanfare' | 'heartbeat';
 
 const MUTE_KEY = 'quizz:muted';
 

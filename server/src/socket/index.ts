@@ -1708,6 +1708,9 @@ function buildAnswerReveal(q: DbQuestion, answerSeed: number) {
     geo: isGeo ? (parseLatLng(q.geo) ?? undefined) : undefined,
     imageUrl: isGeo ? normalizeImageUrl(q.image_url) : undefined,
     explanation: q.explanation?.trim() || undefined,
+    explanationImageUrl: normalizeImageUrl(q.explanation_image_url),
+    explanationMediaUrl: q.explanation_media_url ?? undefined,
+    explanationMediaType: (q.explanation_media_type as 'audio' | 'video' | null) ?? undefined,
     rangeMin: isClosestTo ? (q.range_min ?? undefined) : undefined,
     rangeMax: isClosestTo ? (q.range_max ?? undefined) : undefined,
   };

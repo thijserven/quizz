@@ -8,9 +8,11 @@ export default defineConfig({
     },
     server: {
         port: 5173,
+        host: true,
         proxy: {
             '/api': { target: 'http://localhost:3000', changeOrigin: true },
             '/avatars': { target: 'http://localhost:3000', changeOrigin: true },
+            '/media': { target: 'http://localhost:3000', changeOrigin: true },
             '/socket.io': {
                 target: 'http://localhost:3000',
                 ws: true,

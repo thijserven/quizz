@@ -72,6 +72,11 @@ export interface QuizQuestion {
   timeSec?: number;
   imageUrl?: string;
   explanation?: string;
+  /** Optional image/GIF shown with the explanation (mutually exclusive with media). */
+  explanationImageUrl?: string;
+  /** Optional YouTube audio/video shown with the explanation. */
+  explanationMediaUrl?: string;
+  explanationMediaType?: 'audio' | 'video';
   rangeMin?: number;
   rangeMax?: number;
   questionType?: QuestionType;
@@ -159,6 +164,9 @@ export interface DbQuestion {
   order_index: number;
   image_url: string | null;
   explanation: string | null;
+  explanation_image_url: string | null;
+  explanation_media_url: string | null;
+  explanation_media_type: string | null;
   range_min: number | null;
   range_max: number | null;
   question_type: QuestionType;

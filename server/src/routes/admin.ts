@@ -202,8 +202,9 @@ async function insertQuestion(
   orderIndex: number,
 ): Promise<void> {
   const media = normalizeQuestionMedia(q.mediaType, q.mediaUrl);
+  const expMedia = normalizeQuestionMedia(q.explanationMediaType, q.explanationMediaUrl);
   await db.run(
-    'INSERT INTO questions (quiz_id, text, options, correct_index, base_score, time_sec, order_index, image_url, question_type, correct_answer, correct_indices, explanation, range_min, range_max, media_url, media_type, blanks, geo, tags, matches) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    'INSERT INTO questions (quiz_id, text, options, correct_index, base_score, time_sec, order_index, image_url, question_type, correct_answer, correct_indices, explanation, range_min, range_max, media_url, media_type, blanks, geo, tags, matches, explanation_image_url, explanation_media_url, explanation_media_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     quizId,
     q.text,
     JSON.stringify(q.options ?? []),
@@ -224,6 +225,10 @@ async function insertQuestion(
     q.geo ? JSON.stringify(q.geo) : null,
     normalizeTags(q.tags),
     q.matches ? JSON.stringify(q.matches) : null,
+    // Explanation media: a YouTube clip wins over an image (they're exclusive).
+    expMedia.mediaUrl ? null : (normalizeImageUrl(q.explanationImageUrl) ?? null),
+    expMedia.mediaUrl,
+    expMedia.mediaType,
   );
 }
 

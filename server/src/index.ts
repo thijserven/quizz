@@ -34,6 +34,15 @@ initAvatars();
 app.use('/avatars', express.static(avatarsDir));
 app.get('/api/avatars', (_req, res) => res.json(listAvatars()));
 
+// ── Local media (images referenced as /media/<file>) ─────────────────────────
+// Same data dir as db/config: DATA_DIR (Docker) or <project-root>/data (local dev).
+app.use(
+  '/media',
+  express.static(
+    path.join(process.env.DATA_DIR || path.join(process.cwd(), '..', 'data'), 'media'),
+  ),
+);
+
 app.use('/api/admin/question-bank', questionBankRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/admin/users', usersRouter);

@@ -1,3 +1,7 @@
 packages:
   - "server"
   - "client"
+onlyBuiltDependencies:
+  - bcrypt
+  - esbuild
+  - sqlite3

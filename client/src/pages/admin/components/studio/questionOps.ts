@@ -99,6 +99,9 @@ export function questionOps(q: ImportQuestion, onChange: ChangeFn) {
       if (t === 'standings_slide') {
         onChange('imageUrl', undefined);
         onChange('explanation', undefined);
+        onChange('explanationImageUrl', undefined);
+        onChange('explanationMediaUrl', undefined);
+        onChange('explanationMediaType', undefined);
         if (!q.text.trim()) onChange('text', 'Current standings');
       }
     } else if (t === 'true_false') {
@@ -239,6 +242,16 @@ export function questionOps(q: ImportQuestion, onChange: ChangeFn) {
     onChange('mediaUrl', url || undefined);
   }
 
+  function setExplanationMedia(kind: 'image' | 'audio' | 'video', url: string | undefined) {
+    onChange('explanationImageUrl', kind === 'image' ? url || undefined : undefined);
+    onChange('explanationMediaType', kind !== 'image' && url ? kind : undefined);
+    onChange('explanationMediaUrl', kind !== 'image' ? url || undefined : undefined);
+  }
+
+  function clearExplanationMedia() {
+    setExplanationMedia('image', undefined);
+  }
+
   function clearMedia() {
     onChange('imageUrl', undefined);
     onChange('mediaUrl', undefined);
@@ -248,6 +261,8 @@ export function questionOps(q: ImportQuestion, onChange: ChangeFn) {
   return {
     type,
     setType,
+    setExplanationMedia,
+    clearExplanationMedia,
     updateOption,
     addOption,
     removeOption,
