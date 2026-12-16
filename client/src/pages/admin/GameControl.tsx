@@ -1,7 +1,9 @@
+import { Diff } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { MainContent, Page, PageLoading } from '@/components/layout';
 import { MuteToggle } from '@/components/MuteToggle';
+import { Button } from '@/components/ui/button';
 import { useApp } from '@/context/AppContext';
 import { useDialog } from '@/context/DialogContext';
 import { copyText, publicBaseUrl } from '@/helpers';
@@ -26,6 +28,7 @@ import type {
   SlidePayload,
 } from '../../types';
 import { CountdownScreen } from '../play/components/CountdownScreen';
+import { AdjustPointsModal } from './components/AdjustPointsModal';
 import { AnswerKeyPanel } from './components/AnswerKeyPanel';
 import { GameEnded } from './components/GameEnded';
 import { GameLobby } from './components/GameLobby';
@@ -86,6 +89,7 @@ export default function GameControl() {
     return () => sound.setSuppressed(false);
   }, [presentationMode]);
 
+  const [adjustOpen, setAdjustOpen] = useState(false);
   const [modalPlayerId, setModalPlayerId] = useState<number | null>(null);
   const [modalPlayerAnswers, setModalPlayerAnswers] = useState<PlayerAnswer[]>([]);
 
@@ -211,6 +215,20 @@ export default function GameControl() {
     }
   });
 
+  useSocketEvent<{ playerId: number; newTotalScore: number }>('admin:points-adjusted', (data) => {
+    setResults((prev) => {
+      if (!prev) return prev;
+      const updated = prev.leaderboard
+        .map((e) => (e.playerId === data.playerId ? { ...e, totalScore: data.newTotalScore } : e))
+        .sort((a, b) => b.totalScore - a.totalScore)
+        .map((e, i) => ({ ...e, rank: i + 1 }));
+      return { ...prev, leaderboard: updated };
+    });
+    setPlayers((prev) =>
+      prev.map((p) => (p.id === data.playerId ? { ...p, totalScore: data.newTotalScore } : p)),
+    );
+  });
+
   useSocketEvent<{ playerId: number; answers: PlayerAnswer[] }>('admin:player-answers', (data) => {
     setModalPlayerId(data.playerId);
     setModalPlayerAnswers(data.answers);
@@ -256,6 +274,13 @@ export default function GameControl() {
     [sessionId, token, socket],
   );
 
+  const adjustPoints = useCallback(
+    (playerId: number, delta: number) => {
+      socket.emit('admin:adjust-points', { sessionId: Number(sessionId), token, playerId, delta });
+    },
+    [sessionId, token, socket],
+  );
+
   const openPlayerAnswers = useCallback(
     (playerId: number) => {
       socket.emit('admin:get-player-answers', {
@@ -275,7 +300,7 @@ export default function GameControl() {
       if (!['n', 'N', 'ArrowRight', 'PageDown'].includes(e.key)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
-      if (modalPlayerId !== null || document.querySelector('[role="dialog"]')) return;
+      if (modalPlayerId !== null || adjustOpen || document.querySelector('[role="dialog"]')) return;
       if (phase !== 'question' && phase !== 'results' && phase !== 'slide') return;
       const now = Date.now();
       if (now - lastAdvanceAt.current < 800) return;
@@ -286,7 +311,7 @@ export default function GameControl() {
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [presentationMode, modalPlayerId, phase, finishQuestion, nextQuestion]);
+  }, [presentationMode, modalPlayerId, adjustOpen, phase, finishQuestion, nextQuestion]);
 
   const modalPlayerName =
     players.find((p) => p.id === modalPlayerId)?.username ?? `Player #${modalPlayerId}`;
@@ -377,6 +402,24 @@ export default function GameControl() {
           isLastQuestion={phase === 'slide' ? !!slide?.isLast : !!results?.isLastQuestion}
           onFinishQuestion={finishQuestion}
           onNextQuestion={nextQuestion}
+        />
+      )}
+      {(phase === 'question' || phase === 'results' || phase === 'slide') && (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          className={`fixed right-3 z-[70] ${presentationMode ? 'bottom-20 sm:bottom-3' : 'bottom-3'}`}
+          onClick={() => setAdjustOpen(true)}
+        >
+          <Diff className="size-4" /> Adjust points
+        </Button>
+      )}
+      {adjustOpen && (
+        <AdjustPointsModal
+          players={players}
+          onAdjust={adjustPoints}
+          onClose={() => setAdjustOpen(false)}
         />
       )}
       {modalPlayerId !== null && (

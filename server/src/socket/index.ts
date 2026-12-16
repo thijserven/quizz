@@ -410,6 +410,43 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
       },
     );
 
+    // ─── Admin: manually add/deduct points ────────────────────────────────────
+    socket.on(
+      'admin:adjust-points',
+      async (data: { sessionId: number; token: string; playerId: number; delta: number }) => {
+        const auth = await requireAdminAuth(socket, data.token, data.sessionId);
+        if (!auth) return;
+
+        const { sessionId, playerId, delta } = data;
+        if (!Number.isSafeInteger(delta) || delta === 0 || Math.abs(delta) > 1_000_000) {
+          socket.emit('error', { message: 'Invalid point amount' });
+          return;
+        }
+
+        // Floor total_score at 0, same as remove-points.
+        const res = await db.run(
+          'UPDATE players SET total_score = MAX(total_score + ?, 0) WHERE id = ? AND session_id = ?',
+          delta,
+          playerId,
+          sessionId,
+        );
+        if (!res.changes) {
+          socket.emit('error', { message: 'Player not found' });
+          return;
+        }
+
+        const player = await db.get<DbPlayer>('SELECT * FROM players WHERE id = ?', playerId);
+        socket.emit('admin:points-adjusted', { playerId, newTotalScore: player?.total_score ?? 0 });
+
+        const state = getStateBySessionId(sessionId);
+        if (state) {
+          const players = await getRankedPlayers(sessionId);
+          const leaderboard = buildLeaderboard(players, state.playerAvatars);
+          io.to(`session:${sessionId}`).emit('game:leaderboard-update', { leaderboard });
+        }
+      },
+    );
+
     // ─── Admin: get player answers ──────────────────────────────────────────────
     socket.on(
       'admin:get-player-answers',
