@@ -3,6 +3,7 @@ import {
   Circle,
   Diamond,
   Gauge,
+  Hand,
   Hexagon,
   Link2,
   ListChecks,
@@ -163,11 +164,12 @@ export const QUESTION_TYPE_META: Record<QuestionType, { label: string; icon: Luc
   poll: { label: 'Poll (vote)', icon: Vote },
   title_slide: { label: 'Title Slide', icon: Presentation },
   standings_slide: { label: 'Standings Slide', icon: Trophy },
+  hand_raise: { label: 'Raise Hand', icon: Hand },
 };
 
 /** Slides are non-question entries in a quiz: no answers, no timer, no points. */
 export function isSlideType(type: QuestionType | undefined): boolean {
-  return type === 'title_slide' || type === 'standings_slide';
+  return type === 'title_slide' || type === 'standings_slide' || type === 'hand_raise';
 }
 
 /** Format a duration in seconds as `45s`, `2m`, or `2m 30s`. */
@@ -238,6 +240,9 @@ export function validateQuizQuestions(questions: ImportQuestion[]): string | nul
     const type = q.questionType ?? 'multiple_choice';
     if (isSlideType(type)) {
       if (!q.text.trim()) return `Slide ${i + 1} has no title`;
+      if (type === 'hand_raise' && (q.timeSec ?? 0) < 1) {
+        return `Slide ${i + 1} needs seconds to answer`;
+      }
       continue;
     }
     if (!q.text.trim()) {
@@ -331,6 +336,7 @@ export function mapDbQuestionToImport(q: {
   geo?: GeoPoint | null;
   matches?: string[] | null;
   tags?: string[] | null;
+  wrong_others_score?: number | null;
 }): QuestionWithKey {
   return withKey({
     text: q.text,
@@ -354,6 +360,7 @@ export function mapDbQuestionToImport(q: {
     geo: q.geo ?? undefined,
     matches: q.matches ?? undefined,
     tags: q.tags ?? undefined,
+    wrongOthersScore: q.wrong_others_score ?? undefined,
   });
 }
 

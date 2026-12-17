@@ -1,10 +1,10 @@
 import type { DbQuestion, QuestionType } from './types';
 
 /** Non-interactive question variants: shown on screen until the host moves on. */
-const SLIDE_TYPES: readonly QuestionType[] = ['title_slide', 'standings_slide'];
+const SLIDE_TYPES: readonly QuestionType[] = ['title_slide', 'standings_slide', 'hand_raise'];
 
 /** SQL list form of SLIDE_TYPES, for excluding slides from counts and history. */
-export const SLIDE_TYPES_SQL = "('title_slide', 'standings_slide')";
+export const SLIDE_TYPES_SQL = "('title_slide', 'standings_slide', 'hand_raise')";
 
 export function isSlideType(type: QuestionType | undefined): boolean {
   return type !== undefined && SLIDE_TYPES.includes(type);

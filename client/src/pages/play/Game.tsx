@@ -12,6 +12,7 @@ import { sound } from '@/lib/sound';
 import { getSocket, useSocketEvent } from '../../hooks/useSocket';
 import type {
   GameEndedPayload,
+  HandRaiseState,
   QuestionPayload,
   QuestionResults,
   QuizIntro,
@@ -172,6 +173,10 @@ export default function Game() {
     questionTimer.stop();
     autoAdvanceTimer.stop();
   });
+
+  useSocketEvent<HandRaiseState>('game:hand-raise', (hr) =>
+    setSlide((prev) => (prev ? { ...prev, handRaise: hr } : prev)),
+  );
 
   useSocketEvent<GameEndedPayload>('game:ended', (data) => {
     setFinalBoard(data.leaderboard);
@@ -391,7 +396,13 @@ export default function Game() {
     if (phase === 'slide' && slide)
       return (
         <PageVCenter>
-          <SlideDisplay slide={slide} playerId={playerId} />
+          <SlideDisplay
+            slide={slide}
+            playerId={playerId}
+            onRaise={() =>
+              getSocket().emit('player:raise-hand', { sessionId: effectiveSessionId, playerId })
+            }
+          />
         </PageVCenter>
       );
 

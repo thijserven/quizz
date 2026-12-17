@@ -35,6 +35,7 @@ import {
   getOrCreateActiveSession,
   getOrCreateAnsweredSet,
   getStateBySessionId,
+  type HandRaiseState,
 } from './gameState';
 import { loadQuizTranslations, localizeDbQuestion } from './localization';
 import { endActiveSession, setSocketIo } from './sessionLifecycle';
@@ -157,7 +158,7 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
         if (state.questionPhase === 'results' && state.lastResultsPayload) {
           restoreResultsPhase(socket, state, 'base');
           emitNextPreview(io, state);
-        } else if (await restoreSlide(socket, state, 'base')) {
+        } else if (await restoreSlide(socket, state, 'base', true)) {
           emitNextPreview(io, state);
         } else {
           // Live question (in memory) or cold state after a server restart —
@@ -975,6 +976,73 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
       socket.emit('player:joker-5050-applied', { eliminatedIndices });
     });
 
+    // ─── Player: raise hand (hand_raise slide) ──────────────────────────────────
+    socket.on('player:raise-hand', async (data: { sessionId: number; playerId: number }) => {
+      const state = getStateBySessionId(data.sessionId);
+      if (!state || state.status !== 'active' || state.questionPhase !== 'slide') return;
+      if (state.socketPlayers.get(socket.id) !== data.playerId) return;
+      const q = state.questions[state.currentQuestionIndex];
+      if (!q || q.question_type !== 'hand_raise') return;
+      const hr = ensureHandRaise(state, q);
+      // Check-and-set with no await in between: the first hand wins.
+      if (hr.phase !== 'open') return;
+      hr.phase = 'answering';
+      hr.playerId = data.playerId;
+      hr.playerName = '';
+      hr.endsAt = Date.now() + q.time_sec * 1000;
+      const row = await db.get<{ username: string }>(
+        'SELECT username FROM players WHERE id = ?',
+        data.playerId,
+      );
+      hr.playerName = row?.username ?? '';
+      emitHandRaise(io, state, q);
+    });
+
+    // ─── Admin: judge the raised hand's spoken answer ───────────────────────────
+    socket.on(
+      'admin:hand-raise-judge',
+      async (data: { sessionId: number; token: string; correct: boolean }) => {
+        const auth = await requireAdminAuth(socket, data.token, data.sessionId);
+        if (!auth) return;
+
+        const state = getStateBySessionId(data.sessionId);
+        if (!state || state.status !== 'active' || state.questionPhase !== 'slide') return;
+        const q = state.questions[state.currentQuestionIndex];
+        const hr = state.handRaise;
+        if (!q || q.question_type !== 'hand_raise' || !hr || hr.phase !== 'answering') return;
+        if (hr.playerId === null) return;
+
+        // Resolve before any await so a double click can't award twice.
+        hr.phase = 'resolved';
+        hr.outcome = data.correct ? 'correct' : 'wrong';
+
+        // ponytail: scores go straight to players.total_score, no `answers` rows, so these
+        // points don't show in per-question history. Add rows when that's needed.
+        if (data.correct) {
+          if (q.base_score > 0) {
+            await db.run(
+              'UPDATE players SET total_score = total_score + ? WHERE id = ?',
+              q.base_score,
+              hr.playerId,
+            );
+          }
+        } else if ((q.wrong_others_score ?? 0) > 0) {
+          await db.run(
+            'UPDATE players SET total_score = total_score + ? WHERE session_id = ? AND id != ?',
+            q.wrong_others_score,
+            state.sessionId,
+            hr.playerId,
+          );
+        }
+
+        emitHandRaise(io, state, q);
+        const players = await getRankedPlayers(state.sessionId);
+        io.to(`session:${state.sessionId}`).emit('game:leaderboard-update', {
+          leaderboard: buildLeaderboard(players, state.playerAvatars),
+        });
+      },
+    );
+
     // ─── Player: lobby emoji reaction ───────────────────────────────────────────
     socket.on('player:reaction', (data: { sessionId: number; playerId: number; emoji: string }) => {
       const state = getStateBySessionId(data.sessionId);
@@ -1366,6 +1434,7 @@ function sendQuestion(io: SocketServer, state: ActiveSession, index: number): vo
 
   // Reset per-question per-player 50/50 state
   state.playerFiftyFiftyIndices = new Map();
+  state.handRaise = null;
 
   const q = state.questions[index];
   state.currentQuestionIndex = index;
@@ -1443,13 +1512,56 @@ async function buildSlideLeaderboard(state: ActiveSession, q: DbQuestion) {
   }));
 }
 
+/** Current hand_raise state (created open on first use, e.g. after a server restart). */
+function ensureHandRaise(state: ActiveSession, q: DbQuestion): HandRaiseState {
+  if (!state.handRaise || state.handRaise.questionId !== q.id) {
+    state.handRaise = {
+      questionId: q.id,
+      phase: 'open',
+      playerId: null,
+      playerName: '',
+      endsAt: null,
+      outcome: null,
+    };
+  }
+  return state.handRaise;
+}
+
+/** Wire form of a hand_raise slide's live state. Same for everyone: clients compare playerId. */
+function buildHandRaisePayload(state: ActiveSession, q: DbQuestion) {
+  const hr = ensureHandRaise(state, q);
+  return {
+    slideId: q.id,
+    phase: hr.phase,
+    timeSec: q.time_sec,
+    points: q.base_score,
+    wrongOthersScore: q.wrong_others_score ?? 0,
+    playerId: hr.playerId,
+    playerName: hr.playerName,
+    avatar: hr.playerId === null ? undefined : state.playerAvatars.get(hr.playerId),
+    secondsLeft: hr.endsAt ? Math.max(Math.ceil((hr.endsAt - Date.now()) / 1000), 0) : q.time_sec,
+    outcome: hr.outcome,
+  };
+}
+
+function emitHandRaise(io: SocketServer, state: ActiveSession, q: DbQuestion): void {
+  io.to(`session:${state.sessionId}`).emit('game:hand-raise', buildHandRaisePayload(state, q));
+}
+
+/** hand_raise: the host-only expected answer (stored in `correct_answer`). */
+function hostAnswerOf(q: DbQuestion): string | undefined {
+  return q.question_type === 'hand_raise' ? q.correct_answer?.trim() || undefined : undefined;
+}
+
 function buildSlidePayload(
   q: DbQuestion,
   index: number,
   total: number,
   leaderboard: Awaited<ReturnType<typeof buildSlideLeaderboard>>,
+  handRaise?: ReturnType<typeof buildHandRaisePayload>,
 ) {
   return {
+    handRaise,
     slideId: q.id,
     slideType: q.question_type,
     title: q.text,
@@ -1482,15 +1594,19 @@ async function sendSlide(
   if (state.currentQuestionIndex !== index || state.status !== 'active') return;
 
   const total = state.questions.length;
-  const payload = buildSlidePayload(q, index, total, leaderboard);
-  if (state.adminSocketId) io.to(state.adminSocketId).emit('game:slide', payload);
+  const handRaise = q.question_type === 'hand_raise' ? buildHandRaisePayload(state, q) : undefined;
+  const payload = buildSlidePayload(q, index, total, leaderboard, handRaise);
+  // The expected answer goes to the host's socket only.
+  if (state.adminSocketId) {
+    io.to(state.adminSocketId).emit('game:slide', { ...payload, hostAnswer: hostAnswerOf(q) });
+  }
   io.to(`screen:${state.sessionId}`).emit('game:slide', payload);
   for (const playerId of state.playerSockets.keys()) {
     const locale = state.playerLocales.get(playerId) ?? 'base';
     const localized = localizeDbQuestion(q, index, locale, state.translations);
     io.to(`player:${playerId}`).emit(
       'game:slide',
-      buildSlidePayload(localized, index, total, leaderboard),
+      buildSlidePayload(localized, index, total, leaderboard, handRaise),
     );
   }
   emitNextPreview(io, state);
@@ -1501,6 +1617,7 @@ async function restoreSlide(
   socket: Socket,
   state: ActiveSession,
   locale: string,
+  forHost = false,
 ): Promise<boolean> {
   const index = state.currentQuestionIndex;
   const q = state.questions[index];
@@ -1508,10 +1625,16 @@ async function restoreSlide(
   state.questionPhase = 'slide';
   const leaderboard = await buildSlideLeaderboard(state, q);
   const localized = localizeDbQuestion(q, index, locale, state.translations);
-  socket.emit(
-    'game:slide',
-    buildSlidePayload(localized, index, state.questions.length, leaderboard),
-  );
+  socket.emit('game:slide', {
+    ...buildSlidePayload(
+      localized,
+      index,
+      state.questions.length,
+      leaderboard,
+      q.question_type === 'hand_raise' ? buildHandRaisePayload(state, q) : undefined,
+    ),
+    ...(forHost ? { hostAnswer: hostAnswerOf(q) } : {}),
+  });
   return true;
 }
 

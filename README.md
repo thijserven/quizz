@@ -209,12 +209,13 @@ All settings live in `.env`. See [`.env.example`](.env.example) for details.
 | **Locate on map** | Drop a pin on a map. Within 50 km counts as correct; beyond that, points decay exponentially with distance. |
 | **Match pairs** | Link each item on the left to its match on the right. |
 
-Quizzes can also include two slides that take no answers and stay on screen until the host moves on:
+Quizzes can also include slides that stay on screen until the host moves on:
 
 | Slide | What it shows |
 |---|---|
 | **Title slide** | A title, with optional body text and image, to introduce the next questions. |
 | **Standings slide** | The current leaderboard, for example at the halfway point. |
+| **Raise hand** | A title slide answered out loud. The first player to raise a hand gets a countdown to answer; the host marks it right (points to that player) or wrong (optionally points to everyone else). |
 
 Each question can also have:
 

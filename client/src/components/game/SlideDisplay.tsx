@@ -1,3 +1,4 @@
+import { HandRaisePanel } from '@/components/game/HandRaisePanel';
 import { LeaderboardList } from '@/components/game/LeaderboardList';
 import { QuestionImage } from '@/components/QuestionImage';
 import { QuestionText } from '@/components/QuestionText';
@@ -13,10 +14,14 @@ interface Props {
   stage?: boolean;
   /** Player view: highlight this player, and show their rank if outside the top rows. */
   playerId?: number;
+  /** hand_raise, player view: raise a hand. */
+  onRaise?: () => void;
+  /** hand_raise, host view: judge the spoken answer. */
+  onJudge?: (correct: boolean) => void;
 }
 
 /** A non-question slide: a section title with optional body and image, or live standings. */
-export function SlideDisplay({ slide, stage, playerId }: Props) {
+export function SlideDisplay({ slide, stage, playerId, onRaise, onJudge }: Props) {
   const standings = slide.slideType === 'standings_slide';
   const entries = slide.leaderboard ?? [];
   const me = entries.find((e) => e.playerId === playerId);
@@ -46,6 +51,16 @@ export function SlideDisplay({ slide, stage, playerId }: Props) {
           html={slide.body}
           className="w-full text-muted-foreground"
           style={{ fontSize: stage ? 'clamp(1.3rem, 2.4vw, 2.4rem)' : '1.1rem' }}
+        />
+      )}
+
+      {slide.handRaise && (
+        <HandRaisePanel
+          hr={slide.handRaise}
+          stage={stage}
+          playerId={playerId}
+          onRaise={onRaise}
+          onJudge={onJudge}
         />
       )}
 

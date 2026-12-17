@@ -40,6 +40,7 @@ export function createActiveSession(
     questionPhase: null,
     lastQuestionPayload: null,
     lastResultsPayload: null,
+    handRaise: null,
     gameSettings: defaultGameSettings(),
     playerJokersUsed: new Map(),
     playerFiftyFiftyIndices: new Map(),
@@ -49,6 +50,20 @@ export function createActiveSession(
     // stored display-slot answers stay decodable and options don't jump.
     answerSeed: session.id,
   };
+}
+
+/** Live state of the current `hand_raise` slide (in memory; a restart resets it to open). */
+export interface HandRaiseState {
+  questionId: number;
+  /** open: waiting for a hand. answering: raised player's countdown. resolved: host judged. */
+  phase: 'open' | 'answering' | 'resolved';
+  /** The player who raised their hand first. */
+  playerId: number | null;
+  playerName: string;
+  /** Epoch ms the raised player's countdown ends. */
+  endsAt: number | null;
+  /** Host's verdict, set when phase is resolved. */
+  outcome: 'correct' | 'wrong' | null;
 }
 
 export interface ActiveSession {
@@ -95,6 +110,8 @@ export interface ActiveSession {
   playerJokersUsed: Map<number, { pass: boolean; fiftyFifty: boolean }>;
   // Per-player 50/50 eliminated indices for the current question (reset per question)
   playerFiftyFiftyIndices: Map<number, number[]>;
+  // Current hand_raise slide state, or null when the current row isn't one
+  handRaise: HandRaiseState | null;
   // Random seed mixed into the per-question answer-option shuffle (see shuffle.ts)
   answerSeed: number;
 }

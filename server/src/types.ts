@@ -52,7 +52,13 @@ export type QuestionType =
   /** Section intro: `text` is the title, `explanation` the optional body. No answers. */
   | 'title_slide'
   /** Shows the current leaderboard under the title in `text`. No answers. */
-  | 'standings_slide';
+  | 'standings_slide'
+  /**
+   * Title slide players answer out loud: first to raise a hand gets `timeSec` seconds to
+   * speak, then the host judges. `baseScore` goes to the player when right; when wrong,
+   * `wrongOthersScore` (optional) goes to every other player.
+   */
+  | 'hand_raise';
 
 /**
  * GeoGuessr-style config: the correct location as real-world coordinates.
@@ -91,6 +97,8 @@ export interface QuizQuestion {
   matches?: string[];
   /** Free-form labels (difficulty/topic), e.g. ["easy", "geography"]. */
   tags?: string[];
+  /** hand_raise: points every other player gets when the host marks the raised hand wrong. */
+  wrongOthersScore?: number;
 }
 
 export interface QuizImportPayload {
@@ -177,6 +185,7 @@ export interface DbQuestion {
   geo: string | null; // JSON GeoPoint {x,y}, used for geo
   matches: string | null; // JSON string[], index-aligned with options, used for matching
   tags: string | null; // JSON string[] of free-form labels
+  wrong_others_score: number | null; // hand_raise only
 }
 
 export interface DbSession {

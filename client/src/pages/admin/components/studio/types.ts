@@ -21,4 +21,5 @@ export const TYPE_SHORT: Record<QuestionType, string> = {
   poll: 'Poll',
   title_slide: 'Title',
   standings_slide: 'Scores',
+  hand_raise: 'Hand',
 };

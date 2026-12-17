@@ -11,6 +11,7 @@ import { sound } from '@/lib/sound';
 import type {
   FinalLeaderboardEntry,
   GameEndedPayload,
+  HandRaiseState,
   LeaderboardEntry,
   PlayerInfo,
   QuestionPayload,
@@ -142,6 +143,10 @@ export default function Screen() {
     setPhase('slide');
     questionTimer.stop();
   });
+
+  useSocketEvent<HandRaiseState>('game:hand-raise', (hr) =>
+    setSlide((prev) => (prev ? { ...prev, handRaise: hr } : prev)),
+  );
 
   useSocketEvent<{ answeredCount: number; totalPlayers: number }>('game:answer-count', (data) => {
     setAnsweredCount(data.answeredCount);

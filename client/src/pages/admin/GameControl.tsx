@@ -19,6 +19,7 @@ import type {
   FinalLeaderboardEntry,
   GameEndedPayload,
   GameSettings,
+  HandRaiseState,
   NextPreview,
   PlayerInfo,
   QuestionPayload,
@@ -155,6 +156,10 @@ export default function GameControl() {
     autoAdvanceTimer.stop();
   });
 
+  useSocketEvent<HandRaiseState>('game:hand-raise', (hr) =>
+    setSlide((prev) => (prev ? { ...prev, handRaise: hr } : prev)),
+  );
+
   useSocketEvent<{ answeredCount: number; totalPlayers: number }>(
     'game:answer-received',
     (data) => {
@@ -261,6 +266,13 @@ export default function GameControl() {
   const finishQuestion = useCallback(() => {
     socket.emit('admin:finish-question', { sessionId: Number(sessionId), token });
   }, [sessionId, token, socket]);
+
+  const judgeHandRaise = useCallback(
+    (correct: boolean) => {
+      socket.emit('admin:hand-raise-judge', { sessionId: Number(sessionId), token, correct });
+    },
+    [sessionId, token, socket],
+  );
 
   const removePoints = useCallback(
     (playerId: number, questionId: number) => {
@@ -385,6 +397,7 @@ export default function GameControl() {
           nextPreview={nextPreview}
           onNext={nextQuestion}
           onEndGame={endGame}
+          onJudge={judgeHandRaise}
         />
       )}
       {phase === 'ended' && (

@@ -1,19 +1,44 @@
-import { ArrowRight, Flag } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Flag } from 'lucide-react';
+import { useState } from 'react';
 import { SlideDisplay } from '@/components/game/SlideDisplay';
 import { MainContent } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import type { NextPreview, SlidePayload } from '../../../types';
 import { UpNextCard } from './UpNextCard';
+
+/** Host-only answer. Starts hidden: the host's laptop may be mirrored to the room. */
+function HostAnswer({ answer }: { answer: string }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <Card className="mt-4 w-full max-w-5xl">
+      <CardContent className="p-3">
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          aria-expanded={visible}
+          onClick={() => setVisible((v) => !v)}
+        >
+          {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+          {visible ? 'Hide answer' : 'Show answer'}
+        </Button>
+        {visible && <p className="mt-3 whitespace-pre-wrap text-lg font-semibold">{answer}</p>}
+      </CardContent>
+    </Card>
+  );
+}
 
 interface Props {
   slide: SlidePayload;
   nextPreview: NextPreview | null;
   onNext: () => void;
   onEndGame: () => void;
+  onJudge: (correct: boolean) => void;
 }
 
 /** Host view of a slide. Slides never advance on their own: this Next button is the only way on. */
-export function GameSlide({ slide, nextPreview, onNext, onEndGame }: Props) {
+export function GameSlide({ slide, nextPreview, onNext, onEndGame, onJudge }: Props) {
   return (
     <MainContent>
       <div className="mb-4 flex flex-wrap items-center justify-end gap-2">
@@ -33,8 +58,9 @@ export function GameSlide({ slide, nextPreview, onNext, onEndGame }: Props) {
         </Button>
       </div>
       {nextPreview && <UpNextCard preview={nextPreview} />}
+      {slide.hostAnswer && <HostAnswer answer={slide.hostAnswer} />}
       <div className="mt-6">
-        <SlideDisplay slide={slide} />
+        <SlideDisplay slide={slide} onJudge={onJudge} />
       </div>
     </MainContent>
   );

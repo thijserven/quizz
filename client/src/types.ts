@@ -13,7 +13,9 @@ export type QuestionType =
   /** Section intro: `text` is the title, `explanation` the optional body. No answers. */
   | 'title_slide'
   /** Shows the current leaderboard under the title in `text`. No answers. */
-  | 'standings_slide';
+  | 'standings_slide'
+  /** Title slide answered out loud: first raised hand speaks, host judges. */
+  | 'hand_raise';
 
 /** GeoGuessr-style correct location as real-world coordinates. */
 export interface GeoPoint {
@@ -69,6 +71,7 @@ export interface Question {
   explanation_image_url?: string;
   explanation_media_url?: string;
   explanation_media_type?: 'audio' | 'video';
+  wrong_others_score?: number | null;
   range_min?: number;
   range_max?: number;
   question_type: QuestionType;
@@ -160,8 +163,27 @@ export interface QuestionPayload {
   rightOptions?: string[];
 }
 
+/** Live state of a hand_raise slide (also pushed alone via `game:hand-raise`). */
+export interface HandRaiseState {
+  slideId: number;
+  phase: 'open' | 'answering' | 'resolved';
+  timeSec: number;
+  /** Points the raised player gets when judged right. */
+  points: number;
+  /** Points every other player gets when judged wrong (0 = off). */
+  wrongOthersScore: number;
+  playerId: number | null;
+  playerName: string;
+  avatar?: string;
+  secondsLeft: number;
+  outcome: 'correct' | 'wrong' | null;
+}
+
 /** A non-question slide: stays on screen until the host advances. */
 export interface SlidePayload {
+  handRaise?: HandRaiseState;
+  /** hand_raise, host socket only: the expected answer. */
+  hostAnswer?: string;
   slideId: number;
   slideType: QuestionType;
   title: string;
@@ -292,6 +314,8 @@ export interface ImportQuestion {
   /** matching: correct right-hand item per `options[i]` (left item), 2-6 pairs. */
   matches?: string[];
   tags?: string[];
+  /** hand_raise: points every other player gets when the raised hand is judged wrong. */
+  wrongOthersScore?: number;
 }
 
 export interface ImportPayload {

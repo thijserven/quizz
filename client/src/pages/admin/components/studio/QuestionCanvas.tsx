@@ -40,11 +40,11 @@ export function QuestionCanvas({ q, ops, onChange }: Props) {
 
   const choiceMode = type === 'multiple_choice' || type === 'multi_select' || type === 'poll';
 
-  if (type === 'title_slide' || type === 'standings_slide') {
+  if (type === 'title_slide' || type === 'standings_slide' || type === 'hand_raise') {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
         <QuestionTextEditor value={q.text} onChange={(v) => onChange('text', v)} />
-        {type === 'title_slide' ? (
+        {type !== 'standings_slide' ? (
           <>
             <MediaZone
               q={q}
@@ -64,8 +64,18 @@ export function QuestionCanvas({ q, ops, onChange }: Props) {
             Everyone sees the current leaderboard under this title.
           </p>
         )}
+        {type === 'hand_raise' && (
+          <Input
+            label="Answer (only you see this, on your host screen)"
+            value={q.correctAnswer ?? ''}
+            onChange={(e) => onChange('correctAnswer', e.target.value || undefined)}
+            placeholder="e.g. Paris"
+          />
+        )}
         <p className="mt-3 text-sm text-muted-foreground">
-          Players don't answer anything here. The slide stays up until the host moves on.
+          {type === 'hand_raise'
+            ? 'Players get a raise-hand button. The first hand up answers out loud, then you judge them right or wrong. Set the answer time and points in the properties panel.'
+            : "Players don't answer anything here. The slide stays up until the host moves on."}
         </p>
       </div>
     );

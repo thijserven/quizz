@@ -48,6 +48,7 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
   const { type } = ops;
   const supportsMulti = type === 'multiple_choice' || type === 'multi_select';
   const isSlide = isSlideType(type);
+  const isHandRaise = type === 'hand_raise';
   const [pickerOpen, setPickerOpen] = useState(false);
   const hasExpImage = hasQuestionImage(q.explanationImageUrl);
   const hasExpMedia = !!q.explanationMediaType && !!q.explanationMediaUrl;
@@ -81,9 +82,11 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
       </section>
 
       {/* Time limit */}
-      {!isSlide && (
+      {(!isSlide || isHandRaise) && (
         <section>
-          <SectionTitle icon={Timer}>Time limit</SectionTitle>
+          <SectionTitle icon={Timer}>
+            {isHandRaise ? 'Seconds to answer out loud' : 'Time limit'}
+          </SectionTitle>
           <div className="flex flex-wrap gap-1.5">
             {TIME_PRESETS.map((t) => (
               <button
@@ -108,9 +111,9 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
       )}
 
       {/* Points */}
-      {!isSlide && (
+      {(!isSlide || isHandRaise) && (
         <section>
-          <SectionTitle icon={Trophy}>Points</SectionTitle>
+          <SectionTitle icon={Trophy}>{isHandRaise ? 'Points if right' : 'Points'}</SectionTitle>
           <div className="mb-2 flex gap-1.5">
             {POINT_PRESETS.map((p) => (
               <button
@@ -130,6 +133,20 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
             step={50}
             value={q.baseScore}
             onValueChange={(value) => onChange('baseScore', value)}
+          />
+        </section>
+      )}
+
+      {isHandRaise && (
+        <section>
+          <SectionTitle icon={Trophy}>Points for others if wrong</SectionTitle>
+          <IntegerInput
+            noMargin
+            label="Every other player gets (0 = nobody)"
+            min={0}
+            step={50}
+            value={q.wrongOthersScore ?? 0}
+            onValueChange={(value) => onChange('wrongOthersScore', value > 0 ? value : undefined)}
           />
         </section>
       )}

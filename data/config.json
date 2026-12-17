@@ -2,9 +2,9 @@
   "port": 3000,
   "appName": "Scaleway",
   "appSubtitle": "",
-  "jwtSecret": "f5d9d85fd335fab4193190bd1758d7657e500f4dd75d45bcf650375ec71019c4",
+  "jwtSecret": "dd76a36dbd015e8ddec3d27fc439cf94ca8b6c36255cc4bc223d4b27a8cb48b1",
   "allowedDomain": "",
-  "questionTimeSec": 20,
+  "questionTimeSec": 30,
   "defaultBaseScore": 500,
   "speedBonusMax": 200,
   "speedBonusMin": 10,
@@ -14,5 +14,7 @@
   "streakMinimum": 2,
   "streakBonusBase": 50,
   "resultsAutoAdvanceSec": 0,
+  "questionReadSec": 5,
+  "publicUrl": "http://192.168.178.152:5173",
   "chooseQuizMaker": true
 }

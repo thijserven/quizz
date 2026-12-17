@@ -246,7 +246,8 @@ const QUIZ_IMPORT_SCHEMA_OBJECT = {
         },
         correctAnswer: {
           type: 'string',
-          description: 'open_text: accepted answer; closest_to: numeric target as string',
+          description:
+            'open_text: accepted answer; closest_to: numeric target as string; hand_raise: the expected answer, shown to the host only',
         },
         questionType: {
           type: 'string',
@@ -263,9 +264,10 @@ const QUIZ_IMPORT_SCHEMA_OBJECT = {
             'poll',
             'title_slide',
             'standings_slide',
+            'hand_raise',
           ],
           description:
-            'poll: opinion vote, options like multiple_choice but no correct answer and no points (correctIndex ignored). title_slide: section intro, text is the title and explanation the body. standings_slide: shows the current leaderboard under the title in text. Slides have no answers or timer and stay up until the host advances; use options [] and correctIndex 0.',
+            'poll: opinion vote, options like multiple_choice but no correct answer and no points (correctIndex ignored). title_slide: section intro, text is the title and explanation the body. standings_slide: shows the current leaderboard under the title in text. hand_raise: title slide answered out loud: the first player to raise a hand gets timeSec seconds to answer, then the host judges; baseScore goes to that player if right, wrongOthersScore to every other player if wrong. Slides stay up until the host advances; use options [] and correctIndex 0.',
           default: 'multiple_choice',
         },
         baseScore: {
@@ -292,6 +294,10 @@ const QUIZ_IMPORT_SCHEMA_OBJECT = {
           type: 'string',
           enum: ['audio', 'video'],
           description: 'audio: sound only; video: embedded player',
+        },
+        wrongOthersScore: {
+          type: 'integer',
+          description: 'hand_raise only: points every other player gets when the host judges wrong',
         },
         rangeMin: { type: 'number', description: 'closest_to slider minimum' },
         rangeMax: { type: 'number', description: 'closest_to slider maximum' },
