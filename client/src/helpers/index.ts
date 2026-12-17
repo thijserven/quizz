@@ -20,6 +20,7 @@ import {
   Trophy,
   Vote,
 } from 'lucide-react';
+import { translate } from '@/i18n';
 import type { GeoPoint, ImportPayload, ImportQuestion, QuestionType } from '@/types';
 export type QuestionWithKey = ImportQuestion & { _key: string };
 
@@ -150,21 +151,86 @@ export function hasText(value?: string | null): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-/** Display label + icon for each question type (used in the lobby intro, etc). */
+/** Display label + icon for each question type. `label` is a lazy getter so it follows the language. */
 export const QUESTION_TYPE_META: Record<QuestionType, { label: string; icon: LucideIcon }> = {
-  multiple_choice: { label: 'Single Choice', icon: Target },
-  multi_select: { label: 'Multiple Answers', icon: ListChecks },
-  true_false: { label: 'True / False', icon: ToggleLeft },
-  open_text: { label: 'Open Text', icon: PenLine },
-  closest_to: { label: 'Closest Number', icon: Gauge },
-  fill_blank: { label: 'Fill the Blank', icon: SquareDashed },
-  ordering: { label: 'Put in Order', icon: ArrowUpDown },
-  geo: { label: 'Locate on Map', icon: MapPin },
-  matching: { label: 'Match Pairs', icon: Link2 },
-  poll: { label: 'Poll (vote)', icon: Vote },
-  title_slide: { label: 'Title Slide', icon: Presentation },
-  standings_slide: { label: 'Standings Slide', icon: Trophy },
-  hand_raise: { label: 'Raise Hand', icon: Hand },
+  multiple_choice: {
+    get label() {
+      return translate('Single Choice');
+    },
+    icon: Target,
+  },
+  multi_select: {
+    get label() {
+      return translate('Multiple Answers');
+    },
+    icon: ListChecks,
+  },
+  true_false: {
+    get label() {
+      return translate('True / False');
+    },
+    icon: ToggleLeft,
+  },
+  open_text: {
+    get label() {
+      return translate('Open Text');
+    },
+    icon: PenLine,
+  },
+  closest_to: {
+    get label() {
+      return translate('Closest Number');
+    },
+    icon: Gauge,
+  },
+  fill_blank: {
+    get label() {
+      return translate('Fill the Blank');
+    },
+    icon: SquareDashed,
+  },
+  ordering: {
+    get label() {
+      return translate('Put in Order');
+    },
+    icon: ArrowUpDown,
+  },
+  geo: {
+    get label() {
+      return translate('Locate on Map');
+    },
+    icon: MapPin,
+  },
+  matching: {
+    get label() {
+      return translate('Match Pairs');
+    },
+    icon: Link2,
+  },
+  poll: {
+    get label() {
+      return translate('Poll (vote)');
+    },
+    icon: Vote,
+  },
+  title_slide: {
+    get label() {
+      return translate('Title Slide');
+    },
+    icon: Presentation,
+  },
+  standings_slide: {
+    get label() {
+      return translate('Standings Slide');
+    },
+    icon: Trophy,
+  },
+  hand_raise: {
+    get label() {
+      return translate('Raise Hand');
+    },
+    icon: Hand,
+  },
 };
 
 /** Slides are non-question entries in a quiz: no answers, no timer, no points. */
@@ -219,17 +285,19 @@ export function validateClosestToQuestion(q: ImportQuestion, index: number): str
   const min = q.rangeMin;
   const max = q.rangeMax;
   if (min === undefined || max === undefined) {
-    return `Question ${index + 1} needs a range (min and max)`;
+    return translate('Question {n} needs a range (min and max)', { n: index + 1 });
   }
   if (!Number.isInteger(min) || !Number.isInteger(max) || min >= max) {
-    return `Question ${index + 1} needs a valid range (min must be less than max)`;
+    return translate('Question {n} needs a valid range (min must be less than max)', {
+      n: index + 1,
+    });
   }
   const target = Number.parseInt(q.correctAnswer ?? '', 10);
   if (!hasText(q.correctAnswer) || Number.isNaN(target)) {
-    return `Question ${index + 1} needs a numeric correct answer`;
+    return translate('Question {n} needs a numeric correct answer', { n: index + 1 });
   }
   if (target < min || target > max) {
-    return `Question ${index + 1} correct answer must be within the range`;
+    return translate('Question {n} correct answer must be within the range', { n: index + 1 });
   }
   return null;
 }
@@ -239,26 +307,26 @@ export function validateQuizQuestions(questions: ImportQuestion[]): string | nul
     const q = questions[i];
     const type = q.questionType ?? 'multiple_choice';
     if (isSlideType(type)) {
-      if (!q.text.trim()) return `Slide ${i + 1} has no title`;
+      if (!q.text.trim()) return translate('Slide {n} has no title', { n: i + 1 });
       if (type === 'hand_raise' && (q.timeSec ?? 0) < 1) {
-        return `Slide ${i + 1} needs seconds to answer`;
+        return translate('Slide {n} needs seconds to answer', { n: i + 1 });
       }
       continue;
     }
     if (!q.text.trim()) {
-      return `Question ${i + 1} has no text`;
+      return translate('Question {n} has no text', { n: i + 1 });
     }
     if (type === 'open_text' && !q.correctAnswer?.trim()) {
-      return `Question ${i + 1} needs a correct answer`;
+      return translate('Question {n} needs a correct answer', { n: i + 1 });
     }
     if (
       (type === 'multiple_choice' || type === 'multi_select' || type === 'poll') &&
       q.options.some((o) => !o.trim())
     ) {
-      return `Question ${i + 1} has empty options`;
+      return translate('Question {n} has empty options', { n: i + 1 });
     }
     if (type === 'multi_select' && (!q.correctIndices || q.correctIndices.length < 2)) {
-      return `Question ${i + 1} needs at least 2 correct answers selected`;
+      return translate('Question {n} needs at least 2 correct answers selected', { n: i + 1 });
     }
     if (type === 'closest_to') {
       const err = validateClosestToQuestion(q, i);
@@ -267,39 +335,48 @@ export function validateQuizQuestions(questions: ImportQuestion[]): string | nul
     if (type === 'fill_blank') {
       const marks = countBlanks(q.text);
       if (marks === 0) {
-        return `Question ${i + 1} needs at least one blank — write ___ (3+ underscores) in the text`;
+        return translate(
+          'Question {n} needs at least one blank — write ___ (3+ underscores) in the text',
+          { n: i + 1 },
+        );
       }
       const blanks = q.blanks ?? [];
       if (blanks.length !== marks) {
-        return `Question ${i + 1}: ${marks} blank(s) in the text but ${blanks.length} answer set(s)`;
+        return translate('Question {n}: {marks} blank(s) in the text but {answers} answer set(s)', {
+          n: i + 1,
+          marks,
+          answers: blanks.length,
+        });
       }
       if (blanks.some((accepted) => accepted.filter((a) => a.trim()).length === 0)) {
-        return `Question ${i + 1}: every blank needs at least one accepted answer`;
+        return translate('Question {n}: every blank needs at least one accepted answer', {
+          n: i + 1,
+        });
       }
     }
     if (type === 'ordering') {
       if (q.options.length < 2) {
-        return `Question ${i + 1} needs at least 2 items to order`;
+        return translate('Question {n} needs at least 2 items to order', { n: i + 1 });
       }
       if (q.options.some((o) => !o.trim())) {
-        return `Question ${i + 1} has empty items`;
+        return translate('Question {n} has empty items', { n: i + 1 });
       }
     }
     if (type === 'geo') {
       if (!q.geo || typeof q.geo.lat !== 'number' || typeof q.geo.lng !== 'number') {
-        return `Question ${i + 1}: click the correct location on the map`;
+        return translate('Question {n}: click the correct location on the map', { n: i + 1 });
       }
     }
     if (type === 'matching') {
       if (q.options.length < 2 || q.options.length > 6) {
-        return `Question ${i + 1} needs 2-6 pairs`;
+        return translate('Question {n} needs 2-6 pairs', { n: i + 1 });
       }
       const matches = q.matches ?? [];
       if (matches.length !== q.options.length) {
-        return `Question ${i + 1}: every left item needs a matching right item`;
+        return translate('Question {n}: every left item needs a matching right item', { n: i + 1 });
       }
       if (q.options.some((o) => !o.trim()) || matches.some((m) => !m.trim())) {
-        return `Question ${i + 1} has empty pair text`;
+        return translate('Question {n} has empty pair text', { n: i + 1 });
       }
     }
   }
@@ -307,9 +384,9 @@ export function validateQuizQuestions(questions: ImportQuestion[]): string | nul
 }
 
 export function validateQuizPayload(title: string, questions: ImportQuestion[]): string | null {
-  if (!title.trim()) return 'Title is required';
+  if (!title.trim()) return translate('Title is required');
   if (questions.every((q) => isSlideType(q.questionType))) {
-    return 'At least one question is required';
+    return translate('At least one question is required');
   }
   return validateQuizQuestions(questions);
 }

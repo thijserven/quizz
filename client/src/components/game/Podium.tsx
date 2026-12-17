@@ -1,6 +1,7 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { AvatarDisplay } from '@/components/AvatarPicker';
 import { MedalIcon } from '@/components/game/MedalIcon';
+import { fmtNumber, useI18n } from '@/i18n';
 import { sound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 import type { FinalLeaderboardEntry } from '@/types';
@@ -30,6 +31,7 @@ export function Podium({
   sequenced = false,
   onSequenceEnd,
 }: Props) {
+  const { t } = useI18n();
   const top3 = leaderboard.slice(0, 3);
   const podiumOrder = [
     { entry: top3[1], place: 2, color: '#9ca3af', barH: 132 },
@@ -88,7 +90,7 @@ export function Podium({
         ? {
             role: 'button',
             tabIndex: 0,
-            title: 'Tap to skip',
+            title: t('Tap to skip'),
             onClick: skip,
             onKeyDown: (e: KeyboardEvent) => {
               if (e.key === 'Enter' || e.key === ' ') skip();
@@ -134,7 +136,7 @@ export function Podium({
                   className={`font-extrabold ${isFirst ? 'text-[0.88rem]' : 'text-[0.8rem]'}`}
                   style={{ color }}
                 >
-                  {entry.totalScore.toLocaleString()} pts
+                  {t('{score} pts', { score: fmtNumber(entry.totalScore) })}
                 </div>
               </div>
             ) : (

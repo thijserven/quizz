@@ -4,10 +4,12 @@ import { ClosestGuessesList, LeaderboardList } from '@/components/game/Leaderboa
 import { QuestionDistribution } from '@/components/game/QuestionDistribution';
 import { QuestionText } from '@/components/QuestionText';
 import { Card, CardContent } from '@/components/ui/card';
+import { useI18n } from '@/i18n';
 import { sound } from '@/lib/sound';
 import type { QuestionResults } from '@/types';
 
 export function ScreenResults({ results }: { results: QuestionResults }) {
+  const { t } = useI18n();
   const closest = results.closestRanking ?? [];
   const showStandings = results.showLeaderboard !== false;
 
@@ -16,8 +18,8 @@ export function ScreenResults({ results }: { results: QuestionResults }) {
   useEffect(() => {
     setRevealed(false);
     sound.play('heartbeat');
-    const t = setTimeout(() => setRevealed(true), 1200);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setRevealed(true), 1200);
+    return () => clearTimeout(timer);
   }, [results.questionId]);
 
   return (
@@ -39,7 +41,7 @@ export function ScreenResults({ results }: { results: QuestionResults }) {
           ) : (
             <div className="pre-reveal">
               <Heart className="pre-reveal-heart" fill="currentColor" />
-              <span>Revealing…</span>
+              <span>{t('Revealing…')}</span>
             </div>
           )}
         </CardContent>
@@ -50,12 +52,12 @@ export function ScreenResults({ results }: { results: QuestionResults }) {
           <CardContent className="p-6 lg:p-8">
             {closest.length > 0 && (
               <div className="mb-6">
-                <h2 className="mb-4 text-2xl">Closest guesses</h2>
+                <h2 className="mb-4 text-2xl">{t('Closest guesses')}</h2>
                 <ClosestGuessesList entries={closest} limit={3} />
               </div>
             )}
             <h2 className="mb-4 flex items-center gap-2 text-2xl">
-              <Trophy className="size-6" /> Standings
+              <Trophy className="size-6" /> {t('Standings')}
             </h2>
             <LeaderboardList
               entries={results.leaderboard}

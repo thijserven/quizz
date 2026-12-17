@@ -1,6 +1,7 @@
 import { Crown } from 'lucide-react';
 import { type RefObject, useLayoutEffect, useRef } from 'react';
 import { AvatarDisplay } from '@/components/AvatarPicker';
+import { useI18n } from '@/i18n';
 import type { Body } from './physics';
 
 export interface PickerPlayer {
@@ -105,6 +106,7 @@ interface WinnerOverlayProps {
 
 /** Celebration shown on top of the board once the quiz maker is decided. */
 export function WinnerOverlay({ player, caption }: WinnerOverlayProps) {
+  const { t } = useI18n();
   return (
     <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/50 backdrop-blur-sm">
       <div
@@ -124,7 +126,7 @@ export function WinnerOverlay({ player, caption }: WinnerOverlayProps) {
             <AvatarDisplay avatar={player.avatar} size={96} />
           </div>
           <div className="mt-1 text-2xl font-extrabold text-white">{player.username}</div>
-          <div className="text-sm font-semibold text-[#fbbf24]">makes the next quiz!</div>
+          <div className="text-sm font-semibold text-[#fbbf24]">{t('makes the next quiz!')}</div>
         </div>
       </div>
     </div>

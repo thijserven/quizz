@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { countBlanks, hasQuestionImage, quadColor } from '@/helpers';
 import { arrayMove, usePointerReorder } from '@/hooks/usePointerReorder';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { QuestionPayload } from '@/types';
 
@@ -86,6 +87,7 @@ export function QuestionScreen({
   onGeoSubmit,
   onMatchingSubmit,
 }: Props) {
+  const { t } = useI18n();
   const isTrueFalse = question.questionType === 'true_false';
   const isOpenText = question.questionType === 'open_text';
   const isClosestTo = question.questionType === 'closest_to';
@@ -199,22 +201,22 @@ export function QuestionScreen({
     // No image/media: the question takes the free space instead of a blank gap.
     const hasVisual = question.mediaType ? !controller : showImage;
     const hint = isMultiSelect
-      ? 'Select all correct answers'
+      ? t('Select all correct answers')
       : isPoll
-        ? 'Poll: no right answer, just vote'
+        ? t('Poll: no right answer, just vote')
         : null;
     return (
       <div className="q-compact mx-auto max-w-[900px]">
         <div className="flex shrink-0 items-center gap-3">
           <span className="question-counter shrink-0" style={{ marginBottom: 0 }}>
-            Q{question.questionIndex + 1}/{question.totalQuestions}
+            {t('Q{n}/{total}', { n: question.questionIndex + 1, total: question.totalQuestions })}
           </span>
           <TimerBar timeLeft={timeLeft} totalSec={question.timeSec} className="flex-1 gap-3" />
         </div>
 
         {controllerMedia && (
           <p className="inline-flex shrink-0 items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground">
-            <Presentation className="size-4" /> Listen / watch on the big screen
+            <Presentation className="size-4" /> {t('Listen / watch on the big screen')}
           </p>
         )}
         {showQuestionText && (
@@ -244,8 +246,8 @@ export function QuestionScreen({
                 disabled={jokersUsed.pass}
                 title={
                   jokersUsed.pass
-                    ? 'Pass already used'
-                    : 'Skip this question and receive the base score'
+                    ? t('Pass already used')
+                    : t('Skip this question and receive the base score')
                 }
                 onClick={onPassJoker}
               >
@@ -255,7 +257,7 @@ export function QuestionScreen({
                   ) : (
                     <SkipForward className="size-4" />
                   )}{' '}
-                  Pass
+                  {t('Pass')}
                 </span>
               </Button>
             )}
@@ -265,7 +267,9 @@ export function QuestionScreen({
                 variant="warning"
                 size="sm"
                 disabled={jokersUsed.fiftyFifty}
-                title={jokersUsed.fiftyFifty ? '50/50 already used' : 'Eliminate 2 wrong answers'}
+                title={
+                  jokersUsed.fiftyFifty ? t('50/50 already used') : t('Eliminate 2 wrong answers')
+                }
                 onClick={onFiftyFiftyJoker}
               >
                 <span className="inline-flex items-center gap-1.5">
@@ -278,7 +282,7 @@ export function QuestionScreen({
 
         {isTrueFalse ? (
           <QuadOptionGrid
-            options={['True', 'False']}
+            options={[t('True'), t('False')]}
             selectedIndex={selectedIndex}
             colorFor={(i) => (i === 0 ? '#1f9d57' : '#e2455a')}
             badgeFor={(i) => (i === 0 ? <Check className="size-5" /> : <X className="size-5" />)}
@@ -304,10 +308,13 @@ export function QuestionScreen({
               disabled={multiSelectSubmitted || selectedIndices.length === 0}
             >
               {multiSelectSubmitted ? (
-                'Submitted!'
+                t('Submitted!')
               ) : (
                 <span className="inline-flex items-center gap-1.5">
-                  Submit {selectedIndices.length > 0 ? `(${selectedIndices.length} selected)` : ''}
+                  {t('Submit')}{' '}
+                  {selectedIndices.length > 0
+                    ? `(${t('{count} selected', { count: selectedIndices.length })})`
+                    : ''}
                   <ArrowRight className="size-4" />
                 </span>
               )}
@@ -334,11 +341,14 @@ export function QuestionScreen({
       >
         <div className="question-header">
           <div className="question-counter">
-            Question {question.questionIndex + 1} of {question.totalQuestions}
+            {t('Question {n} of {total}', {
+              n: question.questionIndex + 1,
+              total: question.totalQuestions,
+            })}
           </div>
           {controllerMedia ? (
             <p className="my-2 inline-flex w-full items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground">
-              <Presentation className="size-4" /> Listen / watch on the big screen
+              <Presentation className="size-4" /> {t('Listen / watch on the big screen')}
             </p>
           ) : question.mediaType ? (
             <QuestionMedia url={question.mediaUrl} kind={question.mediaType} className="my-3" />
@@ -362,7 +372,7 @@ export function QuestionScreen({
                 textAlign: 'center',
               }}
             >
-              Pick the closest number ({rangeMin}–{rangeMax})
+              {t('Pick the closest number ({min}–{max})', { min: rangeMin, max: rangeMax })}
             </p>
           )}
           {isPoll && (
@@ -374,7 +384,7 @@ export function QuestionScreen({
                 textAlign: 'center',
               }}
             >
-              Poll: no right answer, just vote
+              {t('Poll: no right answer, just vote')}
             </p>
           )}
           {isMultiSelect && (
@@ -386,14 +396,14 @@ export function QuestionScreen({
                 textAlign: 'center',
               }}
             >
-              Select all correct answers
+              {t('Select all correct answers')}
             </p>
           )}
           <TimerBar timeLeft={timeLeft} totalSec={question.timeSec} className="mt-4 gap-3" />
           {/* Answer counter */}
           {totalPlayers > 0 && (
             <div className="answer-counter">
-              {answeredCount} / {totalPlayers} answered
+              {t('{answeredCount} / {totalPlayers} answered', { answeredCount, totalPlayers })}
             </div>
           )}
         </div>
@@ -416,8 +426,8 @@ export function QuestionScreen({
                 disabled={jokersUsed.pass}
                 title={
                   jokersUsed.pass
-                    ? 'Pass already used'
-                    : 'Skip this question and receive the base score'
+                    ? t('Pass already used')
+                    : t('Skip this question and receive the base score')
                 }
                 onClick={onPassJoker}
               >
@@ -427,7 +437,7 @@ export function QuestionScreen({
                   ) : (
                     <SkipForward className="size-4" />
                   )}{' '}
-                  Pass
+                  {t('Pass')}
                 </span>
               </Button>
             )}
@@ -437,7 +447,9 @@ export function QuestionScreen({
                 variant="warning"
                 size="sm"
                 disabled={jokersUsed.fiftyFifty}
-                title={jokersUsed.fiftyFifty ? '50/50 already used' : 'Eliminate 2 wrong answers'}
+                title={
+                  jokersUsed.fiftyFifty ? t('50/50 already used') : t('Eliminate 2 wrong answers')
+                }
                 onClick={onFiftyFiftyJoker}
               >
                 <span className="inline-flex items-center gap-1.5">
@@ -451,7 +463,7 @@ export function QuestionScreen({
         {isTrueFalse ? (
           <QuadOptionGrid
             className="p-5"
-            options={['True', 'False']}
+            options={[t('True'), t('False')]}
             selectedIndex={selectedIndex}
             colorFor={(i) => (i === 0 ? '#1f9d57' : '#e2455a')}
             badgeFor={(i) => (i === 0 ? <Check className="size-5" /> : <X className="size-5" />)}
@@ -482,7 +494,10 @@ export function QuestionScreen({
                       htmlFor="closest-answer"
                       className="mb-2 block text-sm font-medium text-muted-foreground"
                     >
-                      Your answer — whole number between {rangeMin} and {rangeMax}
+                      {t('Your answer — whole number between {min} and {max}', {
+                        min: rangeMin,
+                        max: rangeMax,
+                      })}
                     </label>
                     <IntegerInput
                       id="closest-answer"
@@ -505,8 +520,11 @@ export function QuestionScreen({
                       className={`mb-3 text-sm ${outOfRange ? 'text-destructive' : 'text-muted-foreground'}`}
                     >
                       {outOfRange
-                        ? `Enter a whole number from ${rangeMin} to ${rangeMax}.`
-                        : `Range: ${rangeMin} – ${rangeMax}`}
+                        ? t('Enter a whole number from {min} to {max}.', {
+                            min: rangeMin,
+                            max: rangeMax,
+                          })
+                        : t('Range: {min} – {max}', { min: rangeMin, max: rangeMax })}
                     </p>
                     <Button
                       type="button"
@@ -517,10 +535,10 @@ export function QuestionScreen({
                       disabled={closestSubmitted || outOfRange}
                     >
                       {closestSubmitted ? (
-                        'Submitted!'
+                        t('Submitted!')
                       ) : (
                         <span className="inline-flex items-center gap-1.5">
-                          Submit Answer <ArrowRight className="size-4" />
+                          {t('Submit Answer')} <ArrowRight className="size-4" />
                         </span>
                       )}
                     </Button>
@@ -550,7 +568,7 @@ export function QuestionScreen({
                   fontWeight: 500,
                 }}
               >
-                Your answer
+                {t('Your answer')}
               </label>
               <Input
                 id="open-text-answer"
@@ -559,7 +577,7 @@ export function QuestionScreen({
                 onChange={(e) => onOpenTextChange(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && !openTextSubmitted && onOpenTextSubmit()}
                 disabled={openTextSubmitted}
-                placeholder="Type your answer…"
+                placeholder={t('Type your answer…')}
                 className="mb-3 text-lg"
               />
               <Button
@@ -571,10 +589,10 @@ export function QuestionScreen({
                 disabled={openTextSubmitted || !openTextInput.trim()}
               >
                 {openTextSubmitted ? (
-                  'Submitted!'
+                  t('Submitted!')
                 ) : (
                   <span className="inline-flex items-center gap-1.5">
-                    Submit Answer <ArrowRight className="size-4" />
+                    {t('Submit Answer')} <ArrowRight className="size-4" />
                   </span>
                 )}
               </Button>
@@ -598,10 +616,13 @@ export function QuestionScreen({
               disabled={multiSelectSubmitted || selectedIndices.length === 0}
             >
               {multiSelectSubmitted ? (
-                'Submitted!'
+                t('Submitted!')
               ) : (
                 <span className="inline-flex items-center gap-1.5">
-                  Submit {selectedIndices.length > 0 ? `(${selectedIndices.length} selected)` : ''}
+                  {t('Submit')}{' '}
+                  {selectedIndices.length > 0
+                    ? `(${t('{count} selected', { count: selectedIndices.length })})`
+                    : ''}
                   <ArrowRight className="size-4" />
                 </span>
               )}
@@ -652,10 +673,10 @@ export function QuestionScreen({
                 disabled={localSubmitted || fillValues.slice(0, blankCount).some((v) => !v.trim())}
               >
                 {localSubmitted ? (
-                  'Submitted!'
+                  t('Submitted!')
                 ) : (
                   <span className="inline-flex items-center gap-1.5">
-                    Submit Answer <ArrowRight className="size-4" />
+                    {t('Submit Answer')} <ArrowRight className="size-4" />
                   </span>
                 )}
               </Button>
@@ -664,8 +685,9 @@ export function QuestionScreen({
         ) : isOrdering ? (
           <div className="p-5">
             <p className="mb-2 text-center text-sm" style={{ color: 'var(--text2)' }}>
-              Drag (or focus a handle and use the arrow keys) to arrange the items into the correct
-              order
+              {t(
+                'Drag (or focus a handle and use the arrow keys) to arrange the items into the correct order',
+              )}
             </p>
             <div
               className={cn(
@@ -688,7 +710,7 @@ export function QuestionScreen({
                 >
                   <button
                     type="button"
-                    aria-label="Reorder — drag or use arrow keys"
+                    aria-label={t('Reorder — drag or use arrow keys')}
                     disabled={localSubmitted}
                     {...reorder.handleProps(pos)}
                     className="flex shrink-0 cursor-grab touch-none items-center text-muted-foreground active:cursor-grabbing disabled:cursor-default disabled:opacity-40"
@@ -716,10 +738,10 @@ export function QuestionScreen({
               disabled={localSubmitted}
             >
               {localSubmitted ? (
-                'Submitted!'
+                t('Submitted!')
               ) : (
                 <span className="inline-flex items-center gap-1.5">
-                  Submit Order <ArrowRight className="size-4" />
+                  {t('Submit Order')} <ArrowRight className="size-4" />
                 </span>
               )}
             </Button>
@@ -727,7 +749,7 @@ export function QuestionScreen({
         ) : isGeo ? (
           <div className="p-5">
             <p className="mb-2 text-center text-sm" style={{ color: 'var(--text2)' }}>
-              Drop your pin on the map — closest to the real spot wins
+              {t('Drop your pin on the map — closest to the real spot wins')}
             </p>
             <MapPicker
               value={pinPoint}
@@ -743,20 +765,20 @@ export function QuestionScreen({
               disabled={localSubmitted || !pinPoint}
             >
               {localSubmitted ? (
-                'Submitted!'
+                t('Submitted!')
               ) : pinPoint ? (
                 <span className="inline-flex items-center gap-1.5">
-                  Submit pin <ArrowRight className="size-4" />
+                  {t('Submit pin')} <ArrowRight className="size-4" />
                 </span>
               ) : (
-                'Tap the map to place your pin'
+                t('Tap the map to place your pin')
               )}
             </Button>
           </div>
         ) : isMatching ? (
           <div className="p-5">
             <p className="mb-3 text-center text-sm" style={{ color: 'var(--text2)' }}>
-              Tap a left item, then tap its match on the right
+              {t('Tap a left item, then tap its match on the right')}
             </p>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-2">
@@ -837,10 +859,10 @@ export function QuestionScreen({
               disabled={localSubmitted}
             >
               {localSubmitted ? (
-                'Submitted!'
+                t('Submitted!')
               ) : (
                 <span className="inline-flex items-center gap-1.5">
-                  Submit Matches <ArrowRight className="size-4" />
+                  {t('Submit Matches')} <ArrowRight className="size-4" />
                 </span>
               )}
             </Button>

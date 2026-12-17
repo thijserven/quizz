@@ -1,4 +1,5 @@
 import { isSlideType, type QuestionWithKey, validateClosestToQuestion, withKey } from '@/helpers';
+import { translate } from '@/i18n';
 import { normalizeQuestion } from '@/pages/admin/components/studio/questionOps';
 import type { ImportPayload, QuizTranslationPayload } from '@/types';
 
@@ -385,21 +386,27 @@ export function parseQuizImportJson(
   try {
     payload = JSON.parse(text);
   } catch {
-    return { ok: false, error: 'Invalid JSON — please check the format' };
+    return { ok: false, error: translate('Invalid JSON — please check the format') };
   }
   if (!Array.isArray(payload.questions) || payload.questions.length === 0) {
-    return { ok: false, error: 'JSON must have a non-empty "questions" array' };
+    return { ok: false, error: translate('JSON must have a non-empty "questions" array') };
   }
   if (requireTitle && !payload.title) {
-    return { ok: false, error: 'JSON must have "title" and a non-empty "questions" array' };
+    return {
+      ok: false,
+      error: translate('JSON must have "title" and a non-empty "questions" array'),
+    };
   }
   if (payload.questions.every((q) => isSlideType(q.questionType))) {
-    return { ok: false, error: 'JSON must have at least one question, not only slides' };
+    return { ok: false, error: translate('JSON must have at least one question, not only slides') };
   }
   for (let i = 0; i < payload.questions.length; i++) {
     const q = payload.questions[i];
     if (isSlideType(q.questionType) && !q.text?.trim()) {
-      return { ok: false, error: `Slide ${i + 1} is missing "text" (its title)` };
+      return {
+        ok: false,
+        error: translate('Slide {n} is missing "text" (its title)', { n: i + 1 }),
+      };
     }
     if ((q.questionType ?? 'multiple_choice') === 'closest_to') {
       const err = validateClosestToQuestion(q, i);
@@ -433,26 +440,33 @@ export function parseQuizTranslationJson(
   try {
     payload = JSON.parse(text);
   } catch {
-    return { ok: false, error: 'Invalid JSON — please check the format' };
+    return { ok: false, error: translate('Invalid JSON — please check the format') };
   }
   const resolvedLocale = locale?.trim() || payload.locale?.trim();
   if (!resolvedLocale) {
-    return { ok: false, error: 'Enter a locale (e.g. "fr", "es-MX")' };
+    return { ok: false, error: translate('Enter a locale (e.g. "fr", "es-MX")') };
   }
   if (!Array.isArray(payload.questions) || payload.questions.length === 0) {
-    return { ok: false, error: 'JSON must have a non-empty "questions" array' };
+    return { ok: false, error: translate('JSON must have a non-empty "questions" array') };
   }
   if (expectedCount !== undefined && payload.questions.length !== expectedCount) {
     return {
       ok: false,
-      error: `This quiz has ${expectedCount} question(s), but the translation has ${payload.questions.length}. They must match in count and order.`,
+      error: translate(
+        'This quiz has {expected} question(s), but the translation has {actual}. They must match in count and order.',
+        { expected: expectedCount, actual: payload.questions.length },
+      ),
     };
   }
   for (let i = 0; i < payload.questions.length; i++) {
     const q = payload.questions[i];
-    if (!q.text?.trim()) return { ok: false, error: `Question ${i + 1} is missing "text"` };
+    if (!q.text?.trim())
+      return { ok: false, error: translate('Question {n} is missing "text"', { n: i + 1 }) };
     if (!Array.isArray(q.options)) {
-      return { ok: false, error: `Question ${i + 1} is missing an "options" array` };
+      return {
+        ok: false,
+        error: translate('Question {n} is missing an "options" array', { n: i + 1 }),
+      };
     }
   }
   return { ok: true, payload: { ...payload, locale: resolvedLocale } };

@@ -7,6 +7,7 @@ import { StatusBadge } from '@/components/StatusBadge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { mapDbQuestionToImport } from '@/helpers';
+import { fmtDate, useI18n } from '@/i18n';
 import CreatorNav from '../../components/CreatorNav';
 import { CompactQuizList } from '../../components/UserGroupCompactLists';
 import { UserGroupPanel } from '../../components/UserGroupPanel';
@@ -24,6 +25,7 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const basePath = useCreatorBase();
   const { confirm, alert } = useDialog();
+  const { t, tn } = useI18n();
   const showGroupedByUser = basePath === '/admin' && isSuperAdmin;
   const [quizzes, setQuizzes] = useState<Quiz[]>([]);
   const [activeSessions, setActiveSessions] = useState<Session[]>([]);
@@ -74,9 +76,9 @@ export default function Dashboard() {
 
   async function forceClose(sessionId: number) {
     const ok = await confirm({
-      title: 'Force-close session?',
-      message: 'All connected players will be disconnected.',
-      confirmText: 'Force-close',
+      title: t('Force-close session?'),
+      message: t('All connected players will be disconnected.'),
+      confirmText: t('Force-close'),
       variant: 'danger',
     });
     if (!ok) return;
@@ -90,7 +92,7 @@ export default function Dashboard() {
     if (!appConfig) {
       const { ok, data } = await api.get<AppConfig>('/api/admin/config');
       if (!ok || !data) {
-        await alert({ message: 'Could not load game settings. Please try again.' });
+        await alert({ message: t('Could not load game settings. Please try again.') });
         return;
       }
       setAppConfig(data);
@@ -117,9 +119,9 @@ export default function Dashboard() {
 
   async function deleteQuiz(id: number) {
     const ok = await confirm({
-      title: 'Delete quiz?',
-      message: 'This permanently deletes the quiz and all its data.',
-      confirmText: 'Delete',
+      title: t('Delete quiz?'),
+      message: t('This permanently deletes the quiz and all its data.'),
+      confirmText: t('Delete'),
       variant: 'danger',
     });
     if (!ok) return;
@@ -160,10 +162,8 @@ export default function Dashboard() {
             </div>
           )}
         </td>
-        <td className="px-4 py-3">{q.question_count} Q</td>
-        <td className="px-4 py-3 text-sm text-muted-foreground">
-          {new Date(q.created_at).toLocaleDateString()}
-        </td>
+        <td className="px-4 py-3">{t('{count} Q', { count: q.question_count })}</td>
+        <td className="px-4 py-3 text-sm text-muted-foreground">{fmtDate(q.created_at)}</td>
         <td className="px-4 py-3">
           <div className="flex justify-end gap-2">
             <Button
@@ -177,7 +177,7 @@ export default function Dashboard() {
                 '…'
               ) : (
                 <span className="flex items-center gap-1.5">
-                  <Play className="size-4" /> Start
+                  <Play className="size-4" /> {t('Start')}
                 </span>
               )}
             </Button>
@@ -187,20 +187,20 @@ export default function Dashboard() {
               size="sm"
               onClick={() => openPreview(q.id)}
               disabled={previewing === q.id}
-              title="Preview how this quiz looks — no session needed"
+              title={t('Preview how this quiz looks — no session needed')}
             >
               {previewing === q.id ? (
                 '…'
               ) : (
                 <span className="flex items-center gap-1.5">
-                  <Eye className="size-4" /> Preview
+                  <Eye className="size-4" /> {t('Preview')}
                 </span>
               )}
             </Button>
             <Button variant="secondary" size="sm" asChild>
               <Link to={`${basePath}/quiz/${q.id}/edit`}>
                 <span className="flex items-center gap-1.5">
-                  <Pencil className="size-4" /> Edit
+                  <Pencil className="size-4" /> {t('Edit')}
                 </span>
               </Link>
             </Button>
@@ -233,7 +233,7 @@ export default function Dashboard() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-70" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ok" />
                 </span>
-                {activeSessions.length} open session{activeSessions.length > 1 ? 's' : ''}
+                {tn(activeSessions.length, '{count} open session', '{count} open sessions')}
               </span>
               <div className="flex flex-col gap-2.5">
                 {activeSessions.map((s) => (
@@ -245,7 +245,7 @@ export default function Dashboard() {
                     <span className="min-w-0 flex-1 truncate font-semibold">{s.quiz_title}</span>
                     <span className="flex items-center gap-1.5 rounded-lg bg-muted px-2.5 py-1 font-mono text-sm tracking-wider text-brand">
                       <span className="text-[0.7rem] font-sans uppercase tracking-wide text-muted-foreground">
-                        PIN
+                        {t('PIN')}
                       </span>
                       {s.pin}
                     </span>
@@ -256,7 +256,7 @@ export default function Dashboard() {
                         onClick={() => navigate(`${basePath}/game/${s.id}`)}
                       >
                         <span className="flex items-center gap-1.5">
-                          Resume <ArrowRight className="size-4" />
+                          {t('Resume')} <ArrowRight className="size-4" />
                         </span>
                       </Button>
                       <Button
@@ -265,7 +265,7 @@ export default function Dashboard() {
                         size="icon-sm"
                         onClick={() => forceClose(s.id)}
                         disabled={closing === s.id}
-                        title="Force-close this session"
+                        title={t('Force-close this session')}
                         className="text-destructive hover:bg-destructive/10"
                       >
                         {closing === s.id ? '…' : <X className="size-4" />}
@@ -280,18 +280,18 @@ export default function Dashboard() {
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1>{showGroupedByUser ? 'All Quizzes' : 'My Quizzes'}</h1>
+            <h1>{showGroupedByUser ? t('All Quizzes') : t('My Quizzes')}</h1>
             <Subtitle>
-              {quizzes.length} quiz{quizzes.length !== 1 ? 'zes' : ''} total
+              {tn(quizzes.length, '{count} quiz total', '{count} quizzes total')}
               {showGroupedByUser && quizGroups.length > 0
-                ? ` · ${quizGroups.length} user${quizGroups.length !== 1 ? 's' : ''}`
+                ? ` · ${tn(quizGroups.length, '{count} user', '{count} users')}`
                 : ''}
             </Subtitle>
           </div>
           <Button size="lg" asChild>
             <Link to={`${basePath}/quiz/new`}>
               <span className="flex items-center gap-1.5">
-                <Plus className="size-4" /> Create Quiz
+                <Plus className="size-4" /> {t('Create Quiz')}
               </span>
             </Link>
           </Button>
@@ -301,10 +301,12 @@ export default function Dashboard() {
           <Card>
             <CardContent className="px-8 py-16 text-center">
               <FileText className="mx-auto mb-3 size-10 text-muted-foreground" />
-              <h2>No quizzes yet</h2>
-              <Subtitle className="mt-2 mb-6">Create your first quiz to get started</Subtitle>
+              <h2>{t('No quizzes yet')}</h2>
+              <Subtitle className="mt-2 mb-6">
+                {t('Create your first quiz to get started')}
+              </Subtitle>
               <Button size="lg" asChild>
-                <Link to={`${basePath}/quiz/new`}>Create Quiz</Link>
+                <Link to={`${basePath}/quiz/new`}>{t('Create Quiz')}</Link>
               </Button>
             </CardContent>
           </Card>
@@ -316,7 +318,7 @@ export default function Dashboard() {
                 email={group.email}
                 username={group.username}
                 count={group.items.length}
-                countLabel={group.items.length === 1 ? 'quiz' : 'quizzes'}
+                countLabel={group.items.length === 1 ? t('quiz') : t('quizzes')}
                 defaultOpen={index === 0}
               >
                 <CompactQuizList
@@ -351,10 +353,10 @@ export default function Dashboard() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border text-left text-muted-foreground">
-                      <th className="px-4 py-3 font-medium">Title</th>
-                      <th className="px-4 py-3 font-medium">Questions</th>
-                      <th className="px-4 py-3 font-medium">Created</th>
-                      <th className="px-4 py-3 text-right font-medium">Actions</th>
+                      <th className="px-4 py-3 font-medium">{t('Title')}</th>
+                      <th className="px-4 py-3 font-medium">{t('Questions')}</th>
+                      <th className="px-4 py-3 font-medium">{t('Created')}</th>
+                      <th className="px-4 py-3 text-right font-medium">{t('Actions')}</th>
                     </tr>
                   </thead>
                   <tbody>{quizzes.map(renderQuizRow)}</tbody>

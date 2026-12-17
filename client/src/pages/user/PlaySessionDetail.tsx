@@ -7,6 +7,7 @@ import UserNav from '@/components/UserNav';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuthFetch } from '@/hooks/useAuthFetch';
+import { fmtDateTime, fmtNumber, useI18n } from '@/i18n';
 import type { Player, Question, Session } from '@/types';
 
 interface PlaySessionData {
@@ -26,6 +27,7 @@ interface PlaySessionData {
 }
 
 export default function PlaySessionDetail() {
+  const { t } = useI18n();
   const { id } = useParams<{ id: string }>();
   const api = useAuthFetch();
   const [data, setData] = useState<PlaySessionData | null>(null);
@@ -41,7 +43,7 @@ export default function PlaySessionDetail() {
       .catch(() => setError('Could not load this game.'));
   }, [api, id]);
 
-  if (!data) return <PageLoading nav={<UserNav />} message={error ?? 'Loading…'} />;
+  if (!data) return <PageLoading nav={<UserNav />} message={t(error ?? 'Loading…')} />;
 
   const { session, myPlayerId, myRank, players, questions, answers } = data;
   const answerMap = new Map(answers.map((a) => [`${a.player_id}:${a.question_id}`, a]));
@@ -56,7 +58,7 @@ export default function PlaySessionDetail() {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/u/my-games">
               <span className="flex items-center gap-1.5">
-                <ArrowLeft className="size-4" /> Back
+                <ArrowLeft className="size-4" /> {t('Back')}
               </span>
             </Link>
           </Button>
@@ -64,7 +66,7 @@ export default function PlaySessionDetail() {
             <h1>{session.quiz_title}</h1>
             <Subtitle>
               PIN <code className="font-mono text-brand">{session.pin}</code>
-              {session.finished_at && ` · ${new Date(session.finished_at).toLocaleString()}`}
+              {session.finished_at && ` · ${fmtDateTime(session.finished_at)}`}
             </Subtitle>
           </div>
           <StatusBadge status={session.status} className="sm:ml-auto" />
@@ -73,23 +75,23 @@ export default function PlaySessionDetail() {
         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-border bg-muted/30 p-5 text-center">
             <div className="text-3xl font-extrabold text-brand">{myRank ?? '—'}</div>
-            <div className="mt-1 text-sm text-muted-foreground">Your rank</div>
+            <div className="mt-1 text-sm text-muted-foreground">{t('Your rank')}</div>
           </div>
           <div className="rounded-xl border border-border bg-muted/30 p-5 text-center">
             <div className="text-3xl font-extrabold text-brand">
-              {myPlayer?.total_score.toLocaleString() ?? 0}
+              {fmtNumber(myPlayer?.total_score ?? 0)}
             </div>
-            <div className="mt-1 text-sm text-muted-foreground">Your score</div>
+            <div className="mt-1 text-sm text-muted-foreground">{t('Your score')}</div>
           </div>
           <div className="rounded-xl border border-border bg-muted/30 p-5 text-center">
             <div className="text-3xl font-extrabold text-brand">{players.length}</div>
-            <div className="mt-1 text-sm text-muted-foreground">Players</div>
+            <div className="mt-1 text-sm text-muted-foreground">{t('Players')}</div>
           </div>
         </div>
 
         {session.status !== 'finished' && (
           <Button asChild className="mb-6">
-            <Link to={`/play/game/${session.id}`}>Resume game</Link>
+            <Link to={`/play/game/${session.id}`}>{t('Resume game')}</Link>
           </Button>
         )}
 
@@ -97,7 +99,7 @@ export default function PlaySessionDetail() {
           <Card>
             <CardContent className="p-6">
               <h2 className="mb-4 flex items-center gap-1.5">
-                <Trophy className="size-4" /> Final leaderboard
+                <Trophy className="size-4" /> {t('Final leaderboard')}
               </h2>
               <ul className="leaderboard" style={{ gap: 6 }}>
                 {sortedPlayers.map((p, i) => (
@@ -109,10 +111,10 @@ export default function PlaySessionDetail() {
                     <div className="lb-name">
                       {p.username}
                       {p.id === myPlayerId && (
-                        <span className="ml-1.5 text-xs text-primary">(you)</span>
+                        <span className="ml-1.5 text-xs text-primary">{t('(you)')}</span>
                       )}
                     </div>
-                    <div className="lb-score">{p.total_score.toLocaleString()}</div>
+                    <div className="lb-score">{fmtNumber(p.total_score)}</div>
                   </li>
                 ))}
               </ul>
@@ -121,25 +123,25 @@ export default function PlaySessionDetail() {
 
           <Card>
             <CardContent className="p-6">
-              <h2 className="mb-4">Your answers</h2>
+              <h2 className="mb-4">{t('Your answers')}</h2>
               {questions.map((q, qi) => {
                 const a = answerMap.get(`${myPlayerId}:${q.id}`);
                 return (
                   <div key={q.id} className="mb-3 border-b border-border pb-3 last:border-0">
                     <div className="text-sm font-semibold">
-                      Q{qi + 1}: {q.text.slice(0, 80)}
+                      {t('Q{n}:', { n: qi + 1 })} {q.text.slice(0, 80)}
                       {q.text.length > 80 ? '…' : ''}
                     </div>
                     <div className="mt-1 text-sm">
                       {a == null ? (
-                        <span className="text-muted-foreground">No answer</span>
+                        <span className="text-muted-foreground">{t('No answer')}</span>
                       ) : a.is_correct ? (
                         <span className="inline-flex items-center gap-1 text-ok">
-                          <Check className="size-4" /> Correct (+{a.score})
+                          <Check className="size-4" /> {t('Correct (+{score})', { score: a.score })}
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 text-destructive">
-                          <X className="size-4" /> Wrong
+                          <X className="size-4" /> {t('Wrong')}
                         </span>
                       )}
                     </div>

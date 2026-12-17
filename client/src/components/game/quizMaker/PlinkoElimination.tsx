@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { translate, useI18n } from '@/i18n';
 import { sound } from '@/lib/sound';
 import {
   type Body,
@@ -43,6 +44,7 @@ interface BinLayout {
  * lands in red, the same players drop again.
  */
 export function PlinkoElimination({ players, onStatus, onFinish }: PickerGameProps) {
+  const { t } = useI18n();
   const arenaRef = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
   const [scale, setScale] = useState(1);
@@ -104,7 +106,10 @@ export function PlinkoElimination({ players, onStatus, onFinish }: PickerGamePro
         el.style.transform = 'translate3d(-100px, -100px, 0)';
       }
       cb.current.onStatus(
-        `Round ${roundNo} — ${contenders.length} in the draw. Land in red and you stay in!`,
+        translate('Round {round} — {count} in the draw. Land in red and you stay in!', {
+          round: roundNo,
+          count: contenders.length,
+        }),
       );
     };
 
@@ -125,11 +130,15 @@ export function PlinkoElimination({ players, onStatus, onFinish }: PickerGamePro
       }
       setDanger(new Set(survivors));
       if (survivors.length === 1) {
-        cb.current.onStatus(`${survivors[0]} is the last one in the red!`);
+        cb.current.onStatus(
+          translate('{name} is the last one in the red!', { name: survivors[0] }),
+        );
       } else if (survivors.length === 0) {
-        cb.current.onStatus('Nobody hit red — the same players drop again!');
+        cb.current.onStatus(translate('Nobody hit red — the same players drop again!'));
       } else {
-        cb.current.onStatus(`${survivors.length} landed in red — they stay in!`);
+        cb.current.onStatus(
+          translate('{count} landed in red — they stay in!', { count: survivors.length }),
+        );
       }
       phase = 'resolve';
       phaseTime = 0;
@@ -207,7 +216,7 @@ export function PlinkoElimination({ players, onStatus, onFinish }: PickerGamePro
       >
         {round > 0 && (
           <div className="absolute top-2 left-3 text-[11px] font-bold tracking-widest text-white/60 uppercase">
-            Round {round}
+            {t('Round {round}', { round })}
           </div>
         )}
         {pegs.map((peg) => (
@@ -233,7 +242,7 @@ export function PlinkoElimination({ players, onStatus, onFinish }: PickerGamePro
                   height: BIN_H,
                 }}
               >
-                {isRed ? 'IN' : 'SAFE'}
+                {isRed ? t('IN') : t('SAFE')}
               </div>
             );
           })}

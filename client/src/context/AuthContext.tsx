@@ -7,6 +7,7 @@ import {
   useMemo,
   useState,
 } from 'react';
+import { translate } from '@/i18n';
 import type { AuthRole, AuthUser } from '../types';
 
 export type LoginResult = { ok: false; error: string } | { ok: true; role: AuthRole };
@@ -56,7 +57,7 @@ async function fetchMe(token: string): Promise<MeResult> {
     playAvatar?: string | null;
   };
   if (!res.ok) {
-    return { ok: false, error: data.error ?? 'Unauthorized' };
+    return { ok: false, error: translate(data.error ?? 'Unauthorized') };
   }
   return {
     ok: true,
@@ -129,7 +130,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({ email: identifier, password }),
       });
       const data = await res.json();
-      if (!res.ok) return { ok: false, error: (data.error as string) ?? 'Login failed' };
+      if (!res.ok) return { ok: false, error: translate((data.error as string) ?? 'Login failed') };
       return applyToken(data.token as string);
     },
     [applyToken],
@@ -143,7 +144,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({ email, password, username }),
       });
       const data = await res.json();
-      if (!res.ok) return (data.error as string) ?? 'Registration failed';
+      if (!res.ok) return translate((data.error as string) ?? 'Registration failed');
       const result = await applyToken(data.token as string);
       return result.ok ? null : result.error;
     },

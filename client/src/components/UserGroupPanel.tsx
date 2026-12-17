@@ -1,5 +1,6 @@
 import { ChevronDown, Settings } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 interface UserGroupPanelProps {
@@ -25,6 +26,7 @@ export function UserGroupPanel({
   defaultOpen = false,
   children,
 }: UserGroupPanelProps) {
+  const { t } = useI18n();
   const isAdmin = username === 'Platform admin';
 
   return (
@@ -42,7 +44,7 @@ export function UserGroupPanel({
           {isAdmin ? <Settings className="size-5" /> : userInitials(username)}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-semibold">{username}</div>
+          <div className="truncate font-semibold">{isAdmin ? t(username) : username}</div>
           {email && <div className="truncate text-sm text-muted-foreground">{email}</div>}
         </div>
         <span className="shrink-0 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">

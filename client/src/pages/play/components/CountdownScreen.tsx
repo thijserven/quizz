@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { PageCenter } from '@/components/layout';
+import { useI18n } from '@/i18n';
 
 interface Props {
   seconds: number;
 }
 
 export function CountdownScreen({ seconds }: Props) {
+  const { t } = useI18n();
   const [count, setCount] = useState(seconds);
 
   useEffect(() => {
@@ -14,17 +16,17 @@ export function CountdownScreen({ seconds }: Props) {
     return () => clearTimeout(id);
   }, [count]);
 
-  const label = count > 0 ? String(count) : 'GO!';
+  const label = count > 0 ? String(count) : t('GO!');
 
   return (
     <PageCenter className="gap-2.5">
       <div className="mono-label" style={{ letterSpacing: '0.24em', color: 'var(--text2)' }}>
-        Get ready…
+        {t('Get ready…')}
       </div>
       <div className="countdown-number" key={label}>
         {label}
       </div>
-      <div className="text-base text-muted-foreground">First question coming up</div>
+      <div className="text-base text-muted-foreground">{t('First question coming up')}</div>
     </PageCenter>
   );
 }

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { parseYouTubeId, parseYouTubeStart } from '@/helpers';
 import { useAuthFetch } from '@/hooks/useAuthFetch';
+import { translate, useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import { Input } from './Input';
 
@@ -30,11 +31,11 @@ interface Provider {
 export type MediaTab = 'image' | 'gif' | 'video' | 'audio';
 type Tab = MediaTab;
 
-const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
-  { id: 'image', label: 'Images', icon: ImageIcon },
-  { id: 'gif', label: 'GIFs', icon: ImagePlay },
-  { id: 'video', label: 'Video', icon: Video },
-  { id: 'audio', label: 'Audio', icon: Music },
+const tabs = (): { id: Tab; label: string; icon: LucideIcon }[] => [
+  { id: 'image', label: translate('Images'), icon: ImageIcon },
+  { id: 'gif', label: translate('GIFs'), icon: ImagePlay },
+  { id: 'video', label: translate('Video'), icon: Video },
+  { id: 'audio', label: translate('Audio'), icon: Music },
 ];
 
 // Which provider tab backs each picker tab. Video/audio have no search provider
@@ -53,6 +54,7 @@ interface Props {
 }
 
 export function MediaPicker({ open, onClose, onPick, allow }: Props) {
+  const { t } = useI18n();
   const api = useAuthFetch();
   const [providers, setProviders] = useState<Provider[]>([]);
   const [tab, setTab] = useState<Tab>('image');
@@ -167,8 +169,8 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
   const isYouTubeTab = tab === 'video' || tab === 'audio';
   // GIFs need a configured provider (Giphy); Images/Video/Audio always work.
   const hasGif = providers.some((p) => p.tab === 'gif');
-  const visibleTabs = TABS.filter(
-    (t) => (!allow || allow.includes(t.id)) && (t.id !== 'gif' || hasGif),
+  const visibleTabs = tabs().filter(
+    (x) => (!allow || allow.includes(x.id)) && (x.id !== 'gif' || hasGif),
   );
 
   return (
@@ -178,25 +180,25 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
         showCloseButton
       >
         <DialogHeader>
-          <DialogTitle>Add media</DialogTitle>
+          <DialogTitle>{t('Add media')}</DialogTitle>
         </DialogHeader>
 
         {/* Tabs */}
         {visibleTabs.length > 1 && (
           <div className="flex gap-1 rounded-lg border border-border bg-muted/40 p-1">
-            {visibleTabs.map((t) => (
+            {visibleTabs.map((x) => (
               <button
-                key={t.id}
+                key={x.id}
                 type="button"
-                onClick={() => setTab(t.id)}
+                onClick={() => setTab(x.id)}
                 className={cn(
                   'flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                  tab === t.id
+                  tab === x.id
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:text-foreground',
                 )}
               >
-                <t.icon className="size-4" /> {t.label}
+                <x.icon className="size-4" /> {x.label}
               </button>
             ))}
           </div>
@@ -219,7 +221,7 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
           </div>
         )}
 
-        {error && <p className="text-sm text-destructive">{error}</p>}
+        {error && <p className="text-sm text-destructive">{t(error)}</p>}
 
         {isYouTubeTab ? (
           /* Video / Audio — paste a YouTube link (embed), exactly like before */
@@ -227,8 +229,8 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
             <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
               {tab === 'audio' ? <Music className="size-4" /> : <Video className="size-4" />}
               {tab === 'audio'
-                ? 'YouTube link — plays sound only, video hidden'
-                : 'YouTube video link — embedded player'}
+                ? t('YouTube link — plays sound only, video hidden')
+                : t('YouTube video link — embedded player')}
             </span>
             <form
               onSubmit={(e) => {
@@ -243,19 +245,20 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
                 type="url"
                 value={pasteUrl}
                 onChange={(e) => setPasteUrl(e.target.value)}
-                placeholder="https://www.youtube.com/watch?v=…  or  https://youtu.be/…"
+                placeholder={t('https://www.youtube.com/watch?v=…  or  https://youtu.be/…')}
                 autoFocus
               />
               <Button type="submit" disabled={!pasteUrl.trim()}>
-                Add {tab === 'audio' ? 'audio' : 'video'}
+                {tab === 'audio' ? t('Add audio') : t('Add video')}
               </Button>
             </form>
             <p className="text-xs text-muted-foreground">
-              Tip: add <code className="rounded bg-border px-1">?t=90</code> (or{' '}
-              <code className="rounded bg-border px-1">&t=1m30s</code>) to the link to start partway
-              in.
+              {t('Tip: add {a} (or {b}) to the link to start partway in.', {
+                a: '?t=90',
+                b: '&t=1m30s',
+              })}
               {pasteUrl && parseYouTubeStart(pasteUrl) > 0 && (
-                <> Starts at {parseYouTubeStart(pasteUrl)}s.</>
+                <> {t('Starts at {seconds}s.', { seconds: parseYouTubeStart(pasteUrl) })}</>
               )}
             </p>
             {pasteUrl && parseYouTubeId(pasteUrl) ? (
@@ -266,7 +269,7 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
               />
             ) : pasteUrl ? (
               <p className="text-sm text-destructive">
-                That doesn't look like a YouTube link — paste a youtube.com or youtu.be URL.
+                {t("That doesn't look like a YouTube link — paste a youtube.com or youtu.be URL.")}
               </p>
             ) : null}
           </div>
@@ -285,11 +288,11 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
                   className="flex-1"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder={`Search ${tab === 'gif' ? 'GIFs' : 'images'}…`}
+                  placeholder={tab === 'gif' ? t('Search GIFs…') : t('Search images…')}
                   autoFocus
                 />
                 <Button type="submit" disabled={loading || !query.trim()}>
-                  {loading ? '…' : 'Search'}
+                  {loading ? '…' : t('Search')}
                 </Button>
               </form>
             )}
@@ -298,7 +301,11 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
             <div className="studio-scroll min-h-0 flex-1 overflow-y-auto">
               {items.length === 0 ? (
                 <p className="py-8 text-center text-sm text-muted-foreground">
-                  {loading ? 'Loading…' : `No ${tab === 'gif' ? 'GIFs' : 'images'} found.`}
+                  {loading
+                    ? t('Loading…')
+                    : tab === 'gif'
+                      ? t('No GIFs found.')
+                      : t('No images found.')}
                 </p>
               ) : (
                 <>
@@ -328,7 +335,7 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
                         onClick={() => load(provider, lastQuery.current.get(provider) ?? '', true)}
                         disabled={loading}
                       >
-                        {loading ? 'Loading…' : 'Load more'}
+                        {loading ? t('Loading…') : t('Load more')}
                       </Button>
                     </div>
                   )}
@@ -344,7 +351,7 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
                 type="url"
                 value={pasteUrl}
                 onChange={(e) => setPasteUrl(e.target.value)}
-                placeholder="Or paste a direct image URL…"
+                placeholder={t('Or paste a direct image URL…')}
               />
               <Button
                 type="button"
@@ -352,7 +359,7 @@ export function MediaPicker({ open, onClose, onPick, allow }: Props) {
                 onClick={submitPaste}
                 disabled={!pasteUrl.trim()}
               >
-                Use URL
+                {t('Use URL')}
               </Button>
             </div>
           </>

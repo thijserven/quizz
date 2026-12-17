@@ -2,6 +2,7 @@ import { CircleHelp, Timer, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { TagChips } from '@/components/TagChips';
 import { formatTime, QUESTION_TYPE_META } from '@/helpers';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { QuizIntro } from '@/types';
 
@@ -20,11 +21,12 @@ interface Props {
 export function QuizIntroCard({
   intro,
   title,
-  typesHeading = 'Question types',
+  typesHeading,
   layout = 'row',
   footer,
   className,
 }: Props) {
+  const { t, tn } = useI18n();
   const isRow = layout === 'row';
   const heading = title ?? intro?.title;
 
@@ -85,8 +87,8 @@ export function QuizIntroCard({
         {intro && (
           <div className={cn('flex flex-wrap gap-2', isRow ? 'mt-3' : 'mt-4')}>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 text-sm font-medium">
-              <CircleHelp className="size-4" /> {intro.questionCount} question
-              {intro.questionCount === 1 ? '' : 's'}
+              <CircleHelp className="size-4" />{' '}
+              {tn(intro.questionCount, '{count} question', '{count} questions')}
             </span>
             {intro.totalTimeSec > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 text-sm font-medium">
@@ -99,7 +101,7 @@ export function QuizIntroCard({
         {intro && intro.typeCounts.length > 0 && (
           <div className={isRow ? 'mt-4' : 'mt-5'}>
             <p className="mb-2 text-[0.72rem] font-semibold uppercase tracking-wider text-muted-foreground">
-              {typesHeading}
+              {typesHeading ?? t('Question types')}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {intro.typeCounts.map(([type, count]) => {
@@ -111,7 +113,7 @@ export function QuizIntroCard({
                     className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-medium"
                   >
                     <Icon className="size-3.5" aria-hidden />
-                    {meta.label}
+                    {t(meta.label)}
                     {count > 1 && <b className="text-foreground">×{count}</b>}
                   </span>
                 );

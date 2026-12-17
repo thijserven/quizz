@@ -9,6 +9,7 @@ import { QuestionText } from '@/components/QuestionText';
 import { Button } from '@/components/ui/button';
 import { countBlanks, hasQuestionImage, isSlideType } from '@/helpers';
 import { useCountdown } from '@/hooks/useCountdown';
+import { useI18n } from '@/i18n';
 import { QuestionScreen } from '@/pages/play/components/QuestionScreen';
 import type { ImportQuestion, QuestionPayload, QuestionResults } from '@/types';
 
@@ -39,6 +40,7 @@ function shuffle<T>(items: T[]): T[] {
  * skippable timer.
  */
 export function QuizPreviewModal({ title, questions, onClose }: Props) {
+  const { t } = useI18n();
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>('question');
 
@@ -202,10 +204,10 @@ export function QuizPreviewModal({ title, questions, onClose }: Props) {
       {/* Top-left preview badge */}
       <div className="fixed left-3 top-3 z-[210] flex max-w-[calc(100%-4rem)] items-center gap-2 sm:left-4 sm:top-4">
         <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[var(--accent)] px-2 py-1.5 text-xs font-bold tracking-wide text-primary-foreground shadow-lg sm:px-2.5">
-          <Eye className="size-4" /> PREVIEW
+          <Eye className="size-4" /> {t('PREVIEW')}
         </span>
         <span className="truncate rounded-md bg-black/55 px-2 py-1.5 text-xs font-medium text-white backdrop-blur sm:max-w-[38vw] sm:px-2.5">
-          {title || 'Untitled quiz'}
+          {title || t('Untitled quiz')}
         </span>
       </div>
 
@@ -215,18 +217,18 @@ export function QuizPreviewModal({ title, questions, onClose }: Props) {
         variant="secondary"
         size="sm"
         onClick={onClose}
-        title="Close preview"
+        title={t('Close preview')}
         className="fixed right-3 top-3 z-[210] shadow-lg sm:right-4 sm:top-4"
       >
         <X className="size-4" />
-        <span className="hidden sm:inline"> Close</span>
+        <span className="hidden sm:inline"> {t('Close')}</span>
       </Button>
 
       {/* Bottom control bar */}
       <div className="fixed bottom-3 left-3 right-3 z-[210] flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-border bg-[var(--surface)] px-2 py-2 shadow-2xl sm:bottom-5 sm:left-1/2 sm:right-auto sm:w-auto sm:-translate-x-1/2 sm:gap-2 sm:rounded-full sm:px-3">
         <Button type="button" variant="ghost" size="sm" onClick={prev} disabled={index === 0}>
           <ArrowLeft className="size-4" />
-          <span className="hidden sm:inline"> Prev</span>
+          <span className="hidden sm:inline"> {t('Prev')}</span>
         </Button>
         <span className="px-1 text-sm font-semibold tabular-nums">
           {index + 1}/{questions.length}
@@ -234,20 +236,20 @@ export function QuizPreviewModal({ title, questions, onClose }: Props) {
         {phase === 'question' && !isSlide ? (
           <Button type="button" variant="default" size="sm" onClick={reveal}>
             <SkipForward className="size-4" />
-            <span className="hidden sm:inline"> Reveal answer</span>
-            <span className="sm:hidden"> Reveal</span>
+            <span className="hidden sm:inline"> {t('Reveal answer')}</span>
+            <span className="sm:hidden"> {t('Reveal')}</span>
           </Button>
         ) : (
           <Button type="button" variant="default" size="sm" onClick={next}>
             {index < questions.length - 1 ? (
               <>
-                <span className="hidden sm:inline">Next question </span>
-                <span className="sm:hidden">Next </span>
+                <span className="hidden sm:inline">{t('Next question')} </span>
+                <span className="sm:hidden">{t('Next')} </span>
                 <ArrowRight className="size-4" />
               </>
             ) : (
               <>
-                Finish <Check className="size-4" />
+                {t('Finish')} <Check className="size-4" />
               </>
             )}
           </Button>
@@ -319,11 +321,11 @@ export function QuizPreviewModal({ title, questions, onClose }: Props) {
                 >
                   {v ? (
                     <span className="inline-flex items-center justify-center gap-1.5">
-                      <Check className="size-4" /> Correct
+                      <Check className="size-4" /> {t('Correct')}
                     </span>
                   ) : (
                     <span className="inline-flex items-center justify-center gap-1.5">
-                      <X className="size-4" /> Incorrect
+                      <X className="size-4" /> {t('Incorrect')}
                     </span>
                   )}
                 </div>

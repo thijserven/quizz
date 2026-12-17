@@ -8,6 +8,7 @@ import { RichTextEditor } from '@/components/RichTextEditor';
 import { TagInput } from '@/components/TagInput';
 import { Button } from '@/components/ui/button';
 import { hasQuestionImage, isSlideType } from '@/helpers';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { ImportQuestion } from '@/types';
 import type { questionOps } from './questionOps';
@@ -45,6 +46,7 @@ function chip(active: boolean) {
 }
 
 export function PropertiesPanel({ q, ops, onChange }: Props) {
+  const { t } = useI18n();
   const { type } = ops;
   const supportsMulti = type === 'multiple_choice' || type === 'multi_select';
   const isSlide = isSlideType(type);
@@ -57,24 +59,24 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
     <div className="flex flex-col gap-6 p-4">
       {/* Question type */}
       <section>
-        <SectionTitle>Slide type</SectionTitle>
+        <SectionTitle>{t('Slide type')}</SectionTitle>
         <div className="flex flex-col gap-1.5">
-          {ALL_TYPES.map((t) => {
-            const Icon = TYPE_META[t].icon;
+          {ALL_TYPES.map((st) => {
+            const Icon = TYPE_META[st].icon;
             return (
               <button
-                key={t}
+                key={st}
                 type="button"
-                onClick={() => ops.setType(t)}
+                onClick={() => ops.setType(st)}
                 className={cn(
                   'flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-[0.85rem] font-semibold transition-colors',
-                  type === t
+                  type === st
                     ? 'border-primary/60 bg-primary/10 text-foreground'
                     : 'border-border text-muted-foreground hover:text-foreground',
                 )}
               >
                 <Icon className="size-4 shrink-0" />
-                {TYPE_META[t].label}
+                {t(TYPE_META[st].label)}
               </button>
             );
           })}
@@ -85,17 +87,17 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
       {(!isSlide || isHandRaise) && (
         <section>
           <SectionTitle icon={Timer}>
-            {isHandRaise ? 'Seconds to answer out loud' : 'Time limit'}
+            {isHandRaise ? t('Seconds to answer out loud') : t('Time limit')}
           </SectionTitle>
           <div className="flex flex-wrap gap-1.5">
-            {TIME_PRESETS.map((t) => (
+            {TIME_PRESETS.map((sec) => (
               <button
-                key={t}
+                key={sec}
                 type="button"
-                onClick={() => onChange('timeSec', t)}
-                className={chip((q.timeSec ?? 20) === t)}
+                onClick={() => onChange('timeSec', sec)}
+                className={chip((q.timeSec ?? 20) === sec)}
               >
-                {t}s
+                {sec}s
               </button>
             ))}
           </div>
@@ -113,22 +115,24 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
       {/* Points */}
       {(!isSlide || isHandRaise) && (
         <section>
-          <SectionTitle icon={Trophy}>{isHandRaise ? 'Points if right' : 'Points'}</SectionTitle>
+          <SectionTitle icon={Trophy}>
+            {isHandRaise ? t('Points if right') : t('Points')}
+          </SectionTitle>
           <div className="mb-2 flex gap-1.5">
             {POINT_PRESETS.map((p) => (
               <button
-                key={p.label}
+                key={t(p.label)}
                 type="button"
                 onClick={() => onChange('baseScore', p.value)}
                 className={cn(chip(q.baseScore === p.value), 'flex-1 text-center')}
               >
-                {p.label}
+                {t(p.label)}
               </button>
             ))}
           </div>
           <IntegerInput
             noMargin
-            label="Base score"
+            label={t('Base score')}
             min={0}
             step={50}
             value={q.baseScore}
@@ -139,10 +143,10 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
 
       {isHandRaise && (
         <section>
-          <SectionTitle icon={Trophy}>Points for others if wrong</SectionTitle>
+          <SectionTitle icon={Trophy}>{t('Points for others if wrong')}</SectionTitle>
           <IntegerInput
             noMargin
-            label="Every other player gets (0 = nobody)"
+            label={t('Every other player gets (0 = nobody)')}
             min={0}
             step={50}
             value={q.wrongOthersScore ?? 0}
@@ -154,21 +158,21 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
       {/* Answer options mode */}
       {supportsMulti && (
         <section>
-          <SectionTitle icon={ListChecks}>Answer options</SectionTitle>
+          <SectionTitle icon={ListChecks}>{t('Answer options')}</SectionTitle>
           <div className="flex gap-1.5">
             <button
               type="button"
               onClick={() => ops.setType('multiple_choice')}
               className={cn(chip(type === 'multiple_choice'), 'flex-1 text-center')}
             >
-              Single select
+              {t('Single select')}
             </button>
             <button
               type="button"
               onClick={() => ops.setType('multi_select')}
               className={cn(chip(type === 'multi_select'), 'flex-1 text-center')}
             >
-              Multi-select
+              {t('Multi-select')}
             </button>
           </div>
         </section>
@@ -178,10 +182,10 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
       {!isSlide && (
         <section>
           <TagInput
-            label="Tags"
+            label={t('Tags')}
             value={q.tags ?? []}
             onChange={(tags) => onChange('tags', tags)}
-            placeholder="Type a tag, press comma…"
+            placeholder={t('Type a tag, press comma…')}
           />
         </section>
       )}
@@ -189,16 +193,16 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
       {/* Explanation */}
       {!isSlide && (
         <section>
-          <p className="mb-2 text-sm font-medium">Explanation (shown after timer)</p>
+          <p className="mb-2 text-sm font-medium">{t('Explanation (shown after timer)')}</p>
           <RichTextEditor
             value={q.explanation ?? ''}
             onChange={(v) => onChange('explanation', v || undefined)}
-            placeholder="Why is this the answer?"
+            placeholder={t('Why is this the answer?')}
           />
           {hasExpImage && (
             <QuestionImage
               src={q.explanationImageUrl}
-              alt="Explanation"
+              alt={t('Explanation')}
               className="mt-2 max-h-40 w-full rounded-lg object-contain"
             />
           )}
@@ -212,7 +216,7 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
           )}
           <div className="mt-2 flex gap-2">
             <Button type="button" size="sm" variant="secondary" onClick={() => setPickerOpen(true)}>
-              {hasExpImage || hasExpMedia ? 'Replace media' : 'Add image, video or audio'}
+              {hasExpImage || hasExpMedia ? t('Replace media') : t('Add image, video or audio')}
             </Button>
             {(hasExpImage || hasExpMedia) && (
               <Button
@@ -221,7 +225,7 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
                 variant="destructive"
                 onClick={() => ops.clearExplanationMedia()}
               >
-                Remove
+                {t('Remove')}
               </Button>
             )}
           </div>

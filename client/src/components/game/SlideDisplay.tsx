@@ -4,6 +4,7 @@ import { QuestionImage } from '@/components/QuestionImage';
 import { QuestionText } from '@/components/QuestionText';
 import { RichText } from '@/components/RichText';
 import { hasQuestionImage } from '@/helpers';
+import { fmtNumber, useI18n } from '@/i18n';
 import type { SlidePayload } from '@/types';
 
 const STANDINGS_LIMIT = 10;
@@ -22,6 +23,7 @@ interface Props {
 
 /** A non-question slide: a section title with optional body and image, or live standings. */
 export function SlideDisplay({ slide, stage, playerId, onRaise, onJudge }: Props) {
+  const { t } = useI18n();
   const standings = slide.slideType === 'standings_slide';
   const entries = slide.leaderboard ?? [];
   const me = entries.find((e) => e.playerId === playerId);
@@ -75,12 +77,17 @@ export function SlideDisplay({ slide, stage, playerId, onRaise, onJudge }: Props
             />
             {me && me.rank > STANDINGS_LIMIT && (
               <p className="mt-3 text-center font-semibold">
-                You're #{me.rank} with {me.totalScore.toLocaleString()} points
+                {t("You're #{rank} with {points} points", {
+                  rank: me.rank,
+                  points: fmtNumber(me.totalScore),
+                })}
               </p>
             )}
           </div>
         ) : (
-          <p className="text-muted-foreground">The live standings appear here during the game.</p>
+          <p className="text-muted-foreground">
+            {t('The live standings appear here during the game.')}
+          </p>
         ))}
     </div>
   );

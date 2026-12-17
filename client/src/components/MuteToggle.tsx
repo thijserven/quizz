@@ -1,5 +1,6 @@
 import { Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
+import { useI18n } from '@/i18n';
 import { sound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 
@@ -9,6 +10,7 @@ interface Props {
 
 /** Small icon button toggling the global sound mute (persisted in localStorage). */
 export function MuteToggle({ className }: Props) {
+  const { t } = useI18n();
   const [muted, setMuted] = useState(() => sound.isMuted());
 
   const toggle = () => {
@@ -22,9 +24,9 @@ export function MuteToggle({ className }: Props) {
     <button
       type="button"
       onClick={toggle}
-      aria-label={muted ? 'Unmute sound' : 'Mute sound'}
+      aria-label={muted ? t('Unmute sound') : t('Mute sound')}
       aria-pressed={muted}
-      title={muted ? 'Unmute' : 'Mute'}
+      title={muted ? t('Unmute') : t('Mute')}
       style={{ background: 'var(--surface2)', color: 'var(--text2)' }}
       className={cn(
         'inline-flex h-9 w-9 items-center justify-center rounded-full border border-border transition-colors hover:text-foreground',

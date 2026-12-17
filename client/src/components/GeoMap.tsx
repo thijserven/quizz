@@ -1,6 +1,7 @@
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useEffect, useRef } from 'react';
+import { fmtNumber, translate } from '@/i18n';
 
 export interface LatLng {
   lat: number;
@@ -69,7 +70,9 @@ function guessLabel(guess: MapGuess): HTMLElement {
   if (guess.distanceKm != null) {
     const distance = document.createElement('span');
     distance.className = 'geo-guess-distance';
-    distance.textContent = `${Math.round(guess.distanceKm).toLocaleString()} km`;
+    distance.textContent = translate('{distance} km', {
+      distance: fmtNumber(Math.round(guess.distanceKm)),
+    });
     label.append(distance);
   }
   return label;

@@ -4,11 +4,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AppAlert } from '@/components/AppAlert';
 import { AppLogo, AuthCard, PageCenter, Subtitle } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { useI18n } from '@/i18n';
 import { Input } from '../../components/Input';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
 
 export default function UserRegister() {
+  const { t } = useI18n();
   const { registerUser } = useAuth();
   const { appName, allowedDomain, configStatus } = useApp();
   const navigate = useNavigate();
@@ -18,7 +20,7 @@ export default function UserRegister() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const domainHint = allowedDomain ? `@${allowedDomain}` : 'configured domain';
+  const domainHint = allowedDomain ? `@${allowedDomain}` : t('configured domain');
   // Only call registration "disabled" once the server has actually said so. While the
   // config is loading (or couldn't load) the form stays usable: the server checks the domain.
   const disabled = configStatus === 'ready' && !allowedDomain;
@@ -29,7 +31,7 @@ export default function UserRegister() {
     setLoading(true);
     const err = await registerUser(email, password, username);
     setLoading(false);
-    if (err) setError(err);
+    if (err) setError(t(err));
     else navigate('/u');
   }
 
@@ -44,10 +46,10 @@ export default function UserRegister() {
               </span>
             )}
           </AppLogo>
-          <Subtitle className="mt-2">Create your quiz creator account</Subtitle>
+          <Subtitle className="mt-2">{t('Create your quiz creator account')}</Subtitle>
           {allowedDomain && (
             <p className="text-muted-foreground text-sm mt-2">
-              Use an email ending in {domainHint}
+              {t('Use an email ending in {domain}', { domain: domainHint })}
             </p>
           )}
         </div>
@@ -56,14 +58,14 @@ export default function UserRegister() {
 
         {disabled && (
           <AppAlert variant="error" className="mb-4">
-            Registration is currently disabled (no allowed domain configured).
+            {t('Registration is currently disabled (no allowed domain configured).')}
           </AppAlert>
         )}
 
         <form onSubmit={handleSubmit}>
           <Input
             id="email"
-            label="Email"
+            label={t('Email')}
             type="email"
             autoComplete="email"
             placeholder={allowedDomain ? `you@${allowedDomain}` : 'you@company.com'}
@@ -74,10 +76,10 @@ export default function UserRegister() {
           />
           <Input
             id="username"
-            label="Display name"
+            label={t('Display name')}
             type="text"
             autoComplete="username"
-            placeholder="Your name"
+            placeholder={t('Your name')}
             required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -85,10 +87,10 @@ export default function UserRegister() {
           />
           <Input
             id="password"
-            label="Password"
+            label={t('Password')}
             type="password"
             autoComplete="new-password"
-            placeholder="At least 6 characters"
+            placeholder={t('At least 6 characters')}
             required
             minLength={6}
             value={password}
@@ -102,15 +104,15 @@ export default function UserRegister() {
             size="lg"
             className="mt-2 w-full"
           >
-            {loading ? 'Creating account…' : 'Create account'}
+            {loading ? t('Creating account…') : t('Create account')}
           </Button>
         </form>
 
         <p className="text-center text-muted-foreground text-sm mt-4">
-          Already have an account? <Link to="/login">Sign in</Link>
+          {t('Already have an account?')} <Link to="/login">{t('Sign in')}</Link>
         </p>
         <p className="text-center text-muted-foreground text-sm mt-2">
-          <Link to="/play">Join a game</Link> · <Link to="/">Home</Link>
+          <Link to="/play">{t('Join a game')}</Link> · <Link to="/">{t('Home')}</Link>
         </p>
       </AuthCard>
     </PageCenter>

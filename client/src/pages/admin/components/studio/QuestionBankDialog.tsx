@@ -18,6 +18,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useAuthFetch } from '@/hooks/useAuthFetch';
+import { fmtNumber, useI18n } from '@/i18n';
 import type { GeoPoint, ImportQuestion } from '@/types';
 
 interface BankSource {
@@ -99,6 +100,7 @@ function toQuizQuestion(q: BankQuestion, language: string): ImportQuestion {
 }
 
 export function QuestionBankDialog({ language, onAdd, onClose }: Props) {
+  const { t, tn } = useI18n();
   const api = useAuthFetch();
   const [meta, setMeta] = useState<BankMeta | null>(null);
   const [error, setError] = useState('');
@@ -173,32 +175,35 @@ export function QuestionBankDialog({ language, onAdd, onClose }: Props) {
     <Dialog open onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Question bank</DialogTitle>
+          <DialogTitle>{t('Question bank')}</DialogTitle>
           <DialogDescription>
             {meta
-              ? `${meta.total.toLocaleString()} ready-made questions in English. Map questions also come in French and follow the quiz's language.`
+              ? t(
+                  "{total} ready-made questions in English. Map questions also come in French and follow the quiz's language.",
+                  { total: fmtNumber(meta.total) },
+                )
               : ' '}
           </DialogDescription>
         </DialogHeader>
 
         {error ? (
-          <p className="py-8 text-center text-sm text-muted-foreground">{error}</p>
+          <p className="py-8 text-center text-sm text-muted-foreground">{t(error)}</p>
         ) : (
           <>
             <div className="flex flex-wrap gap-2">
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search questions…"
-                aria-label="Search questions"
+                placeholder={t('Search questions…')}
+                aria-label={t('Search questions')}
                 className="min-w-40 flex-1"
               />
               <Select value={category} onValueChange={setCategory}>
-                <SelectTrigger className="w-52" aria-label="Topic">
+                <SelectTrigger className="w-52" aria-label={t('Topic')}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={ALL}>All topics</SelectItem>
+                  <SelectItem value={ALL}>{t('All topics')}</SelectItem>
                   {meta?.categories.map((c) => (
                     <SelectItem key={c.name} value={c.name}>
                       {categoryLabel(c.name)} ({c.count})
@@ -207,33 +212,33 @@ export function QuestionBankDialog({ language, onAdd, onClose }: Props) {
                 </SelectContent>
               </Select>
               <Select value={difficulty} onValueChange={setDifficulty}>
-                <SelectTrigger className="w-36 capitalize" aria-label="Difficulty">
+                <SelectTrigger className="w-36 capitalize" aria-label={t('Difficulty')}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={ALL}>All levels</SelectItem>
+                  <SelectItem value={ALL}>{t('All levels')}</SelectItem>
                   {DIFFICULTIES.map((d) => (
                     <SelectItem key={d} value={d} className="capitalize">
-                      {d}
+                      {t(d)}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
               <Select value={type} onValueChange={setType}>
-                <SelectTrigger className="w-40" aria-label="Question type">
+                <SelectTrigger className="w-40" aria-label={t('Question type')}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={ALL}>All types</SelectItem>
-                  {TYPES.map((t) => (
-                    <SelectItem key={t.value} value={t.value}>
-                      {t.label}
+                  <SelectItem value={ALL}>{t('All types')}</SelectItem>
+                  {TYPES.map((ty) => (
+                    <SelectItem key={ty.value} value={ty.value}>
+                      {t(ty.label)}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
               <Button type="button" variant="outline" onClick={pickRandom} disabled={total === 0}>
-                <Dices className="size-4" /> Pick {RANDOM_COUNT} at random
+                <Dices className="size-4" /> {t('Pick {count} at random', { count: RANDOM_COUNT })}
               </Button>
             </div>
 
@@ -253,32 +258,36 @@ export function QuestionBankDialog({ language, onAdd, onClose }: Props) {
                   <span className="min-w-0 flex-1 text-sm">
                     <span className="block font-medium">{questionText(q, language)}</span>
                     <span className="mt-0.5 block text-xs text-muted-foreground">
-                      {categoryLabel(q.category)} · {q.difficulty}
-                      {q.correct ? ` · Answer: ${q.correct}` : ' · Map'}
+                      {categoryLabel(q.category)} · {t(q.difficulty)}
+                      {q.correct
+                        ? ` · ${t('Answer: {answer}', { answer: q.correct })}`
+                        : ` · ${t('Map')}`}
                     </span>
                   </span>
                 </label>
               ))}
               {!loading && results.length === 0 && (
                 <p className="p-8 text-center text-sm text-muted-foreground">
-                  No questions match these filters.
+                  {t('No questions match these filters.')}
                 </p>
               )}
             </div>
             {results.length < total && (
               <p className="text-xs text-muted-foreground">
-                Showing the first {results.length} of {total.toLocaleString()}. Filter or search to
-                narrow them down.
+                {t('Showing the first {count} of {total}. Filter or search to narrow them down.', {
+                  count: results.length,
+                  total: fmtNumber(total),
+                })}
               </p>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               {meta && (
                 <p className="text-xs text-muted-foreground">
-                  Questions from{' '}
+                  {t('Questions from')}{' '}
                   {meta.sources.map((s, i) => (
                     <span key={s.source}>
-                      {i > 0 && ' and '}
+                      {i > 0 && ` ${t('and')} `}
                       <a href={s.sourceUrl} target="_blank" rel="noreferrer" className="underline">
                         {s.source}
                       </a>{' '}
@@ -299,7 +308,7 @@ export function QuestionBankDialog({ language, onAdd, onClose }: Props) {
                   onAdd([...selected.values()].map((q) => toQuizQuestion(q, language)))
                 }
               >
-                Add {selected.size} question{selected.size === 1 ? '' : 's'}
+                {tn(selected.size, 'Add {count} question', 'Add {count} questions')}
               </Button>
             </div>
           </>

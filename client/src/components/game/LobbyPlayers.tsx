@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { AvatarDisplay } from '@/components/AvatarPicker';
 import { useSocketEvent } from '@/hooks/useSocket';
+import { useI18n } from '@/i18n';
 import type { PlayerInfo } from '@/types';
 
 interface FloatingReaction {
@@ -11,6 +12,7 @@ interface FloatingReaction {
 
 /** Joined-player chips with live lobby reactions, on the host lobby and the big screen. */
 export function LobbyPlayers({ players }: { players: PlayerInfo[] }) {
+  const { t } = useI18n();
   const [reactions, setReactions] = useState<FloatingReaction[]>([]);
   const nextId = useRef(0);
 
@@ -25,7 +27,7 @@ export function LobbyPlayers({ players }: { players: PlayerInfo[] }) {
     <div className="flex max-w-[820px] flex-wrap justify-center gap-[9px]">
       {players.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          Waiting for players to join
+          {t('Waiting for players to join')}
           <span className="dots">
             {' '}
             <span>.</span>

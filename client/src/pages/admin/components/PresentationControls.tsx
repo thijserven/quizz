@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { copyText } from '@/helpers';
+import { useI18n } from '@/i18n';
 
 interface PanelProps {
   baseUrl: string;
@@ -20,6 +21,7 @@ function isLocalUrl(url: string): boolean {
 
 /** Screen link and status strip at the top of the host console. */
 export function PresentationPanel({ baseUrl, pin, screenCount }: PanelProps) {
+  const { t } = useI18n();
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const screenUrl = `${baseUrl}/screen/${pin}`;
   const connected = screenCount > 0;
@@ -42,11 +44,11 @@ export function PresentationPanel({ baseUrl, pin, screenCount }: PanelProps) {
             className={`h-2.5 w-2.5 rounded-full ${connected ? 'bg-ok' : 'bg-warn'}`}
           />
           {connected
-            ? `Screen connected${screenCount > 1 ? ` (${screenCount})` : ''}`
-            : 'No screen connected'}
+            ? `${t('Screen connected')}${screenCount > 1 ? ` (${screenCount})` : ''}`
+            : t('No screen connected')}
         </output>
         <span className="hidden text-xs text-muted-foreground sm:inline">
-          Press N or → to advance
+          {t('Press N or → to advance')}
         </span>
         <div className="ml-auto flex flex-wrap gap-2">
           <Button
@@ -55,21 +57,21 @@ export function PresentationPanel({ baseUrl, pin, screenCount }: PanelProps) {
             variant={connected ? 'secondary' : 'default'}
             onClick={() => window.open(screenUrl, `quizz-screen-${pin}`, 'popup')}
           >
-            <Monitor className="size-4" /> Open screen
+            <Monitor className="size-4" /> {t('Open screen')}
           </Button>
           <Button type="button" size="sm" variant="ghost" onClick={copyLink}>
             {copyState === 'copied' ? <Check className="size-4" /> : <Copy className="size-4" />}
-            {copyState === 'copied' ? 'Copied' : 'Copy screen link'}
+            {copyState === 'copied' ? t('Copied') : t('Copy screen link')}
           </Button>
         </div>
         {copyState === 'failed' && (
           <div className="w-full">
             <p className="mb-1 text-sm text-warn">
-              Your browser blocked copying. Select this link and copy it yourself:
+              {t('Your browser blocked copying. Select this link and copy it yourself:')}
             </p>
             <Input
               readOnly
-              aria-label="Screen link"
+              aria-label={t('Screen link')}
               value={screenUrl}
               onFocus={(e) => e.target.select()}
             />
@@ -78,7 +80,7 @@ export function PresentationPanel({ baseUrl, pin, screenCount }: PanelProps) {
         {isLocalUrl(baseUrl) && (
           <p className="flex w-full items-center gap-1.5 text-sm text-warn">
             <TriangleAlert className="size-4 shrink-0" />
-            Phones can't reach localhost. Set a Public URL in Settings so the QR code works.
+            {t("Phones can't reach localhost. Set a Public URL in Settings so the QR code works.")}
           </p>
         )}
       </div>
@@ -100,21 +102,22 @@ export function PresentationActionBar({
   onFinishQuestion,
   onNextQuestion,
 }: BarProps) {
+  const { t } = useI18n();
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur sm:hidden">
       {phase === 'question' ? (
         <Button type="button" size="lg" className="w-full" onClick={onFinishQuestion}>
-          <Square className="size-4" /> Finish question
+          <Square className="size-4" /> {t('Finish question')}
         </Button>
       ) : (
         <Button type="button" size="lg" className="w-full" onClick={onNextQuestion}>
           {isLastQuestion ? (
             <>
-              <Flag className="size-4" /> Final scores
+              <Flag className="size-4" /> {t('Final scores')}
             </>
           ) : (
             <>
-              Next <ArrowRight className="size-4" />
+              {t('Next')} <ArrowRight className="size-4" />
             </>
           )}
         </Button>

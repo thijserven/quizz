@@ -5,6 +5,7 @@ import { QuestionDistribution } from '@/components/game/QuestionDistribution';
 import { MainContent } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { useI18n } from '@/i18n';
 import { sound } from '@/lib/sound';
 import type { NextPreview, QuestionResults } from '../../../types';
 import { UpNextCard } from './UpNextCard';
@@ -30,6 +31,7 @@ export function GameResults({
   onRemovePoints,
   onOpenPlayerAnswers,
 }: Props) {
+  const { t } = useI18n();
   const isClosestTo = results.questionType === 'closest_to';
   const closestList = results.closestRanking ?? [];
 
@@ -39,17 +41,17 @@ export function GameResults({
   useEffect(() => {
     setRevealed(false);
     sound.play('heartbeat');
-    const t = setTimeout(() => setRevealed(true), 1200);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setRevealed(true), 1200);
+    return () => clearTimeout(timer);
   }, [results.questionId]);
 
   return (
     <MainContent>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <h2>Results — Q{questionIndex + 1}</h2>
+        <h2>{t('Results — Q{n}', { n: questionIndex + 1 })}</h2>
         <div className="flex items-center gap-2">
           <Button type="button" variant="ghost" size="lg" onClick={onEndGame}>
-            End Game
+            {t('End Game')}
           </Button>
           <Button
             type="button"
@@ -59,11 +61,11 @@ export function GameResults({
           >
             {results.isLastQuestion ? (
               <span className="flex items-center gap-1.5">
-                <Flag className="size-4" /> Final Scores
+                <Flag className="size-4" /> {t('Final Scores')}
               </span>
             ) : (
               <span className="flex items-center gap-1.5">
-                Next <ArrowRight className="size-4" />
+                {t('Next')} <ArrowRight className="size-4" />
               </span>
             )}
             {results.autoAdvanceSec > 0 && (
@@ -83,7 +85,7 @@ export function GameResults({
           ) : (
             <div className="pre-reveal">
               <Heart className="pre-reveal-heart" fill="currentColor" />
-              <span>Revealing…</span>
+              <span>{t('Revealing…')}</span>
             </div>
           )}
         </CardContent>
@@ -92,7 +94,7 @@ export function GameResults({
       {isClosestTo && closestList.length > 0 && (
         <Card className="mb-4 w-full max-w-4xl">
           <CardContent className="p-6">
-            <h2 className="mb-4">Closest Guesses</h2>
+            <h2 className="mb-4">{t('Closest Guesses')}</h2>
             <ClosestGuessesList entries={closestList} limit={10} />
           </CardContent>
         </Card>
@@ -101,7 +103,7 @@ export function GameResults({
       <Card className="w-full max-w-4xl">
         <CardContent className="p-6">
           <h2 className="mb-4 flex items-center gap-1.5">
-            <Trophy className="size-4" /> Standings
+            <Trophy className="size-4" /> {t('Standings')}
           </h2>
           <LeaderboardList
             entries={results.leaderboard}
@@ -115,10 +117,10 @@ export function GameResults({
                     variant="ghost"
                     size="sm"
                     className="px-2 py-0.5 text-[0.7rem] text-destructive"
-                    title="Remove points for this question"
+                    title={t('Remove points for this question')}
                     onClick={() => onRemovePoints(e.playerId, results.questionId)}
                   >
-                    Remove pts
+                    {t('Remove pts')}
                   </Button>
                 )}
                 <Button
@@ -126,7 +128,7 @@ export function GameResults({
                   variant="ghost"
                   size="sm"
                   className="px-1.5 py-0.5 text-[0.8rem]"
-                  title="View all answers"
+                  title={t('View all answers')}
                   onClick={() => onOpenPlayerAnswers(e.playerId)}
                 >
                   ...

@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { toRichHtml } from '@/components/RichText';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -76,6 +77,7 @@ function ColorBtn({
   onPick: (c: string) => void;
   onClear: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <span className="relative flex items-center">
       <label
@@ -98,8 +100,8 @@ function ColorBtn({
       {value && (
         <button
           type="button"
-          title={`Clear ${label.toLowerCase()}`}
-          aria-label={`Clear ${label.toLowerCase()}`}
+          title={t('Clear {label}', { label: label.toLowerCase() })}
+          aria-label={t('Clear {label}', { label: label.toLowerCase() })}
           onMouseDown={(e) => e.preventDefault()}
           onClick={onClear}
           className="-ml-0.5 mr-0.5 text-[10px] leading-none text-muted-foreground hover:text-foreground"
@@ -118,6 +120,7 @@ const Sep = () => <span className="mx-1 h-5 w-px bg-border" aria-hidden />;
  * plain text as `value` and upgrades it on first edit.
  */
 export function RichTextEditor({ value, onChange, placeholder, className }: Props) {
+  const { t } = useI18n();
   const lastEmitted = useRef(value);
 
   const editor = useEditor({
@@ -185,87 +188,87 @@ export function RichTextEditor({ value, onChange, placeholder, className }: Prop
       )}
     >
       <div className="flex flex-wrap items-center gap-0.5 border-b border-border px-1.5 py-1">
-        <Btn icon={Bold} label="Bold" active={s.bold} onClick={() => c().toggleBold().run()} />
+        <Btn icon={Bold} label={t('Bold')} active={s.bold} onClick={() => c().toggleBold().run()} />
         <Btn
           icon={Italic}
-          label="Italic"
+          label={t('Italic')}
           active={s.italic}
           onClick={() => c().toggleItalic().run()}
         />
         <Btn
           icon={UnderlineIcon}
-          label="Underline"
+          label={t('Underline')}
           active={s.underline}
           onClick={() => c().toggleUnderline().run()}
         />
         <Btn
           icon={Strikethrough}
-          label="Strikethrough"
+          label={t('Strikethrough')}
           active={s.strike}
           onClick={() => c().toggleStrike().run()}
         />
         <Sep />
         <Btn
           icon={Heading1}
-          label="Heading 1"
+          label={t('Heading 1')}
           active={s.h1}
           onClick={() => c().toggleHeading({ level: 1 }).run()}
         />
         <Btn
           icon={Heading2}
-          label="Heading 2"
+          label={t('Heading 2')}
           active={s.h2}
           onClick={() => c().toggleHeading({ level: 2 }).run()}
         />
         <Btn
           icon={Heading3}
-          label="Heading 3"
+          label={t('Heading 3')}
           active={s.h3}
           onClick={() => c().toggleHeading({ level: 3 }).run()}
         />
         <Sep />
         <Btn
           icon={List}
-          label="Bullet list"
+          label={t('Bullet list')}
           active={s.ul}
           onClick={() => c().toggleBulletList().run()}
         />
         <Btn
           icon={ListOrdered}
-          label="Numbered list"
+          label={t('Numbered list')}
           active={s.ol}
           onClick={() => c().toggleOrderedList().run()}
         />
         <Sep />
         <Btn
           icon={AlignLeft}
-          label="Align left"
+          label={t('Align left')}
           active={s.left}
           onClick={() => c().setTextAlign('left').run()}
         />
         <Btn
           icon={AlignCenter}
-          label="Align center"
+          label={t('Align center')}
           active={s.center}
           onClick={() => c().setTextAlign('center').run()}
         />
         <Btn
           icon={AlignRight}
-          label="Align right"
+          label={t('Align right')}
           active={s.right}
           onClick={() => c().setTextAlign('right').run()}
         />
         <Sep />
         <ColorBtn
           icon={Palette}
-          label="Text color"
+          label={t('Text color')}
           value={s.color}
           onPick={(col) => c().setColor(col).run()}
           onClear={() => c().unsetColor().run()}
         />
         <ColorBtn
           icon={Highlighter}
-          label="Background color"
+          label={t('Background color')}
           value={s.bg}
           onPick={(col) => c().setHighlight({ color: col }).run()}
           onClear={() => c().unsetHighlight().run()}
@@ -273,7 +276,7 @@ export function RichTextEditor({ value, onChange, placeholder, className }: Prop
         <Sep />
         <Btn
           icon={RemoveFormatting}
-          label="Clear formatting"
+          label={t('Clear formatting')}
           onClick={() => c().clearNodes().unsetAllMarks().run()}
         />
       </div>

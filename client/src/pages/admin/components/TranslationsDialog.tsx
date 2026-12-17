@@ -13,6 +13,7 @@ import {
 import { COMMON_LOCALES, localeName } from '@/helpers/locale';
 import { parseQuizTranslationJson } from '@/helpers/quizImportSchema';
 import { useAuthFetch } from '@/hooks/useAuthFetch';
+import { useI18n } from '@/i18n';
 import type { QuizTranslationPayload } from '@/types';
 
 interface Props {
@@ -60,6 +61,7 @@ export function TranslationsDialog({
   onUnstage,
   baseQuestions,
 }: Props) {
+  const { t } = useI18n();
   const staged = quizId === undefined;
   const api = useAuthFetch();
   const [locales, setLocales] = useState<string[]>([]);
@@ -86,13 +88,17 @@ export function TranslationsDialog({
     setSuccess('');
     const parsed = parseQuizTranslationJson(json, { expectedCount: questionCount, locale });
     if (!parsed.ok) {
-      setError(parsed.error);
+      setError(t(parsed.error));
       return;
     }
 
     if (staged) {
       onStage?.(parsed.payload);
-      setSuccess(`"${parsed.payload.locale}" translation ready — saved together with the quiz.`);
+      setSuccess(
+        t('"{locale}" translation ready — saved together with the quiz.', {
+          locale: parsed.payload.locale,
+        }),
+      );
       setJson('');
       setLocale('');
       return;
@@ -105,10 +111,10 @@ export function TranslationsDialog({
     );
     setBusy(false);
     if (!ok) {
-      setError(data.error ?? 'Failed to upload translation');
+      setError(t(data.error ?? 'Failed to upload translation'));
       return;
     }
-    setSuccess(`Saved "${data.locale}" translation.`);
+    setSuccess(t('Saved "{locale}" translation.', { locale: data.locale ?? '' }));
     setJson('');
     setLocale('');
     setLocales((prev) =>
@@ -150,17 +156,24 @@ export function TranslationsDialog({
       <DialogContent className="flex max-h-[85vh] flex-col overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Languages className="size-4" /> Translations
+            <Languages className="size-4" /> {t('Translations')}
           </DialogTitle>
           <DialogDescription>
             {staged
-              ? "Paste a translated JSON — same question count and order you're building here, only text/options (and explanations) differ. It's held here and saved together with the quiz."
-              : 'Upload a translated JSON for this quiz — same question count and order as the original, only text/options (and explanations) differ.'}{' '}
-            Players pick a language when they join; any question missing a translation falls back to{' '}
+              ? t(
+                  "Paste a translated JSON — same question count and order you're building here, only text/options (and explanations) differ. It's held here and saved together with the quiz.",
+                )
+              : t(
+                  'Upload a translated JSON for this quiz — same question count and order as the original, only text/options (and explanations) differ.',
+                )}{' '}
             {baseLanguage
-              ? `this quiz's own language, ${localeName(baseLanguage)}`
-              : 'the original'}
-            .
+              ? t(
+                  "Players pick a language when they join; any question missing a translation falls back to this quiz's own language, {language}.",
+                  { language: localeName(baseLanguage) },
+                )
+              : t(
+                  'Players pick a language when they join; any question missing a translation falls back to the original.',
+                )}
           </DialogDescription>
         </DialogHeader>
 
@@ -177,7 +190,7 @@ export function TranslationsDialog({
                   disabled={busy}
                   onClick={() => handleRemove(loc)}
                   className="text-muted-foreground hover:text-destructive"
-                  title={`Remove ${loc} translation`}
+                  title={t('Remove {locale} translation', { locale: loc })}
                 >
                   <Trash2 className="size-3" />
                 </button>
@@ -197,22 +210,24 @@ export function TranslationsDialog({
             className="w-fit shrink-0"
             onClick={handleUseTemplate}
           >
-            <Wand2 className="size-3.5" /> Use quiz as starting point
+            <Wand2 className="size-3.5" /> {t('Use quiz as starting point')}
           </Button>
         ) : (
           <p className="text-xs text-muted-foreground">
-            Tip: use the <strong>Export JSON</strong> button in the toolbar to copy this quiz's full
-            text/options as a reference for the translation below.
+            {t('Tip: use the')} <strong>{t('Export JSON')}</strong>{' '}
+            {t(
+              "button in the toolbar to copy this quiz's full text/options as a reference for the translation below.",
+            )}
           </p>
         )}
 
         <Input
-          label="Locale"
+          label={t('Locale')}
           list="translation-locale-suggestions"
           placeholder="fr, es-MX, de…"
           value={locale}
           onChange={(e) => setLocale(e.target.value)}
-          hint="Pick a suggestion or type any locale code."
+          hint={t('Pick a suggestion or type any locale code.')}
           noMargin
         />
         <datalist id="translation-locale-suggestions">
@@ -224,7 +239,7 @@ export function TranslationsDialog({
         </datalist>
 
         <Textarea
-          label="Translation JSON"
+          label={t('Translation JSON')}
           placeholder={EXAMPLE}
           value={json}
           onChange={(e) => setJson(e.target.value)}
@@ -239,7 +254,7 @@ export function TranslationsDialog({
           onClick={handleUpload}
           disabled={busy || !json.trim()}
         >
-          {busy ? 'Saving…' : staged ? 'Add translation' : 'Save translation'}
+          {busy ? t('Saving…') : staged ? t('Add translation') : t('Save translation')}
         </Button>
       </DialogContent>
     </Dialog>

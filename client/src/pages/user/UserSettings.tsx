@@ -7,8 +7,10 @@ import UserNav from '@/components/UserNav';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/context/AuthContext';
+import { useI18n } from '@/i18n';
 
 export default function UserSettings() {
+  const { t } = useI18n();
   const { token, user, updatePlayProfile } = useAuth();
   const [playName, setPlayName] = useState('');
   const [playAvatar, setPlayAvatar] = useState('');
@@ -33,7 +35,7 @@ export default function UserSettings() {
     setProfileSuccess('');
     const cleanName = playName.trim();
     if (!cleanName) {
-      setProfileError('Display name is required');
+      setProfileError(t('Display name is required'));
       return;
     }
     setProfileSaving(true);
@@ -48,12 +50,12 @@ export default function UserSettings() {
     const data = await res.json();
     setProfileSaving(false);
     if (!res.ok) {
-      setProfileError((data.error as string) ?? 'Could not save play profile');
+      setProfileError(t((data.error as string) ?? 'Could not save play profile'));
       return;
     }
     updatePlayProfile(data.playDisplayName as string, (data.playAvatar as string | null) ?? '');
     if (playAvatar) saveAvatar(playAvatar);
-    setProfileSuccess('Play profile saved');
+    setProfileSuccess(t('Play profile saved'));
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -72,10 +74,10 @@ export default function UserSettings() {
     const data = await res.json();
     setSaving(false);
     if (!res.ok) {
-      setError(data.error ?? 'Password change failed');
+      setError(t(data.error ?? 'Password change failed'));
       return;
     }
-    setSuccess('Password updated successfully');
+    setSuccess(t('Password updated successfully'));
     setCurrentPassword('');
     setNewPassword('');
   }
@@ -84,33 +86,35 @@ export default function UserSettings() {
     <Page>
       <UserNav />
       <MainContent className="max-w-[520px]">
-        <h1>Account Settings</h1>
-        <Subtitle className="mb-6">Manage your quiz creator account</Subtitle>
+        <h1>{t('Account Settings')}</h1>
+        <Subtitle className="mb-6">{t('Manage your quiz creator account')}</Subtitle>
 
         <Card className="mb-6">
           <CardContent className="p-6">
-            <h2 className="mb-4">Account</h2>
+            <h2 className="mb-4">{t('Account')}</h2>
             <p>
-              <span className="text-muted-foreground">Name:</span> {user?.username}
+              <span className="text-muted-foreground">{t('Name:')}</span> {user?.username}
             </p>
             <p className="mt-2">
-              <span className="text-muted-foreground">Email:</span> {user?.email}
+              <span className="text-muted-foreground">{t('Email:')}</span> {user?.email}
             </p>
           </CardContent>
         </Card>
 
         <Card className="mb-6">
           <CardContent className="p-6">
-            <h2 className="mb-1">Play profile</h2>
+            <h2 className="mb-1">{t('Play profile')}</h2>
             <p className="mb-4 text-sm text-muted-foreground">
-              Default name and avatar when you join a game. You can still change them each time.
+              {t(
+                'Default name and avatar when you join a game. You can still change them each time.',
+              )}
             </p>
             {profileError && <AppAlert variant="error">{profileError}</AppAlert>}
             {profileSuccess && <AppAlert variant="success">{profileSuccess}</AppAlert>}
             <form onSubmit={handlePlayProfileSubmit}>
               <Input
                 id="playName"
-                label="Display name in games"
+                label={t('Display name in games')}
                 type="text"
                 maxLength={24}
                 required
@@ -118,11 +122,11 @@ export default function UserSettings() {
                 onChange={(e) => setPlayName(e.target.value)}
               />
               <div className="mb-4">
-                <p className="mb-2 text-sm font-medium">Avatar</p>
+                <p className="mb-2 text-sm font-medium">{t('Avatar')}</p>
                 <AvatarPicker value={playAvatar} onChange={setPlayAvatar} />
               </div>
               <Button type="submit" disabled={profileSaving} variant="default">
-                {profileSaving ? 'Saving…' : 'Save play profile'}
+                {profileSaving ? t('Saving…') : t('Save play profile')}
               </Button>
             </form>
           </CardContent>
@@ -130,13 +134,13 @@ export default function UserSettings() {
 
         <Card>
           <CardContent className="p-6">
-            <h2 className="mb-4">Change password</h2>
+            <h2 className="mb-4">{t('Change password')}</h2>
             {error && <AppAlert variant="error">{error}</AppAlert>}
             {success && <AppAlert variant="success">{success}</AppAlert>}
             <form onSubmit={handleSubmit}>
               <Input
                 id="currentPassword"
-                label="Current password"
+                label={t('Current password')}
                 type="password"
                 autoComplete="current-password"
                 required
@@ -145,7 +149,7 @@ export default function UserSettings() {
               />
               <Input
                 id="newPassword"
-                label="New password"
+                label={t('New password')}
                 type="password"
                 autoComplete="new-password"
                 required
@@ -154,7 +158,7 @@ export default function UserSettings() {
                 onChange={(e) => setNewPassword(e.target.value)}
               />
               <Button type="submit" disabled={saving} variant="default">
-                {saving ? 'Saving…' : 'Update password'}
+                {saving ? t('Saving…') : t('Update password')}
               </Button>
             </form>
           </CardContent>

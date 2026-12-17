@@ -4,6 +4,7 @@ import { MainContent, Page, Subtitle } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { fmtDate, useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import AdminNav from '../../components/AdminNav';
 import { useDialog } from '../../context/DialogContext';
@@ -21,6 +22,7 @@ type UserActionsProps = {
 
 /** Ban/Unban · Reset pw · Delete — shared between the mobile list and desktop table. */
 function UserActions({ user, actionId, onUnban, onBan, onReset, onDelete }: UserActionsProps) {
+  const { t } = useI18n();
   const busy = actionId === user.id;
   return (
     <>
@@ -32,7 +34,7 @@ function UserActions({ user, actionId, onUnban, onBan, onReset, onDelete }: User
           disabled={busy}
           onClick={() => onUnban(user.id)}
         >
-          Unban
+          {t('Unban')}
         </Button>
       ) : (
         <Button
@@ -42,7 +44,7 @@ function UserActions({ user, actionId, onUnban, onBan, onReset, onDelete }: User
           disabled={busy}
           onClick={() => onBan(user.id)}
         >
-          Ban
+          {t('Ban')}
         </Button>
       )}
       <Button
@@ -52,7 +54,7 @@ function UserActions({ user, actionId, onUnban, onBan, onReset, onDelete }: User
         disabled={busy}
         onClick={() => onReset(user.id)}
       >
-        Reset pw
+        {t('Reset pw')}
       </Button>
       <Button
         type="button"
@@ -62,7 +64,7 @@ function UserActions({ user, actionId, onUnban, onBan, onReset, onDelete }: User
         onClick={() => onDelete(user.id)}
         className="text-destructive"
       >
-        Delete
+        {t('Delete')}
       </Button>
     </>
   );
@@ -70,6 +72,7 @@ function UserActions({ user, actionId, onUnban, onBan, onReset, onDelete }: User
 
 export default function UserManagement() {
   const api = useAuthFetch();
+  const { t, tn } = useI18n();
   const { confirm } = useDialog();
   const [users, setUsers] = useState<UserAccount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -108,9 +111,9 @@ export default function UserManagement() {
 
   async function resetUserPassword(id: number) {
     const proceed = await confirm({
-      title: 'Reset password?',
-      message: 'This generates a new password for this user.',
-      confirmText: 'Generate',
+      title: t('Reset password?'),
+      message: t('This generates a new password for this user.'),
+      confirmText: t('Generate'),
     });
     if (!proceed) return;
     setActionId(id);
@@ -125,9 +128,9 @@ export default function UserManagement() {
 
   async function deleteUser(id: number) {
     const ok = await confirm({
-      title: 'Delete user?',
-      message: 'Their quizzes will become unowned.',
-      confirmText: 'Delete',
+      title: t('Delete user?'),
+      message: t('Their quizzes will become unowned.'),
+      confirmText: t('Delete'),
       variant: 'danger',
     });
     if (!ok) return;
@@ -141,14 +144,14 @@ export default function UserManagement() {
     <Page>
       <AdminNav />
       <MainContent>
-        <h1>User Management</h1>
-        <Subtitle className="mb-6">Manage registered quiz creators</Subtitle>
+        <h1>{t('User Management')}</h1>
+        <Subtitle className="mb-6">{t('Manage registered quiz creators')}</Subtitle>
 
-        {error && <AppAlert variant="error">{error}</AppAlert>}
+        {error && <AppAlert variant="error">{t(error)}</AppAlert>}
         {resetPassword && (
           <AppAlert variant="success">
-            New password for user #{resetPassword.id}: <code>{resetPassword.password}</code> — copy
-            it now, it won&apos;t be shown again.
+            {t('New password for user #{id}:', { id: resetPassword.id })}{' '}
+            <code>{resetPassword.password}</code> — {t('copy it now, it won’t be shown again.')}
             <Button
               type="button"
               variant="ghost"
@@ -156,17 +159,17 @@ export default function UserManagement() {
               className="ml-2"
               onClick={() => setResetPassword(null)}
             >
-              Dismiss
+              {t('Dismiss')}
             </Button>
           </AppAlert>
         )}
 
         {loading ? (
-          <p className="text-muted-foreground">Loading…</p>
+          <p className="text-muted-foreground">{t('Loading…')}</p>
         ) : users.length === 0 ? (
           <Card>
             <CardContent className="px-6 py-12 text-center">
-              <p className="text-muted-foreground">No registered users yet.</p>
+              <p className="text-muted-foreground">{t('No registered users yet.')}</p>
             </CardContent>
           </Card>
         ) : (
@@ -178,8 +181,8 @@ export default function UserManagement() {
                     <span className="block truncate font-medium">{u.username}</span>
                     <span className="block truncate text-sm text-muted-foreground">{u.email}</span>
                     <span className="mt-0.5 block text-xs text-muted-foreground">
-                      {u.quiz_count} quiz{u.quiz_count !== 1 ? 'zes' : ''} ·{' '}
-                      {new Date(u.created_at).toLocaleDateString()}
+                      {tn(u.quiz_count, '{count} quiz', '{count} quizzes')} ·{' '}
+                      {fmtDate(u.created_at)}
                     </span>
                   </div>
                   <Badge
@@ -191,7 +194,7 @@ export default function UserManagement() {
                         : 'border-ok/30 bg-ok/15 text-ok',
                     )}
                   >
-                    {u.is_banned ? 'banned' : 'active'}
+                    {u.is_banned ? t('banned') : t('active')}
                   </Badge>
                   <div className="flex w-full flex-wrap gap-2 sm:w-auto">
                     <UserActions
@@ -211,12 +214,12 @@ export default function UserManagement() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border text-left text-muted-foreground">
-                      <th className="px-4 py-3 font-medium">Email</th>
-                      <th className="px-4 py-3 font-medium">Name</th>
-                      <th className="px-4 py-3 font-medium">Quizzes</th>
-                      <th className="px-4 py-3 font-medium">Status</th>
-                      <th className="px-4 py-3 font-medium">Created</th>
-                      <th className="px-4 py-3 text-right font-medium">Actions</th>
+                      <th className="px-4 py-3 font-medium">{t('Email')}</th>
+                      <th className="px-4 py-3 font-medium">{t('Name')}</th>
+                      <th className="px-4 py-3 font-medium">{t('Quizzes')}</th>
+                      <th className="px-4 py-3 font-medium">{t('Status')}</th>
+                      <th className="px-4 py-3 font-medium">{t('Created')}</th>
+                      <th className="px-4 py-3 text-right font-medium">{t('Actions')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -235,11 +238,11 @@ export default function UserManagement() {
                                 : 'border-ok/30 bg-ok/15 text-ok',
                             )}
                           >
-                            {u.is_banned ? 'banned' : 'active'}
+                            {u.is_banned ? t('banned') : t('active')}
                           </Badge>
                         </td>
                         <td className="px-4 py-3 text-sm text-muted-foreground">
-                          {new Date(u.created_at).toLocaleDateString()}
+                          {fmtDate(u.created_at)}
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex justify-end gap-2">

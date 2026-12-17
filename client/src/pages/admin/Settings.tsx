@@ -4,6 +4,7 @@ import { AppAlert } from '@/components/AppAlert';
 import { FormRow, MainContent, Page, PageLoading, Subtitle } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Input as FileInput } from '@/components/ui/input';
+import { currentLang, useI18n } from '@/i18n';
 import { invalidateAvatarCache } from '@/lib/avatars';
 import { cn } from '@/lib/utils';
 import AdminNav from '../../components/AdminNav';
@@ -20,7 +21,7 @@ const NAV_SECTIONS = [
   { id: 'scoring', label: 'Scoring', icon: Target },
   { id: 'avatars', label: 'Avatars', icon: Smile },
   { id: 'security', label: 'Security', icon: Lock },
-] as const;
+] as const; // labels translated at render time
 
 function computeSpeedBonus(position: number, totalPlayers: number, max: number, min: number) {
   if (totalPlayers <= 1) return max;
@@ -28,22 +29,24 @@ function computeSpeedBonus(position: number, totalPlayers: number, max: number, 
 }
 
 function ordinal(n: number): string {
+  if (currentLang() !== 'en') return `${n}e`; // Dutch: 1e, 2e
   const s = ['th', 'st', 'nd', 'rd'];
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
 function SpeedBonusPreview({ max, min }: { max: number; min: number }) {
+  const { t } = useI18n();
   const examples = [5, 10, 20];
   return (
     <div className="rounded-lg border border-border bg-muted/30 p-4 mt-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
-        Speed bonus preview
+        {t('Speed bonus preview')}
       </p>
       <div className="flex flex-wrap gap-4 text-sm">
         {examples.map((n) => (
           <div key={n} className="flex flex-col gap-0.5">
-            <strong>{n} players</strong>
+            <strong>{t('{n} players', { n })}</strong>
             {Array.from({ length: Math.min(n, 5) }, (_, i) => {
               const bonus = computeSpeedBonus(i, n, max, min);
               return (
@@ -68,13 +71,14 @@ function SpeedBonusPreview({ max, min }: { max: number; min: number }) {
 }
 
 function BrandingPreview({ appName, appSubtitle }: { appName: string; appSubtitle: string }) {
+  const { t } = useI18n();
   const name = appName.trim();
-  const logo = name ? `${name} by ⚡ Quizz` : '⚡ Quizz';
+  const logo = name ? t('{name} by ⚡ Quizz', { name }) : '⚡ Quizz';
 
   return (
     <div className="rounded-lg border border-border bg-muted/30 p-4 mt-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
-        Join screen preview
+        {t('Join screen preview')}
       </p>
       <div className="py-4 text-center">
         <div className="text-xl font-extrabold bg-gradient-to-br from-brand-strong to-brand bg-clip-text text-transparent">
@@ -89,6 +93,7 @@ function BrandingPreview({ appName, appSubtitle }: { appName: string; appSubtitl
 }
 
 export default function Settings() {
+  const { t, tn } = useI18n();
   const { isSuperAdmin, logout } = useAuth();
   const { alert, confirm } = useDialog();
   const api = useAuthFetch();
@@ -146,11 +151,11 @@ export default function Settings() {
 
   async function changePassword() {
     if (!currentPassword) {
-      await alert({ message: 'Please enter your current password' });
+      await alert({ message: t('Please enter your current password') });
       return;
     }
     if (!newPassword && !newUsername) {
-      await alert({ message: 'Please enter a new password or username to change' });
+      await alert({ message: t('Please enter a new password or username to change') });
       return;
     }
 
@@ -163,19 +168,19 @@ export default function Settings() {
       const { ok, data } = await api.post<{ error?: string }>('/api/admin/change-password', body);
 
       if (!ok) {
-        await alert({ message: data?.error || 'Failed to change password' });
+        await alert({ message: t(data?.error || 'Failed to change password') });
         return;
       }
 
       await alert({
-        title: 'Password changed',
-        message: 'Please log in again.',
+        title: t('Password changed'),
+        message: t('Please log in again.'),
       });
       await logout();
       window.location.href = '/login';
     } catch (error) {
       console.error('Password change failed:', error);
-      await alert({ message: 'Failed to change password' });
+      await alert({ message: t('Failed to change password') });
     } finally {
       setChangingPassword(false);
       setCurrentPassword('');
@@ -190,7 +195,7 @@ export default function Settings() {
     const { ok } = await api.put('/api/admin/config', { ...cfg });
     setSaving(false);
     if (!ok) {
-      await alert({ message: 'Failed to save settings' });
+      await alert({ message: t('Failed to save settings') });
       return;
     }
     setSaved(true);
@@ -237,12 +242,18 @@ export default function Settings() {
 
       setAvatarUploadMessage(
         created > 0
-          ? `Uploaded ${created} new avatar${created === 1 ? '' : 's'}. They will appear in the avatar picker.`
-          : 'Upload completed, but no new avatars were created.',
+          ? tn(
+              created,
+              'Uploaded {count} new avatar. It will appear in the avatar picker.',
+              'Uploaded {count} new avatars. They will appear in the avatar picker.',
+            )
+          : t('Upload completed, but no new avatars were created.'),
       );
     } catch (err) {
       console.error(err);
-      setAvatarUploadMessage('Could not upload avatars. Please try again with valid image files.');
+      setAvatarUploadMessage(
+        t('Could not upload avatars. Please try again with valid image files.'),
+      );
     } finally {
       setUploadingAvatars(false);
       e.target.value = '';
@@ -251,9 +262,9 @@ export default function Settings() {
 
   async function handleDeleteAvatar(url: string) {
     const ok = await confirm({
-      title: 'Delete avatar?',
-      message: 'Players who picked this avatar will keep it until they change it.',
-      confirmText: 'Delete',
+      title: t('Delete avatar?'),
+      message: t('Players who picked this avatar will keep it until they change it.'),
+      confirmText: t('Delete'),
       variant: 'danger',
     });
     if (!ok) return;
@@ -266,13 +277,13 @@ export default function Settings() {
     setDeletingAvatar(null);
 
     if (!deleted) {
-      setAvatarUploadMessage(data?.error ?? 'Could not delete avatar.');
+      setAvatarUploadMessage(t(data?.error ?? 'Could not delete avatar.'));
       return;
     }
 
     setAvailableAvatars((prev) => (prev ?? []).filter((u) => u !== url));
     invalidateAvatarCache();
-    setAvatarUploadMessage('Avatar deleted.');
+    setAvatarUploadMessage(t('Avatar deleted.'));
   }
 
   function update<K extends keyof AppConfig>(key: K, value: AppConfig[K]) {
@@ -291,28 +302,28 @@ export default function Settings() {
       <MainContent>
         <header className="flex flex-wrap items-start justify-between gap-4 mb-6">
           <div>
-            <h1>Settings</h1>
-            <Subtitle>Configure branding, gameplay, scoring, and admin access</Subtitle>
+            <h1>{t('Settings')}</h1>
+            <Subtitle>{t('Configure branding, gameplay, scoring, and admin access')}</Subtitle>
           </div>
           <Button type="button" onClick={save} disabled={saving} size="lg">
             {saving ? (
-              'Saving…'
+              t('Saving…')
             ) : saved ? (
               <span className="flex items-center gap-1.5">
-                <Check className="size-4" /> Saved!
+                <Check className="size-4" /> {t('Saved!')}
               </span>
             ) : (
-              'Save changes'
+              t('Save changes')
             )}
           </Button>
         </header>
 
-        {saved && <AppAlert variant="success">Settings saved successfully.</AppAlert>}
+        {saved && <AppAlert variant="success">{t('Settings saved successfully.')}</AppAlert>}
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[200px_1fr]">
           <nav
             className="flex gap-1 overflow-x-auto lg:sticky lg:top-20 lg:flex-col lg:self-start"
-            aria-label="Settings sections"
+            aria-label={t('Settings sections')}
           >
             {NAV_SECTIONS.map(({ id, label, icon: Icon }) => (
               <a
@@ -321,7 +332,7 @@ export default function Settings() {
                 className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
               >
                 <Icon className="size-4" aria-hidden />
-                {label}
+                {t(label)}
               </a>
             ))}
           </nav>
@@ -330,59 +341,61 @@ export default function Settings() {
             <SettingsSection
               id="branding"
               icon={Pencil}
-              title="Branding"
-              description="Customise how the app appears on the player join screen."
+              title={t('Branding')}
+              description={t('Customise how the app appears on the player join screen.')}
             >
               <Input
-                label="Organisation / event name"
-                placeholder="e.g. Scaleway (leave blank for default)"
+                label={t('Organisation / event name')}
+                placeholder={t('e.g. Scaleway (leave blank for default)')}
                 value={cfg.appName ?? ''}
                 onChange={(e) => update('appName', e.target.value)}
-                hint='Shown as "Your Name by ⚡ Quizz" — leave blank to show just ⚡ Quizz'
+                hint={t('Shown as "Your Name by ⚡ Quizz" — leave blank to show just ⚡ Quizz')}
               />
               <Input
-                label="Join page subtitle"
-                placeholder="e.g. Quizz of the day — Cloud Edition"
+                label={t('Join page subtitle')}
+                placeholder={t('e.g. Quizz of the day — Cloud Edition')}
                 value={cfg.appSubtitle ?? ''}
                 onChange={(e) => update('appSubtitle', e.target.value)}
                 noMargin
-                hint="Displayed below the logo on the join screen. Leave blank to hide."
+                hint={t('Displayed below the logo on the join screen. Leave blank to hide.')}
               />
               <BrandingPreview appName={cfg.appName ?? ''} appSubtitle={cfg.appSubtitle ?? ''} />
               <Input
-                label="Public URL"
-                placeholder="e.g. https://quiz.example.com"
+                label={t('Public URL')}
+                placeholder={t('e.g. https://quiz.example.com')}
                 value={cfg.publicUrl ?? ''}
                 onChange={(e) => update('publicUrl', e.target.value)}
                 noMargin
-                hint="Address phones use for join links and QR codes. Leave blank to use the host's browser address."
+                hint={t(
+                  'Address phones use for join links and QR codes. Leave blank to use the host’s browser address.',
+                )}
               />
             </SettingsSection>
 
             <SettingsSection
               id="gameplay"
               icon={Timer}
-              title="Gameplay"
-              description="Default timing and session limits for new games."
+              title={t('Gameplay')}
+              description={t('Default timing and session limits for new games.')}
             >
               <FormRow>
                 <IntegerInput
-                  label="Question time (seconds)"
+                  label={t('Question time (seconds)')}
                   min={5}
                   max={120}
                   value={cfg.questionTimeSec ?? 20}
                   onValueChange={(value) => update('questionTimeSec', value)}
                 />
                 <IntegerInput
-                  label="Reading time (seconds)"
+                  label={t('Reading time (seconds)')}
                   min={0}
                   max={30}
                   value={cfg.questionReadSec ?? 5}
                   onValueChange={(value) => update('questionReadSec', value)}
-                  hint="Question shown alone before the choices and timer appear. 0 = off."
+                  hint={t('Question shown alone before the choices and timer appear. 0 = off.')}
                 />
                 <IntegerInput
-                  label="Max players per session"
+                  label={t('Max players per session')}
                   min={2}
                   max={500}
                   value={cfg.maxPlayersPerSession ?? 50}
@@ -391,12 +404,14 @@ export default function Settings() {
               </FormRow>
 
               <SettingsFieldGroup
-                title="Results screen"
-                description="How long to show results before auto-advancing. Set to 0 for manual-only (admin clicks Next)."
+                title={t('Results screen')}
+                description={t(
+                  'How long to show results before auto-advancing. Set to 0 for manual-only (admin clicks Next).',
+                )}
               >
                 <IntegerInput
                   id="results-auto-advance-sec"
-                  label="Duration (seconds)"
+                  label={t('Duration (seconds)')}
                   min={0}
                   max={60}
                   value={cfg.resultsAutoAdvanceSec ?? 5}
@@ -409,12 +424,12 @@ export default function Settings() {
             <SettingsSection
               id="scoring"
               icon={Target}
-              title="Scoring"
-              description="Points awarded for correct answers, speed, and streaks."
+              title={t('Scoring')}
+              description={t('Points awarded for correct answers, speed, and streaks.')}
             >
-              <SettingsFieldGroup title="Base score">
+              <SettingsFieldGroup title={t('Base score')}>
                 <IntegerInput
-                  label="Default base score per question"
+                  label={t('Default base score per question')}
                   min={0}
                   step={50}
                   value={cfg.defaultBaseScore ?? 500}
@@ -424,12 +439,14 @@ export default function Settings() {
               </SettingsFieldGroup>
 
               <SettingsFieldGroup
-                title="Speed bonus"
-                description="Extra points for correct answers based on answer order. 1st correct gets max, last gets min."
+                title={t('Speed bonus')}
+                description={t(
+                  'Extra points for correct answers based on answer order. 1st correct gets max, last gets min.',
+                )}
               >
                 <FormRow>
                   <IntegerInput
-                    label="Max bonus (1st correct)"
+                    label={t('Max bonus (1st correct)')}
                     min={0}
                     step={10}
                     value={cfg.speedBonusMax ?? 200}
@@ -437,7 +454,7 @@ export default function Settings() {
                     noMargin
                   />
                   <IntegerInput
-                    label="Min bonus (last correct)"
+                    label={t('Min bonus (last correct)')}
                     min={0}
                     step={5}
                     value={cfg.speedBonusMin ?? 10}
@@ -449,34 +466,34 @@ export default function Settings() {
               </SettingsFieldGroup>
 
               <SettingsFieldGroup
-                title="Streak bonus"
-                description="Reward players who answer correctly multiple times in a row."
+                title={t('Streak bonus')}
+                description={t('Reward players who answer correctly multiple times in a row.')}
               >
                 <SettingsToggle
                   id="streakEnabled"
-                  label="Enable streak bonus"
-                  description="Adds bonus points on consecutive correct answers"
+                  label={t('Enable streak bonus')}
+                  description={t('Adds bonus points on consecutive correct answers')}
                   checked={streakEnabled}
                   onChange={(checked) => update('streakBonusEnabled', checked)}
                 />
                 <FormRow>
                   <IntegerInput
-                    label="Streak starts at"
+                    label={t('Streak starts at')}
                     min={2}
                     max={10}
                     value={cfg.streakMinimum ?? 2}
                     onValueChange={(value) => update('streakMinimum', value)}
                     disabled={!streakEnabled}
-                    hint="Minimum consecutive correct answers before bonus kicks in"
+                    hint={t('Minimum consecutive correct answers before bonus kicks in')}
                   />
                   <IntegerInput
-                    label="Bonus per streak level"
+                    label={t('Bonus per streak level')}
                     min={0}
                     step={10}
                     value={cfg.streakBonusBase ?? 50}
                     onValueChange={(value) => update('streakBonusBase', value)}
                     disabled={!streakEnabled}
-                    hint="e.g. 50 → 3-streak: +50, 4-streak: +100…"
+                    hint={t('e.g. 50 → 3-streak: +50, 4-streak: +100…')}
                     noMargin
                   />
                 </FormRow>
@@ -486,8 +503,8 @@ export default function Settings() {
             <SettingsSection
               id="avatars"
               icon={Smile}
-              title="Avatar library"
-              description="Upload emoji-style images for players to pick as avatars."
+              title={t('Avatar library')}
+              description={t('Upload emoji-style images for players to pick as avatars.')}
             >
               <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-border bg-muted/20 p-8 transition hover:border-brand/50 hover:bg-muted/40">
                 <FileInput
@@ -500,10 +517,10 @@ export default function Settings() {
                 />
                 <Upload className="size-10 text-muted-foreground" aria-hidden />
                 <span className="font-semibold">
-                  {uploadingAvatars ? 'Uploading…' : 'Click to upload avatars'}
+                  {uploadingAvatars ? t('Uploading…') : t('Click to upload avatars')}
                 </span>
                 <span className="text-center text-xs text-muted-foreground">
-                  PNG, JPG, GIF, SVG, or WebP — square images around 128×128 work best
+                  {t('PNG, JPG, GIF, SVG, or WebP — square images around 128×128 work best')}
                 </span>
               </label>
 
@@ -513,14 +530,14 @@ export default function Settings() {
                 </AppAlert>
               )}
 
-              <SettingsFieldGroup title="Available avatars">
+              <SettingsFieldGroup title={t('Available avatars')}>
                 {availableAvatars === null && !avatarsError && (
-                  <p className="text-sm text-muted-foreground">Loading current avatars…</p>
+                  <p className="text-sm text-muted-foreground">{t('Loading current avatars…')}</p>
                 )}
-                {avatarsError && <p className="text-sm text-muted-foreground">{avatarsError}</p>}
+                {avatarsError && <p className="text-sm text-muted-foreground">{t(avatarsError)}</p>}
                 {availableAvatars && availableAvatars.length === 0 && !avatarsError && (
                   <p className="text-sm text-muted-foreground">
-                    No avatars yet. Upload some above to populate the library.
+                    {t('No avatars yet. Upload some above to populate the library.')}
                   </p>
                 )}
                 {availableAvatars && availableAvatars.length > 0 && (
@@ -533,7 +550,7 @@ export default function Settings() {
                         <img src={url} alt="" className="h-full w-full object-cover" />
                         <button
                           type="button"
-                          aria-label="Delete avatar"
+                          aria-label={t('Delete avatar')}
                           disabled={deletingAvatar === url}
                           onClick={() => handleDeleteAvatar(url)}
                           className={cn(
@@ -553,22 +570,24 @@ export default function Settings() {
             <SettingsSection
               id="security"
               icon={Lock}
-              title="Security"
+              title={t('Security')}
               description={
                 isSuperAdmin
-                  ? 'Manage database admin accounts.'
-                  : 'Update your admin username and password.'
+                  ? t('Manage database admin accounts.')
+                  : t('Update your admin username and password.')
               }
             >
               {isSuperAdmin ? (
                 <>
                   <AppAlert variant="warn" className="mb-4">
-                    You are logged in as super admin. Your password is managed via the{' '}
-                    <code>ADMIN_PASSWORD</code> environment variable.
+                    {t('You are logged in as super admin. Your password is managed via the')}{' '}
+                    <code>ADMIN_PASSWORD</code> {t('environment variable.')}
                   </AppAlert>
 
                   {dbAdmins.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">No database admins found.</p>
+                    <p className="text-sm text-muted-foreground">
+                      {t('No database admins found.')}
+                    </p>
                   ) : (
                     <div className="flex flex-col gap-4">
                       {dbAdmins.map((admin) => (
@@ -578,10 +597,10 @@ export default function Settings() {
                         >
                           <div className="pb-2 font-semibold text-sm sm:pb-0">{admin.username}</div>
                           <Input
-                            label="New password"
+                            label={t('New password')}
                             type="password"
                             autoComplete="new-password"
-                            placeholder="Enter new password"
+                            placeholder={t('Enter new password')}
                             value={resetPasswords[admin.id] || ''}
                             onChange={(e) =>
                               setResetPasswords((prev) => ({
@@ -603,19 +622,23 @@ export default function Settings() {
                                   { newPassword: resetPasswords[admin.id] },
                                 );
                                 if (ok) {
-                                  await alert({ message: `Password reset for ${admin.username}` });
+                                  await alert({
+                                    message: t('Password reset for {name}', {
+                                      name: admin.username,
+                                    }),
+                                  });
                                   setResetPasswords((prev) => ({ ...prev, [admin.id]: '' }));
                                 } else {
-                                  await alert({ message: err?.error || 'Reset failed' });
+                                  await alert({ message: t(err?.error || 'Reset failed') });
                                 }
                               } catch {
-                                await alert({ message: 'Reset failed' });
+                                await alert({ message: t('Reset failed') });
                               } finally {
                                 setResettingId(null);
                               }
                             }}
                           >
-                            {resettingId === admin.id ? 'Resetting…' : 'Reset'}
+                            {resettingId === admin.id ? t('Resetting…') : t('Reset')}
                           </Button>
                         </div>
                       ))}
@@ -625,33 +648,33 @@ export default function Settings() {
               ) : (
                 <>
                   <div className="mb-4 rounded-lg border border-border bg-muted/30 p-4">
-                    <p className="mb-1 text-xs text-muted-foreground">Current username</p>
+                    <p className="mb-1 text-xs text-muted-foreground">{t('Current username')}</p>
                     <p className="text-lg font-semibold">{adminUsername || '…'}</p>
                   </div>
 
                   <Input
-                    label="Current password"
+                    label={t('Current password')}
                     type="password"
                     autoComplete="off"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    placeholder="Required to make changes"
+                    placeholder={t('Required to make changes')}
                   />
                   <Input
-                    label="New username"
+                    label={t('New username')}
                     autoComplete="off"
                     value={newUsername}
                     onChange={(e) => setNewUsername(e.target.value)}
                     placeholder={adminUsername || 'admin'}
-                    hint="Leave blank to keep current username"
+                    hint={t('Leave blank to keep current username')}
                   />
                   <Input
-                    label="New password"
+                    label={t('New password')}
                     type="password"
                     autoComplete="new-password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Leave blank to keep current password"
+                    placeholder={t('Leave blank to keep current password')}
                     noMargin
                   />
 
@@ -661,11 +684,13 @@ export default function Settings() {
                     disabled={changingPassword}
                     className="mt-4"
                   >
-                    {changingPassword ? 'Updating…' : 'Update credentials'}
+                    {changingPassword ? t('Updating…') : t('Update credentials')}
                   </Button>
 
                   <AppAlert variant="warn" className="mt-4">
-                    After changing credentials, you&apos;ll be logged out and need to sign in again.
+                    {t(
+                      'After changing credentials, you’ll be logged out and need to sign in again.',
+                    )}
                   </AppAlert>
                 </>
               )}

@@ -5,6 +5,7 @@ import { QuestionImage } from '@/components/QuestionImage';
 import { QuestionMedia } from '@/components/QuestionMedia';
 import { Button } from '@/components/ui/button';
 import { hasQuestionImage, parseYouTubeId } from '@/helpers';
+import { useI18n } from '@/i18n';
 import type { ImportQuestion } from '@/types';
 import type { questionOps } from './questionOps';
 
@@ -22,6 +23,7 @@ interface Props {
  * / GIF / YouTube media, or an empty state that opens the search picker.
  */
 export function MediaZone({ q, ops, allow, label }: Props) {
+  const { t } = useI18n();
   const [pickerOpen, setPickerOpen] = useState(false);
 
   const hasImage = hasQuestionImage(q.imageUrl);
@@ -37,18 +39,18 @@ export function MediaZone({ q, ops, allow, label }: Props) {
       {hasBrokenMedia ? (
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-destructive/60 bg-destructive/5 p-6">
           <span className="flex items-center gap-2 text-sm font-semibold text-destructive">
-            <TriangleAlert className="size-4" /> Unsupported media link
+            <TriangleAlert className="size-4" /> {t('Unsupported media link')}
           </span>
           <code className="max-w-full truncate text-xs text-muted-foreground">{q.mediaUrl}</code>
           <span className="text-xs text-muted-foreground">
-            Only YouTube links play in the game — replace it or remove it.
+            {t('Only YouTube links play in the game — replace it or remove it.')}
           </span>
           <div className="flex gap-2">
             <Button type="button" size="sm" variant="secondary" onClick={() => setPickerOpen(true)}>
-              Replace
+              {t('Replace')}
             </Button>
             <Button type="button" size="sm" variant="destructive" onClick={() => ops.clearMedia()}>
-              Remove
+              {t('Remove')}
             </Button>
           </div>
         </div>
@@ -57,7 +59,7 @@ export function MediaZone({ q, ops, allow, label }: Props) {
           {hasImage && (
             <QuestionImage
               src={q.imageUrl}
-              alt="Question media"
+              alt={t('Question media')}
               className="mx-auto max-h-[320px] w-full object-contain"
             />
           )}
@@ -68,10 +70,10 @@ export function MediaZone({ q, ops, allow, label }: Props) {
           )}
           <div className="absolute right-3 top-3 flex gap-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
             <Button type="button" size="sm" variant="secondary" onClick={() => setPickerOpen(true)}>
-              Replace
+              {t('Replace')}
             </Button>
             <Button type="button" size="sm" variant="destructive" onClick={() => ops.clearMedia()}>
-              Remove
+              {t('Remove')}
             </Button>
           </div>
         </div>
@@ -85,10 +87,10 @@ export function MediaZone({ q, ops, allow, label }: Props) {
             <ImagePlus className="size-6" />
           </span>
           <span className="text-sm font-semibold text-foreground">
-            {label ?? 'Add an image, GIF, video or audio'}
+            {label ?? t('Add an image, GIF, video or audio')}
           </span>
           <span className="text-xs text-muted-foreground">
-            Search providers or paste a link — no upload needed
+            {t('Search providers or paste a link — no upload needed')}
           </span>
         </button>
       )}

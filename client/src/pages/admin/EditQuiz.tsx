@@ -5,6 +5,7 @@ import { Page, PageCenter } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { mapDbQuestionToImport, type QuestionWithKey } from '@/helpers';
 import { DEFAULT_LOCALE } from '@/helpers/locale';
+import { translate, useI18n } from '@/i18n';
 import CreatorNav from '../../components/CreatorNav';
 import { useAuthFetch } from '../../hooks/useAuthFetch';
 import { useCreatorBase } from '../../hooks/useCreatorBase';
@@ -17,6 +18,7 @@ export default function EditQuiz() {
   const navigate = useNavigate();
   const basePath = useCreatorBase();
   const { id } = useParams<{ id: string }>();
+  const { t } = useI18n();
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -41,7 +43,7 @@ export default function EditQuiz() {
       }>(`/api/admin/quizzes/${id}`)
       .then(({ ok, data }) => {
         if (!ok) {
-          setError('Failed to load quiz');
+          setError(translate('Failed to load quiz'));
           setLoading(false);
           return;
         }
@@ -57,7 +59,7 @@ export default function EditQuiz() {
         setLoading(false);
       })
       .catch(() => {
-        setError('Failed to load quiz');
+        setError(translate('Failed to load quiz'));
         setLoading(false);
       });
   }, [id, api]);
@@ -68,10 +70,10 @@ export default function EditQuiz() {
     const { ok, data } = await api.put<{ error?: string }>(`/api/admin/quizzes/${id}`, payload);
     setSaving(false);
     if (ok) {
-      setSuccess('Quiz updated!');
+      setSuccess(t('Quiz updated!'));
       setTimeout(() => navigate(basePath), 1000);
     } else {
-      setError(data.error ?? 'Failed to update quiz');
+      setError(t(data.error ?? 'Failed to update quiz'));
     }
   }
 
@@ -80,7 +82,7 @@ export default function EditQuiz() {
       <Page>
         <CreatorNav />
         <PageCenter>
-          <p className="text-muted-foreground">Loading quiz…</p>
+          <p className="text-muted-foreground">{t('Loading quiz…')}</p>
         </PageCenter>
       </Page>
     );
@@ -103,7 +105,7 @@ export default function EditQuiz() {
         headerExtra={
           <Button type="button" variant="ghost" size="sm" onClick={() => setTranslationsOpen(true)}>
             <Languages className="size-4" />
-            <span className="hidden sm:inline">Translations</span>
+            <span className="hidden sm:inline">{t('Translations')}</span>
           </Button>
         }
       />

@@ -1,3 +1,4 @@
+import { translate } from '@/i18n';
 import type { Quiz, Session } from '../types';
 
 export interface OwnerGroup<T> {
@@ -25,7 +26,7 @@ function displayUsername(
 ): string {
   if (username) return username;
   if (email) return email.split('@')[0] ?? email;
-  return `User #${userId}`;
+  return translate('User #{id}', { id: userId });
 }
 
 export function groupQuizzesByOwner(quizzes: Quiz[]): OwnerGroup<Quiz>[] {

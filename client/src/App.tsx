@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { PageCenter } from '@/components/layout';
+import { useI18n } from '@/i18n';
 import { useAuth } from './context/AuthContext';
 
 const Landing = lazy(() => import('./pages/Landing'));
@@ -22,9 +23,10 @@ const Join = lazy(() => import('./pages/play/Join'));
 const Screen = lazy(() => import('./pages/screen/Screen'));
 
 function Loading() {
+  const { t } = useI18n();
   return (
     <PageCenter>
-      <div className="text-muted-foreground">Loading…</div>
+      <div className="text-muted-foreground">{t('Loading…')}</div>
     </PageCenter>
   );
 }

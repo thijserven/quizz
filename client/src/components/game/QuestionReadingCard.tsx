@@ -1,5 +1,6 @@
 import { Presentation } from 'lucide-react';
 import { QuestionText } from '@/components/QuestionText';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { QuestionPayload } from '@/types';
 
@@ -18,6 +19,7 @@ interface Props {
  * answer timer appear. Fills the viewport so nothing scrolls.
  */
 export function QuestionReadingCard({ question, readLeft, stage, hideText }: Props) {
+  const { t } = useI18n();
   const total = Math.max(1, question.readSec ?? readLeft);
   const pct = Math.max(0, Math.min(100, (readLeft / total) * 100));
 
@@ -29,12 +31,15 @@ export function QuestionReadingCard({ question, readLeft, stage, hideText }: Pro
       )}
     >
       <span className="question-counter">
-        Question {question.questionIndex + 1} of {question.totalQuestions}
+        {t('Question {current} of {total}', {
+          current: question.questionIndex + 1,
+          total: question.totalQuestions,
+        })}
       </span>
 
       {hideText ? (
         <p className="inline-flex items-center gap-2 text-xl font-bold text-muted-foreground">
-          <Presentation className="size-6" /> Read the question on the big screen
+          <Presentation className="size-6" /> {t('Read the question on the big screen')}
         </p>
       ) : (
         <div
@@ -56,7 +61,7 @@ export function QuestionReadingCard({ question, readLeft, stage, hideText }: Pro
           <div className="q-reading-bar-fill" style={{ width: `${pct}%` }} />
         </div>
         <span className={cn('font-semibold text-muted-foreground', stage ? 'text-2xl' : 'text-sm')}>
-          Choices in {readLeft}…
+          {t('Choices in {seconds}…', { seconds: readLeft })}
         </span>
       </div>
     </div>

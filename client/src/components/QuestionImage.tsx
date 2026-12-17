@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { hasQuestionImage } from '@/helpers';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -8,7 +9,8 @@ interface Props {
   className?: string;
 }
 
-export function QuestionImage({ src, alt = 'Question', className }: Props) {
+export function QuestionImage({ src, alt, className }: Props) {
+  const { t } = useI18n();
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -18,6 +20,11 @@ export function QuestionImage({ src, alt = 'Question', className }: Props) {
   if (!hasQuestionImage(src) || failed) return null;
 
   return (
-    <img src={src.trim()} alt={alt} className={cn(className)} onError={() => setFailed(true)} />
+    <img
+      src={src.trim()}
+      alt={alt ?? t('Question')}
+      className={cn(className)}
+      onError={() => setFailed(true)}
+    />
   );
 }

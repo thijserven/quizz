@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { useI18n } from '@/i18n';
 import { sound } from '@/lib/sound';
 
 interface Props {
@@ -20,9 +21,6 @@ interface Props {
 
 type Phase = 'idle' | 'playing' | 'done';
 
-const GAME_NAME = 'Plinko Elimination';
-const CAPTION = 'Last one in the red!';
-
 /**
  * Final-podium "next quiz maker" picker. The host checks the players in the draw and
  * runs Plinko Elimination: green slots are safe, red keep you in, and the last one left
@@ -30,6 +28,8 @@ const CAPTION = 'Last one in the red!';
  * winner is celebrated right on the board. Purely presentational, nothing persisted.
  */
 export function QuizMakerPicker({ players }: Props) {
+  const { t } = useI18n();
+  const caption = t('Last one in the red!');
   // Players are identified by username (unique per session) — ranks can tie.
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [phase, setPhase] = useState<Phase>('idle');
@@ -94,13 +94,15 @@ export function QuizMakerPicker({ players }: Props) {
       {celebrate && <Confetti count={40} spread="center" durationRange={[0.6, 2]} />}
       <CardContent className="p-6">
         <div className="mb-1 flex items-center justify-center gap-2 text-lg font-extrabold">
-          <Target className="size-5" /> Next Quiz Maker
+          <Target className="size-5" /> {t('Next Quiz Maker')}
         </div>
         <p className="mb-4 min-h-5 text-center text-sm text-muted-foreground">
           {phase === 'idle'
-            ? 'Green slots are safe, red keep you in. Last one left makes the quiz.'
+            ? t('Green slots are safe, red keep you in. Last one left makes the quiz.')
             : phase === 'done' && winnerPlayer
-              ? `${CAPTION} ${winnerPlayer.username} makes the next quiz!`
+              ? t('Last one in the red! {name} makes the next quiz!', {
+                  name: winnerPlayer.username,
+                })
               : status}
         </p>
 
@@ -134,7 +136,7 @@ export function QuizMakerPicker({ players }: Props) {
           <div className="relative mb-4">
             <PlinkoElimination key={runId} {...gameProps} />
             {phase === 'done' && winnerPlayer && (
-              <WinnerOverlay player={winnerPlayer} caption={CAPTION} />
+              <WinnerOverlay player={winnerPlayer} caption={caption} />
             )}
           </div>
         )}
@@ -142,15 +144,15 @@ export function QuizMakerPicker({ players }: Props) {
         {phase === 'done' ? (
           <div className="grid grid-cols-2 gap-2">
             <Button type="button" size="lg" variant="outline" onClick={backToList}>
-              <Users className="size-4" /> Change players
+              <Users className="size-4" /> {t('Change players')}
             </Button>
             <Button type="button" size="lg" onClick={() => start(dropList)}>
-              Play again <RotateCw className="size-4" />
+              {t('Play again')} <RotateCw className="size-4" />
             </Button>
           </div>
         ) : phase === 'playing' ? (
           <Button type="button" size="lg" variant="outline" className="w-full" onClick={backToList}>
-            Stop
+            {t('Stop')}
           </Button>
         ) : (
           <Button
@@ -161,10 +163,11 @@ export function QuizMakerPicker({ players }: Props) {
             disabled={candidates.length < 2}
           >
             {candidates.length < 2 ? (
-              'Check at least 2 players'
+              t('Check at least 2 players')
             ) : (
               <>
-                Start {GAME_NAME} ({candidates.length}) <Play className="size-4" />
+                {t('Start Plinko Elimination ({count})', { count: candidates.length })}{' '}
+                <Play className="size-4" />
               </>
             )}
           </Button>

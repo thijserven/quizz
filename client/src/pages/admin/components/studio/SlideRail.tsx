@@ -3,8 +3,9 @@ import { DropdownMenu } from 'radix-ui';
 import type { QuestionWithKey } from '@/helpers';
 import { isSlideType, quadColor } from '@/helpers';
 import { usePointerReorder } from '@/hooks/usePointerReorder';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
-import { TYPE_SHORT } from './types';
+import { typeShort } from './types';
 
 interface Props {
   questions: QuestionWithKey[];
@@ -31,6 +32,7 @@ export function SlideRail({
   layout = 'vertical',
   className,
 }: Props) {
+  const { t } = useI18n();
   const horizontal = layout === 'horizontal';
   // Drag-reorder is vertical-only (the hook tracks Y); the mobile strip keeps tap-select.
   const canReorder = !horizontal && !!onMove && questions.length > 1;
@@ -48,7 +50,7 @@ export function SlideRail({
     >
       {!horizontal && (
         <div className="mb-3 px-1 text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground">
-          Slides · {questions.length}
+          {t('Slides')} · {questions.length}
         </div>
       )}
 
@@ -93,7 +95,7 @@ export function SlideRail({
                     {i + 1}
                   </span>
                   <span className="text-[0.6rem] font-semibold uppercase tracking-wide text-muted-foreground">
-                    {TYPE_SHORT[type]}
+                    {typeShort(type)}
                   </span>
                 </div>
                 <div
@@ -104,7 +106,7 @@ export function SlideRail({
                       : 'mb-2 min-h-[2.2em] text-[0.7rem]',
                   )}
                 >
-                  {q.text || (isSlideType(type) ? 'Untitled slide' : 'Untitled question')}
+                  {q.text || (isSlideType(type) ? t('Untitled slide') : t('Untitled question'))}
                 </div>
                 {!isSlideType(type) && (
                   <div className="grid grid-cols-2 gap-1">
@@ -122,8 +124,8 @@ export function SlideRail({
               {canReorder && (
                 <button
                   type="button"
-                  aria-label={`Move slide ${i + 1} (drag, or arrow keys)`}
-                  title="Drag to reorder"
+                  aria-label={t('Move slide {n} (drag, or arrow keys)', { n: i + 1 })}
+                  title={t('Drag to reorder')}
                   className="absolute left-1.5 top-2.5 cursor-grab touch-none rounded text-muted-foreground/60 hover:text-foreground active:cursor-grabbing"
                   {...reorder.handleProps(i)}
                 >
@@ -134,8 +136,8 @@ export function SlideRail({
                 <DropdownMenu.Trigger asChild>
                   <button
                     type="button"
-                    aria-label={`Slide ${i + 1} actions`}
-                    title="Slide actions"
+                    aria-label={t('Slide {n} actions', { n: i + 1 })}
+                    title={t('Slide actions')}
                     className={cn(
                       'absolute -right-1.5 -top-1.5 h-5 w-5 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-sm',
                       horizontal
@@ -156,14 +158,14 @@ export function SlideRail({
                       onSelect={() => onDuplicate(i)}
                       className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 outline-none data-highlighted:bg-muted"
                     >
-                      <Copy className="size-3.5" /> Duplicate
+                      <Copy className="size-3.5" /> {t('Duplicate')}
                     </DropdownMenu.Item>
                     {questions.length > 1 && (
                       <DropdownMenu.Item
                         onSelect={() => onRemove(i)}
                         className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-destructive outline-none data-highlighted:bg-destructive/10"
                       >
-                        <Trash2 className="size-3.5" /> Delete
+                        <Trash2 className="size-3.5" /> {t('Delete')}
                       </DropdownMenu.Item>
                     )}
                   </DropdownMenu.Content>
@@ -182,7 +184,7 @@ export function SlideRail({
           horizontal ? 'w-[100px] shrink-0 px-2' : 'mt-1 w-full',
         )}
       >
-        <Plus className="size-3.5" /> Add
+        <Plus className="size-3.5" /> {t('Add')}
       </button>
     </aside>
   );

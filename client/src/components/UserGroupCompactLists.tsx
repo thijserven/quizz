@@ -2,6 +2,7 @@ import { Eye, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { StatusBadge } from '@/components/StatusBadge';
 import { Button } from '@/components/ui/button';
+import { fmtDate, useI18n } from '@/i18n';
 import type { Quiz, Session } from '../types';
 
 interface CompactQuizListProps {
@@ -15,14 +16,6 @@ interface CompactQuizListProps {
   onPreview?: (quizId: number) => void;
 }
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString(undefined, {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-}
-
 export function CompactQuizList({
   items,
   basePath,
@@ -33,6 +26,7 @@ export function CompactQuizList({
   onDelete,
   onPreview,
 }: CompactQuizListProps) {
+  const { t, tn } = useI18n();
   return (
     <ul className="divide-y divide-border">
       {items.map((q) => (
@@ -40,8 +34,8 @@ export function CompactQuizList({
           <div className="min-w-0 flex-1">
             <span className="block truncate font-medium">{q.title}</span>
             <span className="block text-sm text-muted-foreground">
-              {q.question_count} question{q.question_count !== 1 ? 's' : ''} ·{' '}
-              {formatDate(q.created_at)}
+              {tn(q.question_count, '{count} question', '{count} questions')} ·{' '}
+              {fmtDate(q.created_at)}
             </span>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
@@ -56,7 +50,7 @@ export function CompactQuizList({
                 '…'
               ) : (
                 <>
-                  <Play className="size-4" /> Start
+                  <Play className="size-4" /> {t('Start')}
                 </>
               )}
             </Button>
@@ -67,19 +61,19 @@ export function CompactQuizList({
                 size="sm"
                 onClick={() => onPreview(q.id)}
                 disabled={previewing === q.id}
-                title="Preview how this quiz looks — no session needed"
+                title={t('Preview how this quiz looks — no session needed')}
               >
                 {previewing === q.id ? (
                   '…'
                 ) : (
                   <>
-                    <Eye className="size-4" /> Preview
+                    <Eye className="size-4" /> {t('Preview')}
                   </>
                 )}
               </Button>
             )}
             <Button variant="secondary" size="sm" asChild>
-              <Link to={`${basePath}/quiz/${q.id}/edit`}>Edit</Link>
+              <Link to={`${basePath}/quiz/${q.id}/edit`}>{t('Edit')}</Link>
             </Button>
             <Button
               type="button"
@@ -87,9 +81,9 @@ export function CompactQuizList({
               size="sm"
               onClick={() => onDelete(q.id)}
               disabled={deleting === q.id}
-              title="Delete quiz"
+              title={t('Delete quiz')}
             >
-              Delete
+              {t('Delete')}
             </Button>
           </div>
         </li>
@@ -104,6 +98,7 @@ interface CompactSessionListProps {
 }
 
 export function CompactSessionList({ items, basePath }: CompactSessionListProps) {
+  const { t, tn } = useI18n();
   return (
     <ul className="divide-y divide-border">
       {items.map((s) => {
@@ -119,9 +114,9 @@ export function CompactSessionList({ items, basePath }: CompactSessionListProps)
             <div className="min-w-0 flex-1">
               <span className="block truncate font-medium">{s.quiz_title}</span>
               <span className="block text-sm text-muted-foreground">
-                PIN <code className="font-mono text-brand">{s.pin}</code> · {s.player_count ?? 0}{' '}
-                player{(s.player_count ?? 0) !== 1 ? 's' : ''}
-                {s.started_at ? ` · ${new Date(s.started_at).toLocaleDateString()}` : ''}
+                {t('PIN')} <code className="font-mono text-brand">{s.pin}</code> ·{' '}
+                {tn(s.player_count ?? 0, '{count} player', '{count} players')}
+                {s.started_at ? ` · ${fmtDate(s.started_at)}` : ''}
                 {dur != null ? ` · ${Math.floor(dur / 60)}m ${dur % 60}s` : ''}
               </span>
             </div>
@@ -129,11 +124,11 @@ export function CompactSessionList({ items, basePath }: CompactSessionListProps)
             <div className="flex shrink-0 gap-2">
               {s.status === 'finished' ? (
                 <Button variant="secondary" size="sm" asChild>
-                  <Link to={`${basePath}/sessions/${s.id}`}>View results</Link>
+                  <Link to={`${basePath}/sessions/${s.id}`}>{t('View results')}</Link>
                 </Button>
               ) : (
                 <Button size="sm" asChild>
-                  <Link to={`${basePath}/game/${s.id}`}>Resume game</Link>
+                  <Link to={`${basePath}/game/${s.id}`}>{t('Resume game')}</Link>
                 </Button>
               )}
             </div>

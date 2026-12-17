@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
+import { translate } from '@/i18n';
 import { cn } from '@/lib/utils';
 import CreatorNav from './CreatorNav';
+import { LanguageSelect } from './LanguageSelect';
 
 export function Page({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -60,7 +62,10 @@ const maxWidthClass = {
 export function AuthCard({ children, className, maxWidth = 'md' }: AuthCardProps) {
   return (
     <Card className={cn('w-full shadow-xl ring-foreground/10', maxWidthClass[maxWidth], className)}>
-      <CardContent className="p-6 sm:p-8">{children}</CardContent>
+      <CardContent className="p-6 sm:p-8">
+        {children}
+        <LanguageSelect className="mx-auto mt-4 flex w-fit" />
+      </CardContent>
     </Card>
   );
 }
@@ -83,7 +88,13 @@ export function Subtitle({ children, className }: { children: ReactNode; classNa
 }
 
 /** Full-page loading (or error) placeholder shown under the creator nav. */
-export function PageLoading({ message = 'Loading…', nav }: { message?: string; nav?: ReactNode }) {
+export function PageLoading({
+  message = translate('Loading…'),
+  nav,
+}: {
+  message?: string;
+  nav?: ReactNode;
+}) {
   return (
     <Page>
       {nav ?? <CreatorNav />}

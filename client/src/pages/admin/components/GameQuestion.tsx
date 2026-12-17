@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { QuestionDisplay } from '@/components/game/QuestionDisplay';
 import { MainContent } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { useI18n } from '@/i18n';
 import type { QuestionPayload } from '../../../types';
 
 interface Props {
@@ -30,13 +31,14 @@ export function GameQuestion({
   onFinishQuestion,
   children,
 }: Props) {
+  const { t } = useI18n();
   const controls = (
     <>
       <Button type="button" size="sm" onClick={onFinishQuestion}>
-        Finish Question
+        {t('Finish Question')}
       </Button>
       <Button type="button" variant="ghost" size="sm" onClick={onEndGame}>
-        End Game
+        {t('End Game')}
       </Button>
     </>
   );

@@ -5,6 +5,7 @@ import { QuestionReveal } from '@/components/game/QuestionReveal';
 import { OptionText } from '@/components/OptionText';
 import { QuestionExplanation } from '@/components/QuestionExplanation';
 import { quadColor } from '@/helpers';
+import { useI18n } from '@/i18n';
 import type { LeaderboardEntry, QuestionResults } from '@/types';
 
 interface Props {
@@ -46,6 +47,7 @@ export function QuestionDistribution({
   myChosenIndices,
   myChosenPoint,
 }: Props) {
+  const { t, tn } = useI18n();
   const isOptionBased =
     results.questionType === 'multiple_choice' ||
     results.questionType === 'multi_select' ||
@@ -110,16 +112,16 @@ export function QuestionDistribution({
     <>
       <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
         <span className="text-[22px] font-extrabold tracking-tight">
-          {isPoll ? 'Votes' : 'Answers'}
+          {isPoll ? t('Votes') : t('Answers')}
         </span>
         {!isPoll && (
           <span className="correct-pill inline-flex items-center gap-1">
-            <Check className="size-4" /> Correct: {correctText}
+            <Check className="size-4" /> {t('Correct: {answer}', { answer: correctText })}
           </span>
         )}
       </div>
       <div className="mb-4 text-[13px] text-muted-foreground">
-        {totalVotes} vote{totalVotes === 1 ? '' : 's'} total
+        {tn(totalVotes, '{count} vote total', '{count} votes total')}
       </div>
 
       <div className="flex flex-col gap-3">
@@ -148,11 +150,9 @@ export function QuestionDistribution({
                   <span>
                     <OptionText value={opt} imgClassName="option-img-sm" />
                     {correct && <Check className="ml-1.5 inline size-4 text-ok" />}
-                    {mine && <span className="ml-1.5 text-muted-foreground">· you</span>}
+                    {mine && <span className="ml-1.5 text-muted-foreground">· {t('you')}</span>}
                   </span>
-                  <span>
-                    {votes} vote{votes === 1 ? '' : 's'}
-                  </span>
+                  <span>{tn(votes, '{count} vote', '{count} votes')}</span>
                 </div>
                 <div className={`dist-bar${correct ? ' correct-glow' : ''}`}>
                   <div

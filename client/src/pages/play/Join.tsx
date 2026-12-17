@@ -21,6 +21,7 @@ import {
   savePlayerSession,
 } from '@/helpers/playerSession';
 import { getSocket, useSocketEvent } from '@/hooks/useSocket';
+import { useI18n } from '@/i18n';
 import { apiFetch } from '@/lib/api';
 
 import type { AuthUser } from '@/types';
@@ -40,6 +41,7 @@ export default function Join() {
   const navigate = useNavigate();
   const socket = getSocket();
   const { token, user } = useAuth();
+  const { t } = useI18n();
 
   const { appName, appSubtitle } = useApp();
   const [pin, setPin] = useState(pinParam ?? '');
@@ -158,7 +160,7 @@ export default function Join() {
               <>
                 {appName}{' '}
                 <span className="mt-1 flex items-center justify-center gap-1 text-[0.6em] font-normal text-muted-foreground opacity-85">
-                  by <Zap className="size-4" /> Quizz
+                  {t('by')} <Zap className="size-4" /> Quizz
                 </span>
               </>
             ) : (
@@ -172,18 +174,20 @@ export default function Join() {
           )}
           <Subtitle className="mt-2">
             {step === 'form'
-              ? `Enter a PIN to join${appName ? ` ${appName}` : ''}`
-              : 'Choose your avatar'}
+              ? appName
+                ? t('Enter a PIN to join {name}', { name: appName })
+                : t('Enter a PIN to join')
+              : t('Choose your avatar')}
           </Subtitle>
         </div>
 
-        {error && <AppAlert variant="error">{error}</AppAlert>}
+        {error && <AppAlert variant="error">{t(error)}</AppAlert>}
 
         {step === 'form' ? (
           <form onSubmit={handleFormNext}>
             <Input
               id="pin"
-              label="Game PIN"
+              label={t('Game PIN')}
               type="text"
               inputMode="numeric"
               maxLength={8}
@@ -196,10 +200,10 @@ export default function Join() {
             />
             <Input
               id="username"
-              label="Your Name"
+              label={t('Your Name')}
               type="text"
               maxLength={24}
-              placeholder="e.g. Alice"
+              placeholder={t('e.g. Alice')}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               autoFocus={!!pinParam}
@@ -207,7 +211,7 @@ export default function Join() {
             />
             <Button type="submit" variant="default" size="lg" className="mt-2 w-full">
               <span className="inline-flex items-center gap-1.5">
-                Next: Pick Avatar <ArrowRight className="size-4" />
+                {t('Next: Pick Avatar')} <ArrowRight className="size-4" />
               </span>
             </Button>
           </form>
@@ -217,7 +221,7 @@ export default function Join() {
               <AvatarDisplay avatar={avatar} size={40} />
               <div className="flex-1">
                 <p className="text-base font-bold">{username}</p>
-                <p className="text-[0.78rem] text-muted-foreground">PIN: {pin}</p>
+                <p className="text-[0.78rem] text-muted-foreground">{t('PIN: {pin}', { pin })}</p>
               </div>
               <Button
                 type="button"
@@ -226,7 +230,7 @@ export default function Join() {
                 className="text-[0.78rem]"
                 onClick={() => setStep('form')}
               >
-                Edit
+                {t('Edit')}
               </Button>
             </div>
 
@@ -239,7 +243,7 @@ export default function Join() {
             />
 
             <label htmlFor="locale" className="mt-4 block text-sm font-medium text-foreground">
-              Language
+              {t('Language')}
             </label>
             <select
               id="locale"
@@ -247,7 +251,7 @@ export default function Join() {
               onChange={(e) => setLocale(e.target.value)}
               className="mt-2 w-full rounded-lg border border-border bg-transparent px-3 py-2 text-sm"
             >
-              <option value="base">{baseLocale ? localeName(baseLocale) : 'Original'}</option>
+              <option value="base">{baseLocale ? localeName(baseLocale) : t('Original')}</option>
               {availableLocales.map((code) => (
                 <option key={code} value={code}>
                   {localeName(code)}
@@ -256,7 +260,9 @@ export default function Join() {
             </select>
             {availableLocales.length > 0 && (
               <p className="mt-1.5 text-xs text-muted-foreground">
-                Some questions may show in the quiz's original language if not yet translated.
+                {t(
+                  "Some questions may show in the quiz's original language if not yet translated.",
+                )}
               </p>
             )}
 
@@ -269,10 +275,10 @@ export default function Join() {
               disabled={joining}
             >
               {joining ? (
-                'Joining…'
+                t('Joining…')
               ) : (
                 <span className="inline-flex items-center gap-1.5">
-                  Join Game <ArrowRight className="size-4" />
+                  {t('Join Game')} <ArrowRight className="size-4" />
                 </span>
               )}
             </Button>
@@ -282,12 +288,13 @@ export default function Join() {
         <p className="mt-4 text-center text-sm text-muted-foreground">
           {user ? (
             <>
-              Signed in as {user.username} · <a href="/u/my-games">My games</a> ·{' '}
-              <a href="/">Home</a>
+              {t('Signed in as {name}', { name: user.username })} ·{' '}
+              <a href="/u/my-games">{t('My games')}</a> · <a href="/">{t('Home')}</a>
             </>
           ) : (
             <>
-              <a href="/login">Sign in</a> · <a href="/register">Register</a> · <a href="/">Home</a>
+              <a href="/login">{t('Sign in')}</a> · <a href="/register">{t('Register')}</a> ·{' '}
+              <a href="/">{t('Home')}</a>
             </>
           )}
         </p>

@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button';
 import { copyText, type QuestionWithKey, validateQuizPayload, withKey } from '@/helpers';
 import { COMMON_LOCALES, DEFAULT_LOCALE, localeName } from '@/helpers/locale';
 import { arrayMove } from '@/hooks/usePointerReorder';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { ImportPayload, ImportQuestion } from '@/types';
 import { PropertiesPanel } from './PropertiesPanel';
@@ -122,6 +123,7 @@ export function QuizStudio({
   onValidationError,
   headerExtra,
 }: Props) {
+  const { t } = useI18n();
   // Only the create flow restores an autosaved draft; edit hydrates from the DB.
   const [draft, setDraft] = useState<Draft | null>(() => (mode === 'create' ? readDraft() : null));
   const [title, setTitle] = useState(draft?.title ?? initialTitle);
@@ -277,12 +279,12 @@ export function QuizStudio({
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Enter quiz title…"
+          placeholder={t('Enter quiz title…')}
           className="min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-2 py-1.5 text-[15px] font-bold text-foreground outline-none focus:border-border focus:bg-muted sm:max-w-xs sm:flex-none sm:px-3 lg:max-w-sm lg:w-72"
         />
         {mode === 'create' && draft && (
           <span className="hidden items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground sm:flex">
-            <PencilLine className="size-3" /> Draft restored
+            <PencilLine className="size-3" /> {t('Draft restored')}
           </span>
         )}
         <div className="hidden flex-1 lg:block" />
@@ -293,40 +295,40 @@ export function QuizStudio({
               variant="ghost"
               size="sm"
               onClick={discardDraft}
-              title="Clear this draft and start blank"
+              title={t('Clear this draft and start blank')}
               className="hidden sm:inline-flex"
             >
-              Discard draft
+              {t('Discard draft')}
             </Button>
           )}
           {headerExtra}
           <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
-            Exit
+            {t('Exit')}
           </Button>
           <Button type="button" variant="secondary" size="sm" onClick={() => setBankOpen(true)}>
             <Library className="size-4" />
-            <span className="hidden sm:inline">Question bank</span>
+            <span className="hidden sm:inline">{t('Question bank')}</span>
           </Button>
           <Button type="button" variant="secondary" size="sm" onClick={() => setPreviewing(true)}>
             <Eye className="size-4" />
-            <span className="hidden sm:inline">Preview</span>
+            <span className="hidden sm:inline">{t('Preview')}</span>
           </Button>
           <Button
             type="button"
             variant="secondary"
             size="sm"
             onClick={handleExportJson}
-            title="Copy quiz as import-ready JSON"
+            title={t('Copy quiz as import-ready JSON')}
           >
             {copiedJson ? (
               <>
                 <Check className="size-4" />
-                <span className="hidden sm:inline">Copied</span>
+                <span className="hidden sm:inline">{t('Copied')}</span>
               </>
             ) : (
               <>
                 <Copy className="size-4" />
-                <span className="hidden sm:inline">Export JSON</span>
+                <span className="hidden sm:inline">{t('Export JSON')}</span>
               </>
             )}
           </Button>
@@ -337,9 +339,9 @@ export function QuizStudio({
               <>
                 <Check className="size-4" />
                 <span className="hidden sm:inline">
-                  {mode === 'create' ? 'Create quiz' : 'Save'}
+                  {mode === 'create' ? t('Create quiz') : t('Save')}
                 </span>
-                <span className="sm:hidden">{mode === 'create' ? 'Create' : 'Save'}</span>
+                <span className="sm:hidden">{mode === 'create' ? t('Create') : t('Save')}</span>
               </>
             )}
           </Button>
@@ -400,7 +402,7 @@ export function QuizStudio({
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              <SlidersHorizontal className="size-3.5" /> Properties
+              <SlidersHorizontal className="size-3.5" /> {t('Properties')}
             </button>
             <button
               type="button"
@@ -412,7 +414,7 @@ export function QuizStudio({
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              <ClipboardList className="size-3.5" /> Quiz
+              <ClipboardList className="size-3.5" /> {t('Quiz')}
             </button>
           </div>
 
@@ -423,12 +425,15 @@ export function QuizStudio({
               <div>
                 <Input
                   noMargin
-                  label="Language"
+                  label={t('Language')}
                   list="quiz-language-suggestions"
                   value={language}
                   onChange={(e) => setLanguage(e.target.value || DEFAULT_LOCALE)}
                   placeholder={DEFAULT_LOCALE}
-                  hint={`The language this quiz is written in — players who don't pick a translation see "${localeName(language)}".`}
+                  hint={t(
+                    'The language this quiz is written in — players who don\'t pick a translation see "{language}".',
+                    { language: localeName(language) },
+                  )}
                 />
                 <datalist id="quiz-language-suggestions">
                   {COMMON_LOCALES.map((code) => (
@@ -440,16 +445,16 @@ export function QuizStudio({
               </div>
               <Textarea
                 noMargin
-                label="Description"
+                label={t('Description')}
                 rows={3}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Shown to players in the lobby"
+                placeholder={t('Shown to players in the lobby')}
               />
               <div>
                 <Input
                   noMargin
-                  label="Cover image URL"
+                  label={t('Cover image URL')}
                   type="url"
                   value={coverImage}
                   onChange={(e) => setCoverImage(e.target.value)}
@@ -462,12 +467,12 @@ export function QuizStudio({
                   className="mt-2"
                   onClick={() => setCoverPicker(true)}
                 >
-                  <Search className="size-3.5" /> Search image
+                  <Search className="size-3.5" /> {t('Search image')}
                 </Button>
                 {coverImage.trim() && (
                   <img
                     src={coverImage}
-                    alt="Cover preview"
+                    alt={t('Cover preview')}
                     className="mt-2 max-h-[140px] w-full rounded-lg object-cover"
                   />
                 )}

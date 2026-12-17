@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { translate } from '@/i18n';
 
 interface ConfirmOptions {
   title?: string;
@@ -58,10 +59,10 @@ export function DialogProvider({ children }: { children: ReactNode }) {
   const confirm = useCallback((opts: ConfirmOptions) => {
     setState({
       kind: 'confirm',
-      title: opts.title ?? 'Are you sure?',
+      title: opts.title ?? translate('Are you sure?'),
       message: opts.message,
-      confirmText: opts.confirmText ?? 'Confirm',
-      cancelText: opts.cancelText ?? 'Cancel',
+      confirmText: opts.confirmText ?? translate('Confirm'),
+      cancelText: opts.cancelText ?? translate('Cancel'),
       variant: opts.variant ?? 'default',
     });
     setOpen(true);
@@ -75,7 +76,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
       kind: 'alert',
       title: opts.title,
       message: opts.message,
-      confirmText: opts.okText ?? 'OK',
+      confirmText: opts.okText ?? translate('OK'),
       cancelText: '',
       variant: 'default',
     });

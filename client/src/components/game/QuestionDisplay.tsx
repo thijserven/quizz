@@ -9,6 +9,7 @@ import { QuestionMedia } from '@/components/QuestionMedia';
 import { QuestionText } from '@/components/QuestionText';
 import { Card, CardContent } from '@/components/ui/card';
 import { hasQuestionImage, quadColor } from '@/helpers';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { QuestionPayload } from '@/types';
 
@@ -43,6 +44,7 @@ export function QuestionDisplay({
   readLeft = 0,
   actions,
 }: Props) {
+  const { t, tn } = useI18n();
   const showImage = hasQuestionImage(question.imageUrl);
   // Only these types are "pick a tile" answers — ordering/geo/fill_blank/open_text/closest_to
   // don't have a single correct option to highlight, so they get their own message below.
@@ -54,7 +56,7 @@ export function QuestionDisplay({
 
   const options =
     question.questionType === 'true_false' && question.options.length === 0
-      ? ['True', 'False']
+      ? [t('True'), t('False')]
       : question.options;
 
   if (stage && reading) {
@@ -75,7 +77,10 @@ export function QuestionDisplay({
       <div className="q-compact mx-auto max-w-[1600px]">
         <div className="flex shrink-0 items-center gap-6">
           <span className="mono-label shrink-0">
-            Question {question.questionIndex + 1} of {question.totalQuestions}
+            {t('Question {current} of {total}', {
+              current: question.questionIndex + 1,
+              total: question.totalQuestions,
+            })}
           </span>
           <TimerBar
             timeLeft={timeLeft}
@@ -84,7 +89,7 @@ export function QuestionDisplay({
             silent={silent}
           />
           <span className="shrink-0 text-2xl text-muted-foreground">
-            {answeredCount} / {totalPlayers} answered
+            {t('{answered} / {total} answered', { answered: answeredCount, total: totalPlayers })}
           </span>
           {actions && <div className="flex shrink-0 gap-2">{actions}</div>}
         </div>
@@ -111,7 +116,10 @@ export function QuestionDisplay({
         {/* Counter row */}
         <div className="mb-4 flex items-center justify-between gap-3">
           <span className="mono-label">
-            Question {question.questionIndex + 1} of {question.totalQuestions}
+            {t('Question {current} of {total}', {
+              current: question.questionIndex + 1,
+              total: question.totalQuestions,
+            })}
           </span>
           <span className="flex items-center gap-3">
             <span className="mono-label">{question.timeSec}s</span>
@@ -142,7 +150,7 @@ export function QuestionDisplay({
         {/* Timer bar + number (reading phase: players only see the question yet) */}
         {reading ? (
           <div className="mb-2 rounded-xl border border-border bg-muted/50 px-4 py-2 text-center text-sm font-semibold text-muted-foreground">
-            Reading time: choices appear in {readLeft}s
+            {t('Reading time: choices appear in {seconds}s', { seconds: readLeft })}
           </div>
         ) : (
           <TimerBar
@@ -159,7 +167,7 @@ export function QuestionDisplay({
             stage ? 'text-2xl' : 'text-[13px]',
           )}
         >
-          {answeredCount} / {totalPlayers} answered
+          {t('{answered} / {total} answered', { answered: answeredCount, total: totalPlayers })}
         </div>
 
         {isOptionBased && (
@@ -170,9 +178,12 @@ export function QuestionDisplay({
           {question.questionType === 'closest_to' && (
             <div className="rounded-xl border border-border bg-muted/50 px-4 py-3 text-center">
               <p className="text-sm text-muted-foreground">
-                Closest-to question — players pick a number from{' '}
+                {t('Closest-to question — players pick a number from')}{' '}
                 <strong>
-                  {question.rangeMin ?? 0} to {question.rangeMax ?? 100}
+                  {t('{min} to {max}', {
+                    min: question.rangeMin ?? 0,
+                    max: question.rangeMax ?? 100,
+                  })}
                 </strong>
               </p>
             </div>
@@ -180,7 +191,7 @@ export function QuestionDisplay({
           {question.questionType === 'open_text' && (
             <div className="rounded-xl border border-border bg-muted/50 px-4 py-3 text-center">
               <p className="text-sm text-muted-foreground">
-                Open-text question — players type their answer
+                {t('Open-text question — players type their answer')}
               </p>
             </div>
           )}
@@ -196,7 +207,7 @@ export function QuestionDisplay({
             >
               <p className="col-span-2 mb-1 flex items-center justify-center gap-2 text-center text-sm font-medium">
                 <ArrowDownUp className="size-4 shrink-0" />
-                Sort these into the correct order on your phone
+                {t('Sort these into the correct order on your phone')}
               </p>
               {options.map((opt) => (
                 <div
@@ -217,7 +228,7 @@ export function QuestionDisplay({
           {question.questionType === 'matching' && (
             <div className="mx-auto grid w-full max-w-2xl grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
-                <p className="mb-1 text-center text-xs text-muted-foreground">Left</p>
+                <p className="mb-1 text-center text-xs text-muted-foreground">{t('Left')}</p>
                 {options.map((opt, i) => (
                   <div
                     // biome-ignore lint/suspicious/noArrayIndexKey: left items may repeat text
@@ -237,7 +248,9 @@ export function QuestionDisplay({
                 ))}
               </div>
               <div className="flex flex-col gap-2">
-                <p className="mb-1 text-center text-xs text-muted-foreground">Right (shuffled)</p>
+                <p className="mb-1 text-center text-xs text-muted-foreground">
+                  {t('Right (shuffled)')}
+                </p>
                 {(question.rightOptions ?? []).map((opt, i) => (
                   <div
                     // biome-ignore lint/suspicious/noArrayIndexKey: shuffled right column, values may repeat
@@ -255,15 +268,18 @@ export function QuestionDisplay({
           {question.questionType === 'geo' && (
             <div className="rounded-xl border border-border bg-muted/50 px-4 py-3 text-center">
               <p className="text-sm text-muted-foreground">
-                Map question — players drop a pin on the map
+                {t('Map question — players drop a pin on the map')}
               </p>
             </div>
           )}
           {question.questionType === 'fill_blank' && (
             <div className="rounded-xl border border-border bg-muted/50 px-4 py-3 text-center">
               <p className="text-sm text-muted-foreground">
-                Fill-in-the-blank question — players fill in {question.blankCount ?? 0} blank
-                {question.blankCount === 1 ? '' : 's'}
+                {tn(
+                  question.blankCount ?? 0,
+                  'Fill-in-the-blank question — players fill in {count} blank',
+                  'Fill-in-the-blank question — players fill in {count} blanks',
+                )}
               </p>
             </div>
           )}

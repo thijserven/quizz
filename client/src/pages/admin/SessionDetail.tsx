@@ -6,6 +6,7 @@ import { MainContent, Page, PageLoading, Subtitle } from '@/components/layout';
 import { StatusBadge } from '@/components/StatusBadge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { fmtDateTime, fmtNumber, useI18n } from '@/i18n';
 import CreatorNav from '../../components/CreatorNav';
 import { useAuthFetch } from '../../hooks/useAuthFetch';
 import { useCreatorBase } from '../../hooks/useCreatorBase';
@@ -27,6 +28,7 @@ interface FullSession {
 
 export default function SessionDetail() {
   const { id } = useParams<{ id: string }>();
+  const { t } = useI18n();
   const api = useAuthFetch();
   const basePath = useCreatorBase();
   const [data, setData] = useState<FullSession | null>(null);
@@ -42,7 +44,7 @@ export default function SessionDetail() {
       .catch(() => setError('Could not load this session.'));
   }, [api, id]);
 
-  if (!data) return <PageLoading message={error ?? 'Loading…'} />;
+  if (!data) return <PageLoading message={t(error ?? 'Loading…')} />;
 
   const { session, players, questions, answers } = data;
   const answerMap = new Map(answers.map((a) => [`${a.player_id}:${a.question_id}`, a]));
@@ -57,16 +59,16 @@ export default function SessionDetail() {
           <Button variant="ghost" size="sm" asChild>
             <Link to={`${basePath}/history`}>
               <span className="flex items-center gap-1.5">
-                <ArrowLeft className="size-4" /> Back
+                <ArrowLeft className="size-4" /> {t('Back')}
               </span>
             </Link>
           </Button>
           <div>
             <h1>{session.quiz_title}</h1>
             <Subtitle>
-              Session <code className="font-mono text-brand">#{session.id}</code> · PIN{' '}
-              <code className="font-mono text-brand">{session.pin}</code>
-              {session.finished_at && ` · ${new Date(session.finished_at).toLocaleString()}`}
+              {t('Session')} <code className="font-mono text-brand">#{session.id}</code> ·{' '}
+              {t('PIN')} <code className="font-mono text-brand">{session.pin}</code>
+              {session.finished_at && ` · ${fmtDateTime(session.finished_at)}`}
             </Subtitle>
           </div>
           <StatusBadge status={session.status} className="ml-auto" />
@@ -75,17 +77,17 @@ export default function SessionDetail() {
         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-border bg-muted/30 p-5 text-center">
             <div className="text-3xl font-extrabold text-brand">{players.length}</div>
-            <div className="mt-1 text-sm text-muted-foreground">Players</div>
+            <div className="mt-1 text-sm text-muted-foreground">{t('Players')}</div>
           </div>
           <div className="rounded-xl border border-border bg-muted/30 p-5 text-center">
             <div className="text-3xl font-extrabold text-brand">{questions.length}</div>
-            <div className="mt-1 text-sm text-muted-foreground">Questions</div>
+            <div className="mt-1 text-sm text-muted-foreground">{t('Questions')}</div>
           </div>
           <div className="rounded-xl border border-border bg-muted/30 p-5 text-center">
             <div className="text-3xl font-extrabold text-brand">
               {sortedPlayers[0]?.total_score ?? 0}
             </div>
-            <div className="mt-1 text-sm text-muted-foreground">Top Score</div>
+            <div className="mt-1 text-sm text-muted-foreground">{t('Top Score')}</div>
           </div>
         </div>
 
@@ -93,14 +95,14 @@ export default function SessionDetail() {
           <Card>
             <CardContent className="p-6">
               <h2 className="mb-4 flex items-center gap-1.5">
-                <Trophy className="size-4" /> Final Leaderboard
+                <Trophy className="size-4" /> {t('Final Leaderboard')}
               </h2>
               <ul className="leaderboard" style={{ gap: 6 }}>
                 {sortedPlayers.map((p, i) => (
                   <li key={p.id} className={`lb-item rank-${Math.min(i + 1, 4)}`}>
                     <div className="lb-rank">{i + 1}</div>
                     <div className="lb-name">{p.username}</div>
-                    <div className="lb-score">{p.total_score.toLocaleString()}</div>
+                    <div className="lb-score">{fmtNumber(p.total_score)}</div>
                   </li>
                 ))}
               </ul>
@@ -110,7 +112,7 @@ export default function SessionDetail() {
           <Card>
             <CardContent className="p-6">
               <h2 className="mb-4 flex items-center gap-1.5">
-                <BarChart3 className="size-4" /> Question Breakdown
+                <BarChart3 className="size-4" /> {t('Question Breakdown')}
               </h2>
               {questions.map((q, qi) => {
                 const qAnswers = players.map((p) => answerMap.get(`${p.id}:${q.id}`));
@@ -120,7 +122,7 @@ export default function SessionDetail() {
                   <div key={q.id} className="mb-4">
                     <div className="mb-1 flex items-center justify-between">
                       <span className="text-sm font-semibold">
-                        Q{qi + 1}: {q.text.slice(0, 60)}
+                        {t('Q{n}', { n: qi + 1 })}: {q.text.slice(0, 60)}
                         {q.text.length > 60 ? '…' : ''}
                       </span>
                       <span className="text-xs text-muted-foreground">
@@ -131,7 +133,7 @@ export default function SessionDetail() {
                       <div className="answer-bar-fill" style={{ width: `${pct}%` }} />
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Correct: {q.options[q.correct_index]}
+                      {t('Correct:')} {q.options[q.correct_index]}
                     </div>
                   </div>
                 );
@@ -142,20 +144,20 @@ export default function SessionDetail() {
 
         <Card className="mt-6 w-full max-w-6xl overflow-hidden">
           <CardContent className="p-6 pb-0">
-            <h2>Answer Matrix</h2>
-            <Subtitle>Every player&apos;s answer for each question</Subtitle>
+            <h2>{t('Answer Matrix')}</h2>
+            <Subtitle>{t('Every player’s answer for each question')}</Subtitle>
           </CardContent>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-muted-foreground">
-                  <th className="px-4 py-3 font-medium">Player</th>
+                  <th className="px-4 py-3 font-medium">{t('Player')}</th>
                   {questions.map((q, i) => (
                     <th key={q.id} className="px-4 py-3 font-medium">
-                      Q{i + 1}
+                      {t('Q{n}', { n: i + 1 })}
                     </th>
                   ))}
-                  <th className="px-4 py-3 font-medium">Total</th>
+                  <th className="px-4 py-3 font-medium">{t('Total')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -185,9 +187,7 @@ export default function SessionDetail() {
                         </td>
                       );
                     })}
-                    <td className="px-4 py-3 font-bold text-brand">
-                      {p.total_score.toLocaleString()}
-                    </td>
+                    <td className="px-4 py-3 font-bold text-brand">{fmtNumber(p.total_score)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { QuizIntroCard } from '@/components/game/QuizIntroCard';
 import { PageCenter } from '@/components/layout';
 import { getSocket } from '@/hooks/useSocket';
+import { useI18n } from '@/i18n';
 import type { QuizIntro } from '@/types';
 import { AvatarDisplay } from '../../../components/AvatarPicker';
 
@@ -28,7 +29,8 @@ export function WaitingScreen({
   playerId,
   presentationMode,
 }: Props) {
-  const title = intro ? intro.title : reconnecting ? 'Welcome back!' : 'Get ready!';
+  const { t } = useI18n();
+  const title = intro ? intro.title : reconnecting ? t('Welcome back!') : t('Get ready!');
 
   const [cooling, setCooling] = useState(false);
   const cooldownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -47,7 +49,7 @@ export function WaitingScreen({
           intro={intro}
           title={title}
           layout="grid"
-          typesHeading="What to expect"
+          typesHeading={t('What to expect')}
           footer={
             /* Pinned to the bottom of the right column */
             <div className="mt-auto pt-6">
@@ -62,10 +64,10 @@ export function WaitingScreen({
                   <p className="truncate font-bold">{username}</p>
                   <p className="text-sm text-muted-foreground">
                     {reconnecting
-                      ? 'Resuming your game'
+                      ? t('Resuming your game')
                       : presentationMode
-                        ? 'Watch the big screen'
-                        : 'Waiting for the host to start'}
+                        ? t('Watch the big screen')
+                        : t('Waiting for the host to start')}
                     <span className="dots">
                       <span>.</span>
                       <span>.</span>
@@ -76,7 +78,9 @@ export function WaitingScreen({
                 <span className="inline-block h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-ok" />
               </div>
               <div className="mt-4">
-                <p className="mb-2 text-center text-xs text-muted-foreground">Send a reaction</p>
+                <p className="mb-2 text-center text-xs text-muted-foreground">
+                  {t('Send a reaction')}
+                </p>
                 <div className="reaction-bar">
                   {REACTIONS.map((emoji) => (
                     <button
@@ -85,7 +89,7 @@ export function WaitingScreen({
                       className="reaction-btn"
                       disabled={cooling}
                       onClick={() => sendReaction(emoji)}
-                      aria-label={`React with ${emoji}`}
+                      aria-label={t('React with {emoji}', { emoji })}
                     >
                       {emoji}
                     </button>

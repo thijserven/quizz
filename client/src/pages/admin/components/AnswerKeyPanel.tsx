@@ -3,14 +3,16 @@ import { useState } from 'react';
 import { QuestionReveal } from '@/components/game/QuestionReveal';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { useI18n } from '@/i18n';
 import type { AnswerKey } from '@/types';
 
 /** Host-only answer. Starts hidden: the host's laptop may be mirrored to the room. */
 export function AnswerKeyPanel({ answerKey }: { answerKey: AnswerKey }) {
+  const { t } = useI18n();
   const [visible, setVisible] = useState(false);
   const results =
     answerKey.questionType === 'true_false' && answerKey.options.length === 0
-      ? { ...answerKey, options: ['True', 'False'] }
+      ? { ...answerKey, options: [t('True'), t('False')] }
       : answerKey;
 
   return (
@@ -24,7 +26,7 @@ export function AnswerKeyPanel({ answerKey }: { answerKey: AnswerKey }) {
           onClick={() => setVisible((v) => !v)}
         >
           {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-          {visible ? 'Hide answer' : 'Show answer'}
+          {visible ? t('Hide answer') : t('Show answer')}
         </Button>
         {visible && (
           <div className="mt-3">

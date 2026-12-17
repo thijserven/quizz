@@ -4,6 +4,7 @@ import { Confetti } from '@/components/game/Confetti';
 import { Podium } from '@/components/game/Podium';
 import { PageCenter } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { useI18n } from '@/i18n';
 import type { GameEndedPayload } from '@/types';
 
 interface Props {
@@ -12,13 +13,14 @@ interface Props {
 }
 
 export function PodiumScreen({ leaderboard, onContinue }: Props) {
+  const { t } = useI18n();
   const [celebrate, setCelebrate] = useState(false);
   return (
     <PageCenter className="flex-col gap-8">
       {celebrate && <Confetti count={40} spread="center" durationRange={[0.6, 2]} />}
 
       <h1 className="flex items-center justify-center gap-2 text-center text-[2rem]">
-        <Trophy className="size-8" /> Final Podium
+        <Trophy className="size-8" /> {t('Final Podium')}
       </h1>
       <Podium
         leaderboard={leaderboard}
@@ -28,7 +30,7 @@ export function PodiumScreen({ leaderboard, onContinue }: Props) {
       />
       <Button type="button" variant="default" size="lg" onClick={onContinue}>
         <span className="inline-flex items-center gap-1.5">
-          See Full Results <ArrowRight className="size-4" />
+          {t('See Full Results')} <ArrowRight className="size-4" />
         </span>
       </Button>
     </PageCenter>

@@ -7,15 +7,17 @@ import UserNav from '@/components/UserNav';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuthFetch } from '@/hooks/useAuthFetch';
+import { fmtDateTime, fmtNumber, useI18n } from '@/i18n';
 import type { PlayHistoryEntry } from '@/types';
 
 function formatPlayed(g: PlayHistoryEntry): string {
-  if (g.finished_at) return new Date(g.finished_at).toLocaleString();
-  if (g.started_at) return new Date(g.started_at).toLocaleString();
-  return new Date(g.created_at).toLocaleString();
+  if (g.finished_at) return fmtDateTime(g.finished_at);
+  if (g.started_at) return fmtDateTime(g.started_at);
+  return fmtDateTime(g.created_at);
 }
 
 export default function PlayHistory() {
+  const { t } = useI18n();
   const api = useAuthFetch();
   const [games, setGames] = useState<PlayHistoryEntry[]>([]);
   const [loading, setLoading] = useState(true);
@@ -34,18 +36,18 @@ export default function PlayHistory() {
     <Page>
       <UserNav />
       <MainContent>
-        <h1>My games</h1>
-        <Subtitle className="mb-6">Quizzes you joined as a player</Subtitle>
+        <h1>{t('My games')}</h1>
+        <Subtitle className="mb-6">{t('Quizzes you joined as a player')}</Subtitle>
 
         {loading ? (
-          <p className="text-muted-foreground">Loading…</p>
+          <p className="text-muted-foreground">{t('Loading…')}</p>
         ) : games.length === 0 ? (
           <Card>
             <CardContent className="p-6 text-center text-muted-foreground">
-              <p className="mb-4">You haven&apos;t played any games yet.</p>
+              <p className="mb-4">{t("You haven't played any games yet.")}</p>
               <Button asChild>
                 <a href="/play" target="_blank" rel="noopener">
-                  Join a game
+                  {t('Join a game')}
                 </a>
               </Button>
             </CardContent>
@@ -59,7 +61,7 @@ export default function PlayHistory() {
                     <span className="block truncate font-semibold">{g.quiz_title}</span>
                     <span className="mt-0.5 block text-sm text-muted-foreground">
                       PIN <code className="font-mono text-brand">{g.pin}</code> · #{g.rank}/
-                      {g.player_count} · {g.total_score.toLocaleString()} pts
+                      {g.player_count} · {t('{score} pts', { score: fmtNumber(g.total_score) })}
                     </span>
                     <span className="mt-0.5 block text-xs text-muted-foreground">
                       {formatPlayed(g)}
@@ -69,7 +71,7 @@ export default function PlayHistory() {
                   <Button variant="ghost" size="sm" asChild>
                     <Link to={`/u/my-games/${g.session_id}`}>
                       <span className="flex items-center gap-1.5">
-                        Results <ArrowRight className="size-4" />
+                        {t('Results')} <ArrowRight className="size-4" />
                       </span>
                     </Link>
                   </Button>
@@ -81,12 +83,12 @@ export default function PlayHistory() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border text-left text-muted-foreground">
-                    <th className="px-4 py-3 font-medium">Quiz</th>
+                    <th className="px-4 py-3 font-medium">{t('Quiz')}</th>
                     <th className="px-4 py-3 font-medium">PIN</th>
-                    <th className="px-4 py-3 font-medium">Rank</th>
-                    <th className="px-4 py-3 font-medium">Score</th>
-                    <th className="px-4 py-3 font-medium">Status</th>
-                    <th className="px-4 py-3 font-medium">Played</th>
+                    <th className="px-4 py-3 font-medium">{t('Rank')}</th>
+                    <th className="px-4 py-3 font-medium">{t('Score')}</th>
+                    <th className="px-4 py-3 font-medium">{t('Status')}</th>
+                    <th className="px-4 py-3 font-medium">{t('Played')}</th>
                     <th className="px-4 py-3 font-medium" />
                   </tr>
                 </thead>
@@ -100,7 +102,7 @@ export default function PlayHistory() {
                       <td className="px-4 py-3">
                         #{g.rank} / {g.player_count}
                       </td>
-                      <td className="px-4 py-3">{g.total_score.toLocaleString()}</td>
+                      <td className="px-4 py-3">{fmtNumber(g.total_score)}</td>
                       <td className="px-4 py-3">
                         <StatusBadge status={g.status} />
                       </td>
@@ -109,7 +111,7 @@ export default function PlayHistory() {
                         <Button variant="ghost" size="sm" asChild>
                           <Link to={`/u/my-games/${g.session_id}`}>
                             <span className="flex items-center gap-1.5">
-                              Results <ArrowRight className="size-4" />
+                              {t('Results')} <ArrowRight className="size-4" />
                             </span>
                           </Link>
                         </Button>

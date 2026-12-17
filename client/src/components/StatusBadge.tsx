@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 type SessionStatus = 'waiting' | 'active' | 'finished';
@@ -10,12 +11,18 @@ const statusClass: Record<SessionStatus, string> = {
 };
 
 export function StatusBadge({ status, className }: { status: SessionStatus; className?: string }) {
+  const { t } = useI18n();
+  const labels: Record<SessionStatus, string> = {
+    waiting: t('waiting'),
+    active: t('active'),
+    finished: t('finished'),
+  };
   return (
     <Badge
       variant="outline"
       className={cn('font-semibold uppercase tracking-wide', statusClass[status], className)}
     >
-      {status}
+      {labels[status]}
     </Badge>
   );
 }

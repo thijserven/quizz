@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { useI18n } from '@/i18n';
 import type { PlayerInfo } from '../../../types';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function AdjustPointsModal({ players, onAdjust, onClose }: Props) {
+  const { t } = useI18n();
   const [playerId, setPlayerId] = useState(players[0]?.id ?? 0);
   const [amount, setAmount] = useState('');
 
@@ -28,7 +30,7 @@ export function AdjustPointsModal({ players, onAdjust, onClose }: Props) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Adjust points"
+      aria-label={t('Adjust points')}
       className="fixed inset-0 z-[200] flex items-center justify-center bg-black/70 p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -39,13 +41,13 @@ export function AdjustPointsModal({ players, onAdjust, onClose }: Props) {
     >
       <Card className="z-[201] w-full max-w-md">
         <CardContent className="p-6">
-          <h2 className="mb-1">Adjust points</h2>
+          <h2 className="mb-1">{t('Adjust points')}</h2>
           <p className="mb-4 text-sm text-muted-foreground">
-            Add or deduct points from a player. Totals never go below 0.
+            {t('Add or deduct points from a player. Totals never go below 0.')}
           </p>
 
           {players.length === 0 ? (
-            <p className="text-muted-foreground">No players.</p>
+            <p className="text-muted-foreground">{t('No players.')}</p>
           ) : (
             <form
               className="flex flex-col gap-3"
@@ -55,7 +57,7 @@ export function AdjustPointsModal({ players, onAdjust, onClose }: Props) {
               }}
             >
               <label className="flex flex-col gap-1 text-sm">
-                Player
+                {t('Player')}
                 <select
                   value={playerId}
                   onChange={(e) => setPlayerId(Number(e.target.value))}
@@ -63,13 +65,13 @@ export function AdjustPointsModal({ players, onAdjust, onClose }: Props) {
                 >
                   {players.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.username} ({p.totalScore} pts)
+                      {p.username} ({t('{count} pts', { count: p.totalScore })})
                     </option>
                   ))}
                 </select>
               </label>
               <label className="flex flex-col gap-1 text-sm" htmlFor="adjust-points-amount">
-                Points
+                {t('Points')}
                 <Input
                   id="adjust-points-amount"
                   type="number"
@@ -77,14 +79,14 @@ export function AdjustPointsModal({ players, onAdjust, onClose }: Props) {
                   max={1000000}
                   step={1}
                   inputMode="numeric"
-                  placeholder="e.g. 500"
+                  placeholder={t('e.g. 500')}
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                 />
               </label>
               <div className="flex gap-2">
                 <Button type="submit" className="flex-1" disabled={!valid}>
-                  Add
+                  {t('Add')}
                 </Button>
                 <Button
                   type="button"
@@ -93,14 +95,14 @@ export function AdjustPointsModal({ players, onAdjust, onClose }: Props) {
                   disabled={!valid}
                   onClick={() => submit(-1)}
                 >
-                  Deduct
+                  {t('Deduct')}
                 </Button>
               </div>
             </form>
           )}
 
           <Button type="button" variant="ghost" className="mt-4 w-full" onClick={onClose}>
-            Close
+            {t('Close')}
           </Button>
         </CardContent>
       </Card>

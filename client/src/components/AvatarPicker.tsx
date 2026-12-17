@@ -2,6 +2,7 @@ import { RotateCcw, Upload } from 'lucide-react';
 import { type ChangeEvent, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useI18n } from '@/i18n';
 import { fetchAvatarUrls } from '@/lib/avatars';
 
 const AVATAR_KEY = 'quizz_avatar';
@@ -44,6 +45,7 @@ interface AvatarPickerProps {
 }
 
 export function AvatarPicker({ value, onChange }: AvatarPickerProps) {
+  const { t } = useI18n();
   const fileRef = useRef<HTMLInputElement>(null);
   const [serverUrls, setServerUrls] = useState<string[] | null>(null);
 
@@ -106,16 +108,16 @@ export function AvatarPicker({ value, onChange }: AvatarPickerProps) {
               marginBottom: 8,
             }}
           >
-            Your avatar
+            {t('Your avatar')}
           </p>
           <Button type="button" variant="ghost" size="sm" onClick={() => fileRef.current?.click()}>
             {isImage ? (
               <>
-                <RotateCcw className="size-4" /> Change photo
+                <RotateCcw className="size-4" /> {t('Change photo')}
               </>
             ) : (
               <>
-                <Upload className="size-4" /> Upload photo
+                <Upload className="size-4" /> {t('Upload photo')}
               </>
             )}
           </Button>
@@ -140,7 +142,7 @@ export function AvatarPicker({ value, onChange }: AvatarPickerProps) {
           marginBottom: 10,
         }}
       >
-        {loading ? 'Loading avatars…' : 'Or pick one'}
+        {loading ? t('Loading avatars…') : t('Or pick one')}
       </p>
 
       {loading && (
@@ -245,6 +247,7 @@ interface AvatarDisplayProps {
 }
 
 export function AvatarDisplay({ avatar, size = 36, style }: AvatarDisplayProps) {
+  const { t } = useI18n();
   const isImage = avatar?.startsWith('data:') || avatar?.startsWith('/avatars/');
   return (
     <div
@@ -266,7 +269,7 @@ export function AvatarDisplay({ avatar, size = 36, style }: AvatarDisplayProps) 
       {isImage ? (
         <img
           src={avatar}
-          alt="avatar"
+          alt={t('avatar')}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
       ) : (

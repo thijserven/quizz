@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { isImageUrl } from '@/helpers';
+import { useI18n } from '@/i18n';
 
 /**
  * Renders an answer option: an <img> when the value is an image URL, otherwise
@@ -15,6 +16,7 @@ export function OptionText({
   value: string;
   imgClassName?: string;
 }) {
+  const { t } = useI18n();
   // Track the src that failed so a new option (component reused across
   // questions) re-attempts the image instead of staying in the failed state.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -23,7 +25,7 @@ export function OptionText({
     return (
       <img
         src={value}
-        alt="Answer option"
+        alt={t('Answer option')}
         className={imgClassName}
         loading="lazy"
         onError={() => setFailedSrc(value)}

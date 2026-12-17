@@ -7,6 +7,7 @@ import { PageCenter, PageLoading } from '@/components/layout';
 import { MuteToggle } from '@/components/MuteToggle';
 import { useQuestionClock } from '@/hooks/useQuestionClock';
 import { getSocket, useSocketEvent } from '@/hooks/useSocket';
+import { useI18n } from '@/i18n';
 import { sound } from '@/lib/sound';
 import type {
   FinalLeaderboardEntry,
@@ -45,6 +46,7 @@ function toggleFullscreen() {
 export default function Screen() {
   const { pin = '' } = useParams<{ pin: string }>();
   const socket = getSocket();
+  const { t } = useI18n();
 
   const [phase, setPhase] = useState<Phase>('connecting');
   const [info, setInfo] = useState<ScreenState | null>(null);
@@ -183,13 +185,14 @@ export default function Screen() {
   if (error) {
     return (
       <PageCenter>
-        <h1 className="text-center text-3xl font-extrabold">{error}</h1>
+        <h1 className="text-center text-3xl font-extrabold">{t(error)}</h1>
         <p className="mt-2 text-muted-foreground">PIN: {pin}</p>
       </PageCenter>
     );
   }
 
-  if (!info || phase === 'connecting') return <PageLoading message="Connecting to the game…" />;
+  if (!info || phase === 'connecting')
+    return <PageLoading message={t('Connecting to the game…')} />;
 
   return (
     <div className="screen-stage flex min-h-screen flex-1 flex-col">
@@ -236,20 +239,20 @@ export default function Screen() {
         type="button"
         hidden={phase === 'question'}
         onClick={toggleFullscreen}
-        aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-        title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+        aria-label={isFullscreen ? t('Exit fullscreen') : t('Enter fullscreen')}
+        title={isFullscreen ? t('Exit fullscreen') : t('Fullscreen')}
         className="fixed right-3 bottom-3 z-50 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-[var(--surface2)] text-[var(--text2)] transition-colors hover:text-foreground"
       >
         {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
       </button>
       {!unlocked && (
         <p className="fixed inset-x-0 bottom-3 z-50 mx-auto w-fit rounded-full bg-black/70 px-4 py-1.5 text-sm text-white">
-          Click anywhere for sound
+          {t('Click anywhere for sound')}
         </p>
       )}
       {!online && (
         <output className="fixed inset-x-0 bottom-14 z-50 mx-auto flex w-fit items-center gap-2 rounded-full bg-warn px-4 py-1.5 text-sm font-semibold text-black">
-          <WifiOff className="size-4" /> Reconnecting…
+          <WifiOff className="size-4" /> {t('Reconnecting…')}
         </output>
       )}
     </div>

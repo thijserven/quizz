@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
+import { useI18n } from '../i18n';
+import { LanguageSelect } from './LanguageSelect';
 
 const navBtn =
   'rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground';
@@ -22,8 +24,10 @@ export default function CreatorNavBar({
   loginPath,
   showUsers = false,
   showMyGames = false,
-  playLabel = 'Play ↗',
+  playLabel,
 }: Props) {
+  const { t } = useI18n();
+  const play = playLabel ?? t('Play ↗');
   const { logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -34,12 +38,12 @@ export default function CreatorNavBar({
     cn(navBtn, location.pathname === path && 'bg-muted text-foreground');
 
   const links = [
-    { to: basePath, label: 'Dashboard' },
-    { to: `${basePath}/quiz/new`, label: '+ New Quiz' },
-    { to: `${basePath}/history`, label: 'History' },
-    ...(showMyGames ? [{ to: `${basePath}/my-games`, label: 'My games' }] : []),
-    ...(showUsers ? [{ to: `${basePath}/users`, label: 'Users' }] : []),
-    { to: `${basePath}/settings`, label: 'Settings' },
+    { to: basePath, label: t('Dashboard') },
+    { to: `${basePath}/quiz/new`, label: t('+ New Quiz') },
+    { to: `${basePath}/history`, label: t('History') },
+    ...(showMyGames ? [{ to: `${basePath}/my-games`, label: t('My games') }] : []),
+    ...(showUsers ? [{ to: `${basePath}/users`, label: t('Users') }] : []),
+    { to: `${basePath}/settings`, label: t('Settings') },
   ];
 
   async function handleLogout() {
@@ -62,7 +66,7 @@ export default function CreatorNavBar({
                 {appName}
               </span>{' '}
               <span className="hidden font-normal text-[0.72em] text-muted-foreground opacity-80 sm:inline">
-                by Quizz
+                {t('by Quizz')}
               </span>
             </span>
           ) : (
@@ -83,11 +87,12 @@ export default function CreatorNavBar({
         <div className="flex-1" />
 
         <div className="hidden items-center gap-1.5 md:flex">
+          <LanguageSelect />
           <a href="/play" target="_blank" className={navBtn} rel="noopener">
-            {playLabel}
+            {play}
           </a>
           <Button type="button" onClick={handleLogout} variant="ghost" size="sm">
-            Log out
+            {t('Log out')}
           </Button>
         </div>
 
@@ -97,7 +102,7 @@ export default function CreatorNavBar({
           size="icon-sm"
           className="md:hidden"
           aria-expanded={menuOpen}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={menuOpen ? t('Close menu') : t('Open menu')}
           onClick={() => setMenuOpen((o) => !o)}
         >
           {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -124,15 +129,16 @@ export default function CreatorNavBar({
               className={cn(navBtn, 'flex items-center gap-2 px-3 py-2.5')}
               onClick={() => setMenuOpen(false)}
             >
-              <Play className="size-4" /> {playLabel}
+              <Play className="size-4" /> {play}
             </a>
+            <LanguageSelect className="px-3" />
             <Button
               type="button"
               variant="ghost"
               className="justify-start px-3"
               onClick={handleLogout}
             >
-              <LogOut className="size-4" /> Log out
+              <LogOut className="size-4" /> {t('Log out')}
             </Button>
           </div>
         </div>

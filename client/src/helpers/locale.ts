@@ -1,9 +1,9 @@
+import { currentLang } from '@/i18n';
+
 /** Human-readable name for an open-ended locale code (e.g. "fr" → "French"). */
 export function localeName(code: string): string {
   try {
-    return (
-      new Intl.DisplayNames([navigator.language || 'en'], { type: 'language' }).of(code) ?? code
-    );
+    return new Intl.DisplayNames([currentLang()], { type: 'language' }).of(code) ?? code;
   } catch {
     return code;
   }

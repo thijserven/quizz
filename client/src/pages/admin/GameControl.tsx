@@ -9,6 +9,7 @@ import { useDialog } from '@/context/DialogContext';
 import { copyText, publicBaseUrl } from '@/helpers';
 import { useCountdown } from '@/hooks/useCountdown';
 import { useQuestionClock } from '@/hooks/useQuestionClock';
+import { useI18n } from '@/i18n';
 import { sound } from '@/lib/sound';
 import CreatorNav from '../../components/CreatorNav';
 import { useAuth } from '../../context/AuthContext';
@@ -65,6 +66,7 @@ export default function GameControl() {
   const socket = getSocket();
   const { confirm } = useDialog();
   const { publicUrl } = useApp();
+  const { t } = useI18n();
 
   const [phase, setPhase] = useState<Phase>('lobby');
   const [sessionState, setSessionState] = useState<SessionState | null>(null);
@@ -254,14 +256,14 @@ export default function GameControl() {
 
   const endGame = useCallback(async () => {
     const ok = await confirm({
-      title: 'End game?',
-      message: 'This ends the game now and shows the final scores.',
-      confirmText: 'End game',
+      title: t('End game?'),
+      message: t('This ends the game now and shows the final scores.'),
+      confirmText: t('End game'),
       variant: 'danger',
     });
     if (!ok) return;
     socket.emit('admin:end-game', { sessionId: Number(sessionId), token });
-  }, [sessionId, token, socket, confirm]);
+  }, [sessionId, token, socket, confirm, t]);
 
   const finishQuestion = useCallback(() => {
     socket.emit('admin:finish-question', { sessionId: Number(sessionId), token });
@@ -326,9 +328,10 @@ export default function GameControl() {
   }, [presentationMode, modalPlayerId, adjustOpen, phase, finishQuestion, nextQuestion]);
 
   const modalPlayerName =
-    players.find((p) => p.id === modalPlayerId)?.username ?? `Player #${modalPlayerId}`;
+    players.find((p) => p.id === modalPlayerId)?.username ??
+    t('Player #{id}', { id: modalPlayerId ?? '' });
 
-  if (!sessionState) return <PageLoading message="Connecting…" />;
+  if (!sessionState) return <PageLoading message={t('Connecting…')} />;
 
   const pin = sessionState.session.pin;
   const totalQ = sessionState.questionCount;
@@ -425,7 +428,7 @@ export default function GameControl() {
           className={`fixed right-3 z-[70] ${presentationMode ? 'bottom-20 sm:bottom-3' : 'bottom-3'}`}
           onClick={() => setAdjustOpen(true)}
         >
-          <Diff className="size-4" /> Adjust points
+          <Diff className="size-4" /> {t('Adjust points')}
         </Button>
       )}
       {adjustOpen && (

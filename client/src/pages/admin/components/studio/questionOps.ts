@@ -1,5 +1,6 @@
 import { countBlanks, isSlideType } from '@/helpers';
 import { arrayMove } from '@/hooks/usePointerReorder';
+import { translate } from '@/i18n';
 import type { ImportQuestion, QuestionType } from '@/types';
 
 export type ChangeFn = (field: keyof ImportQuestion, value: unknown) => void;
@@ -108,7 +109,7 @@ export function questionOps(q: ImportQuestion, onChange: ChangeFn) {
         onChange('explanationImageUrl', undefined);
         onChange('explanationMediaUrl', undefined);
         onChange('explanationMediaType', undefined);
-        if (!q.text.trim()) onChange('text', 'Current standings');
+        if (!q.text.trim()) onChange('text', translate('Current standings'));
       }
     } else if (t === 'true_false') {
       onChange('options', ['True', 'False']);

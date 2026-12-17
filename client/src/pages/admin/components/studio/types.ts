@@ -1,4 +1,5 @@
 import { QUESTION_TYPE_META } from '@/helpers';
+import { translate } from '@/i18n';
 import type { QuestionType } from '@/types';
 
 // Re-export the shared per-type label/icon map (single source of truth with
@@ -7,8 +8,7 @@ export const TYPE_META = QUESTION_TYPE_META;
 
 export const ALL_TYPES = Object.keys(QUESTION_TYPE_META) as QuestionType[];
 
-/** Short tag shown on the slide-rail thumbnail. */
-export const TYPE_SHORT: Record<QuestionType, string> = {
+const TYPE_SHORT: Record<QuestionType, string> = {
   multiple_choice: 'Quiz',
   multi_select: 'Multi',
   true_false: 'T/F',
@@ -23,3 +23,6 @@ export const TYPE_SHORT: Record<QuestionType, string> = {
   standings_slide: 'Scores',
   hand_raise: 'Hand',
 };
+
+/** Short tag shown on the slide-rail thumbnail (translated lazily at use time). */
+export const typeShort = (type: QuestionType) => translate(TYPE_SHORT[type]);

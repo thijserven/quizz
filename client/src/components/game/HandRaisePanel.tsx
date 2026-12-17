@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { AvatarDisplay } from '@/components/AvatarPicker';
 import { Button } from '@/components/ui/button';
 import { useCountdown } from '@/hooks/useCountdown';
+import { useI18n } from '@/i18n';
 import type { HandRaiseState } from '@/types';
 
 interface Props {
@@ -17,6 +18,7 @@ interface Props {
 
 /** Live part of a hand_raise slide: raise button, raised player + countdown, verdict. */
 export function HandRaisePanel({ hr, stage, playerId, onRaise, onJudge }: Props) {
+  const { t } = useI18n();
   const timer = useCountdown(hr.secondsLeft);
   const { start, stop } = timer;
   // biome-ignore lint/correctness/useExhaustiveDependencies: restart only when a new hand goes up
@@ -38,16 +40,17 @@ export function HandRaisePanel({ hr, stage, playerId, onRaise, onJudge }: Props)
             className="h-24 w-full max-w-sm text-xl"
             onClick={onRaise}
           >
-            <Hand className="size-7" /> Raise hand
+            <Hand className="size-7" /> {t('Raise hand')}
           </Button>
         ) : (
           <p className={`${big} font-bold`}>
-            <Hand className="mr-2 inline size-[1em]" /> First hand up answers
+            <Hand className="mr-2 inline size-[1em]" /> {t('First hand up answers')}
           </p>
         )}
         <p className="text-muted-foreground">
-          {hr.points > 0 && `${hr.points} points if right. `}
-          {hr.wrongOthersScore > 0 && `Wrong: everyone else gets ${hr.wrongOthersScore}.`}
+          {hr.points > 0 && `${t('{points} points if right.', { points: hr.points })} `}
+          {hr.wrongOthersScore > 0 &&
+            t('Wrong: everyone else gets {points}.', { points: hr.wrongOthersScore })}
         </p>
       </div>
     );
@@ -56,7 +59,7 @@ export function HandRaisePanel({ hr, stage, playerId, onRaise, onJudge }: Props)
   const who = (
     <div className="flex items-center justify-center gap-3">
       <AvatarDisplay avatar={hr.avatar} size={stage ? 72 : 48} />
-      <span className={`${big} font-extrabold`}>{me ? 'You' : hr.playerName}</span>
+      <span className={`${big} font-extrabold`}>{me ? t('You') : hr.playerName}</span>
     </div>
   );
 
@@ -65,7 +68,7 @@ export function HandRaisePanel({ hr, stage, playerId, onRaise, onJudge }: Props)
       <div className="flex flex-col items-center gap-3">
         {who}
         <p className="text-muted-foreground">
-          {me ? 'Answer out loud now!' : 'is answering out loud'}
+          {me ? t('Answer out loud now!') : t('is answering out loud')}
         </p>
         <p className={`${stage ? 'text-8xl' : 'text-6xl'} font-extrabold tabular-nums`}>
           {timer.seconds}
@@ -73,10 +76,10 @@ export function HandRaisePanel({ hr, stage, playerId, onRaise, onJudge }: Props)
         {onJudge && (
           <div className="flex gap-3">
             <Button type="button" size="lg" onClick={() => onJudge(true)}>
-              <Check className="size-5" /> Correct
+              <Check className="size-5" /> {t('Correct')}
             </Button>
             <Button type="button" size="lg" variant="destructive" onClick={() => onJudge(false)}>
-              <X className="size-5" /> Wrong
+              <X className="size-5" /> {t('Wrong')}
             </Button>
           </div>
         )}
@@ -90,10 +93,10 @@ export function HandRaisePanel({ hr, stage, playerId, onRaise, onJudge }: Props)
       {who}
       <p className={`${big} font-bold ${right ? 'text-emerald-500' : 'text-destructive'}`}>
         {right
-          ? `Correct! +${hr.points}`
+          ? t('Correct! +{points}', { points: hr.points })
           : hr.wrongOthersScore > 0
-            ? `Wrong! Everyone else +${hr.wrongOthersScore}`
-            : 'Wrong!'}
+            ? t('Wrong! Everyone else +{points}', { points: hr.wrongOthersScore })
+            : t('Wrong!')}
       </p>
     </div>
   );

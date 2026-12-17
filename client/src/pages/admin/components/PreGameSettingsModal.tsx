@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
+import { useI18n } from '@/i18n';
 import type { AppConfig, GameSettings } from '../../../types';
 
 /** Stored on the session when it's created, so every screen agrees on them. */
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
+  const { t } = useI18n();
   const [baseScore, setBaseScore] = useState(config.defaultBaseScore);
   const [streakEnabled, setStreakEnabled] = useState(config.streakBonusEnabled);
   const [streakBase, setStreakBase] = useState(config.streakBonusBase);
@@ -46,9 +48,9 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
     <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/70 p-6">
       <Card className="z-[201] max-h-[90vh] w-full max-w-lg overflow-y-auto">
         <CardContent className="p-6">
-          <h2 className="mb-1">Game Settings</h2>
+          <h2 className="mb-1">{t('Game Settings')}</h2>
           <p className="mb-5 text-sm text-muted-foreground">
-            These settings apply to this game only and won&apos;t change your defaults.
+            {t("These settings apply to this game only and won't change your defaults.")}
           </p>
 
           <div className="flex flex-col gap-5">
@@ -61,11 +63,12 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
               />
               <div>
                 <Label htmlFor="presentation-mode" className="font-semibold">
-                  Presentation mode
+                  {t('Presentation mode')}
                 </Label>
                 <p className="text-sm text-muted-foreground">
-                  Show the game on a projector or TV. Players answer from their phones and you
-                  control each step.
+                  {t(
+                    'Show the game on a projector or TV. Players answer from their phones and you control each step.',
+                  )}
                 </p>
               </div>
             </div>
@@ -79,10 +82,10 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
               />
               <div>
                 <Label htmlFor="choose-quiz-maker" className="font-semibold">
-                  Pick the next quiz maker
+                  {t('Pick the next quiz maker')}
                 </Label>
                 <p className="text-sm text-muted-foreground">
-                  On the final podium, randomly choose who makes the next quiz.
+                  {t('On the final podium, randomly choose who makes the next quiz.')}
                 </p>
               </div>
             </div>
@@ -91,11 +94,11 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
 
             <IntegerInput
               id="pass-joker-score"
-              label="Pass joker score"
+              label={t('Pass joker score')}
               min={0}
               value={baseScore}
               onValueChange={setBaseScore}
-              hint="Points awarded to each player when the Pass joker is used"
+              hint={t('Points awarded to each player when the Pass joker is used')}
             />
 
             <div className="space-y-3">
@@ -106,14 +109,14 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
                   onCheckedChange={(v) => setStreakEnabled(v === true)}
                 />
                 <Label htmlFor="streak-enabled" className="font-semibold">
-                  Enable streak bonus
+                  {t('Enable streak bonus')}
                 </Label>
               </div>
               {streakEnabled && (
                 <div className="pl-7">
                   <IntegerInput
                     id="streak-base-score"
-                    label="Points per streak level above minimum"
+                    label={t('Points per streak level above minimum')}
                     min={0}
                     value={streakBase}
                     onValueChange={setStreakBase}
@@ -126,10 +129,11 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
             <Separator />
 
             <div>
-              <h3 className="mb-1 font-semibold">Jokers</h3>
+              <h3 className="mb-1 font-semibold">{t('Jokers')}</h3>
               <p className="mb-4 text-sm text-muted-foreground">
-                Activate jokers from the game control panel during gameplay. Each joker can be used
-                once per game.
+                {t(
+                  'Activate jokers from the game control panel during gameplay. Each joker can be used once per game.',
+                )}
               </p>
               <div className="flex flex-col gap-4">
                 <div className="flex items-start gap-3">
@@ -141,10 +145,10 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
                   />
                   <div>
                     <Label htmlFor="pass-joker" className="font-semibold">
-                      Pass
+                      {t('Pass')}
                     </Label>
                     <p className="text-sm text-muted-foreground">
-                      Allow players to skip the current question and award base score once
+                      {t('Allow players to skip the current question and award base score once')}
                     </p>
                   </div>
                 </div>
@@ -157,10 +161,10 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
                   />
                   <div>
                     <Label htmlFor="fifty-fifty-joker" className="font-semibold">
-                      50/50
+                      {t('50/50')}
                     </Label>
                     <p className="text-sm text-muted-foreground">
-                      Allow players to eliminate 2 wrong answers once (multiple choice only)
+                      {t('Allow players to eliminate 2 wrong answers once (multiple choice only)')}
                     </p>
                   </div>
                 </div>
@@ -170,7 +174,7 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
 
           <div className="mt-6 flex gap-2">
             <Button type="button" variant="ghost" className="flex-1" onClick={onCancel}>
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button
               type="button"
@@ -178,7 +182,7 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
               className="flex-1"
               onClick={() => onConfirm(defaultSettings, { presentationMode, chooseQuizMaker })}
             >
-              Use defaults
+              {t('Use defaults')}
             </Button>
             <Button
               type="button"
@@ -186,7 +190,7 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
               className="flex-1"
               onClick={() => onConfirm(currentSettings, { presentationMode, chooseQuizMaker })}
             >
-              Start →
+              {t('Start →')}
             </Button>
           </div>
         </CardContent>

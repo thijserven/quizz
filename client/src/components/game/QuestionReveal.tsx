@@ -3,6 +3,7 @@ import { type MapGuess, MapReveal } from '@/components/GeoMap';
 import { OptionText } from '@/components/OptionText';
 import { QuestionExplanation } from '@/components/QuestionExplanation';
 import { optionLetter } from '@/helpers';
+import { useI18n } from '@/i18n';
 import type { QuestionResults } from '@/types';
 
 interface Props {
@@ -43,6 +44,7 @@ export function QuestionReveal({
   mapGuesses,
   animate = false,
 }: Props) {
+  const { t, tn } = useI18n();
   const isOpenText = results.questionType === 'open_text';
   const isMultiSelect = results.questionType === 'multi_select';
   const isClosestTo = results.questionType === 'closest_to';
@@ -56,7 +58,7 @@ export function QuestionReveal({
     <>
       {isFillBlank ? (
         <div className="result-reveal-correct rounded-lg border border-ok/30 bg-ok/10 px-4 py-3">
-          <p className="mb-2 text-[0.78rem] text-muted-foreground">Correct answers</p>
+          <p className="mb-2 text-[0.78rem] text-muted-foreground">{t('Correct answers')}</p>
           <ol className="list-decimal space-y-1 pl-5">
             {(results.correctBlanks ?? []).map((ans, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: positional blanks
@@ -68,7 +70,7 @@ export function QuestionReveal({
         </div>
       ) : isOrdering ? (
         <div className="result-reveal-correct rounded-lg border border-ok/30 bg-ok/10 px-4 py-3">
-          <p className="mb-2 text-[0.78rem] text-muted-foreground">Correct order</p>
+          <p className="mb-2 text-[0.78rem] text-muted-foreground">{t('Correct order')}</p>
           <ol className="list-decimal space-y-1 pl-5">
             {(results.correctOrder ?? results.options).map((item, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: positional order
@@ -80,7 +82,7 @@ export function QuestionReveal({
         </div>
       ) : isMatching ? (
         <div className="result-reveal-correct rounded-lg border border-ok/30 bg-ok/10 px-4 py-3">
-          <p className="mb-2 text-[0.78rem] text-muted-foreground">Correct pairs</p>
+          <p className="mb-2 text-[0.78rem] text-muted-foreground">{t('Correct pairs')}</p>
           <ul className="space-y-1">
             {(results.correctPairs ?? []).map((p, i) => (
               <li
@@ -97,7 +99,7 @@ export function QuestionReveal({
         </div>
       ) : isGeo ? (
         <div className="result-reveal-correct rounded-lg border border-ok/30 bg-ok/10 p-3">
-          <p className="mb-2 text-[0.78rem] text-muted-foreground">Correct location</p>
+          <p className="mb-2 text-[0.78rem] text-muted-foreground">{t('Correct location')}</p>
           {results.geo ? (
             <MapReveal
               correct={results.geo}
@@ -106,33 +108,33 @@ export function QuestionReveal({
               height={300}
             />
           ) : (
-            <p className="text-sm text-muted-foreground">Location revealed on the host screen.</p>
+            <p className="text-sm text-muted-foreground">
+              {t('Location revealed on the host screen.')}
+            </p>
           )}
           <p className="mt-2 flex items-center justify-center gap-1 text-center text-xs text-muted-foreground">
-            <Check className="size-3.5 text-ok" /> correct
+            <Check className="size-3.5 text-ok" /> {t('correct')}
             {myChosenPoint ? (
               <>
-                · <MapPin className="size-3.5" /> your pin
+                · <MapPin className="size-3.5" /> {t('your pin')}
               </>
             ) : null}
             {mapGuesses?.length ? (
-              <>
-                · {mapGuesses.length} player{mapGuesses.length === 1 ? '' : 's'}
-              </>
+              <>· {tn(mapGuesses.length, '{count} player', '{count} players')}</>
             ) : null}
           </p>
         </div>
       ) : isClosestTo ? (
         <div className="result-reveal-correct rounded-lg border border-ok/30 bg-ok/10 px-4 py-3">
-          <p className="mb-1 text-[0.78rem] text-muted-foreground">Correct answer</p>
+          <p className="mb-1 text-[0.78rem] text-muted-foreground">{t('Correct answer')}</p>
           <p className="text-[1.8rem] font-bold text-ok">{results.correctAnswer}</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Range: {results.rangeMin}–{results.rangeMax}
+            {t('Range: {min}–{max}', { min: results.rangeMin ?? '', max: results.rangeMax ?? '' })}
           </p>
         </div>
       ) : isOpenText ? (
         <div className="result-reveal-correct rounded-lg border border-ok/30 bg-ok/10 px-4 py-3">
-          <p className="mb-1 text-[0.78rem] text-muted-foreground">Correct answer</p>
+          <p className="mb-1 text-[0.78rem] text-muted-foreground">{t('Correct answer')}</p>
           <p className="text-[1.1rem] font-bold text-ok">{results.correctAnswer}</p>
         </div>
       ) : (

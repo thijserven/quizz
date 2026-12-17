@@ -5,6 +5,7 @@ import { MainContent, Page, Subtitle } from '@/components/layout';
 import { StatusBadge } from '@/components/StatusBadge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { fmtDateTime, useI18n } from '@/i18n';
 import CreatorNav from '../../components/CreatorNav';
 import { CompactSessionList } from '../../components/UserGroupCompactLists';
 import { UserGroupPanel } from '../../components/UserGroupPanel';
@@ -16,6 +17,7 @@ import type { Session } from '../../types';
 
 export default function History() {
   const { isSuperAdmin } = useAuth();
+  const { t, tn } = useI18n();
   const api = useAuthFetch();
   const basePath = useCreatorBase();
   const showGroupedByUser = basePath === '/admin' && isSuperAdmin;
@@ -43,6 +45,13 @@ export default function History() {
     [showGroupedByUser, filtered],
   );
 
+  const filterLabels = {
+    all: t('All'),
+    active: t('Active'),
+    waiting: t('Waiting'),
+    finished: t('Finished'),
+  };
+
   function renderSessionRow(s: Session) {
     const dur =
       s.started_at && s.finished_at
@@ -62,17 +71,17 @@ export default function History() {
           <StatusBadge status={s.status} />
         </td>
         <td className="px-4 py-3 text-sm text-muted-foreground">
-          {s.started_at ? new Date(s.started_at).toLocaleString() : '—'}
+          {s.started_at ? fmtDateTime(s.started_at) : '—'}
         </td>
         <td className="px-4 py-3 text-sm text-muted-foreground">
-          {dur != null ? `${Math.floor(dur / 60)}m ${dur % 60}s` : '—'}
+          {dur != null ? t('{m}m {s}s', { m: Math.floor(dur / 60), s: dur % 60 }) : '—'}
         </td>
         <td className="px-4 py-3">
           {s.status === 'finished' ? (
             <Button variant="ghost" size="sm" asChild>
               <Link to={`${basePath}/sessions/${s.id}`}>
                 <span className="flex items-center gap-1.5">
-                  Results <ArrowRight className="size-4" />
+                  {t('Results')} <ArrowRight className="size-4" />
                 </span>
               </Link>
             </Button>
@@ -80,7 +89,7 @@ export default function History() {
             <Button size="sm" asChild>
               <Link to={`${basePath}/game/${s.id}`}>
                 <span className="flex items-center gap-1.5">
-                  Resume <ArrowRight className="size-4" />
+                  {t('Resume')} <ArrowRight className="size-4" />
                 </span>
               </Link>
             </Button>
@@ -96,12 +105,12 @@ export default function History() {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border text-left text-muted-foreground">
-              <th className="px-4 py-3 font-medium">Quiz</th>
-              <th className="px-4 py-3 font-medium">PIN</th>
-              <th className="px-4 py-3 font-medium">Players</th>
-              <th className="px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3 font-medium">Started</th>
-              <th className="px-4 py-3 font-medium">Duration</th>
+              <th className="px-4 py-3 font-medium">{t('Quiz')}</th>
+              <th className="px-4 py-3 font-medium">{t('PIN')}</th>
+              <th className="px-4 py-3 font-medium">{t('Players')}</th>
+              <th className="px-4 py-3 font-medium">{t('Status')}</th>
+              <th className="px-4 py-3 font-medium">{t('Started')}</th>
+              <th className="px-4 py-3 font-medium">{t('Duration')}</th>
               <th className="px-4 py-3 font-medium" />
             </tr>
           </thead>
@@ -117,11 +126,11 @@ export default function History() {
       <MainContent>
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div>
-            <h1>{showGroupedByUser ? 'All Game History' : 'Game History'}</h1>
+            <h1>{showGroupedByUser ? t('All Game History') : t('Game History')}</h1>
             <Subtitle>
-              {sessions.length} sessions total
+              {tn(sessions.length, '{count} session total', '{count} sessions total')}
               {showGroupedByUser && sessionGroups.length > 0
-                ? ` · ${sessionGroups.length} user${sessionGroups.length !== 1 ? 's' : ''}`
+                ? ` · ${tn(sessionGroups.length, '{count} user', '{count} users')}`
                 : ''}
             </Subtitle>
           </div>
@@ -134,21 +143,21 @@ export default function History() {
                 size="sm"
                 onClick={() => setFilter(f)}
               >
-                {f.charAt(0).toUpperCase() + f.slice(1)}
+                {filterLabels[f]}
               </Button>
             ))}
           </div>
         </div>
 
         {loading ? (
-          <p className="text-muted-foreground">Loading…</p>
+          <p className="text-muted-foreground">{t('Loading…')}</p>
         ) : filtered.length === 0 ? (
           <Card>
             <CardContent className="px-8 py-12 text-center">
               <BarChart3 className="mx-auto mb-2.5 size-10 text-muted-foreground" />
-              <h2>No sessions yet</h2>
+              <h2>{t('No sessions yet')}</h2>
               <Subtitle className="mt-2">
-                Start a game from the Dashboard to see history here
+                {t('Start a game from the Dashboard to see history here')}
               </Subtitle>
             </CardContent>
           </Card>
@@ -160,7 +169,7 @@ export default function History() {
                 email={group.email}
                 username={group.username}
                 count={group.items.length}
-                countLabel={group.items.length === 1 ? 'session' : 'sessions'}
+                countLabel={group.items.length === 1 ? t('session') : t('sessions')}
                 defaultOpen={index === 0}
               >
                 <CompactSessionList items={group.items} basePath={basePath} />

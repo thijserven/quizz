@@ -2,6 +2,7 @@ import { Code2, Plus, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { splitFenced, uniqueId } from '@/helpers';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 interface Block {
@@ -41,6 +42,7 @@ interface Props {
  * same way. Inline code (single backticks) is still typed inside text blocks.
  */
 export function QuestionTextEditor({ value, onChange }: Props) {
+  const { t } = useI18n();
   const [blocks, setBlocks] = useState<Block[]>(() => parse(value));
   // Track the last markdown we emitted so external changes (switching slides)
   // re-parse, but our own edits don't clobber the caret.
@@ -76,14 +78,14 @@ export function QuestionTextEditor({ value, onChange }: Props) {
               rows={1}
               value={b.content}
               onChange={(e) => update(b.id, { content: e.target.value })}
-              placeholder={i === 0 ? 'Start typing your question…' : 'More text…'}
+              placeholder={i === 0 ? t('Start typing your question…') : t('More text…')}
               className="field-sizing-content w-full resize-none rounded-xl border border-border bg-[var(--surface2)] px-4 py-3 text-center text-2xl font-extrabold tracking-tight outline-none placeholder:text-muted-foreground focus:border-primary"
             />
             {blocks.length > 1 && (
               <button
                 type="button"
                 onClick={() => remove(b.id)}
-                title="Remove block"
+                title={t('Remove block')}
                 className="absolute right-1.5 top-1.5 hidden h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:text-destructive group-hover:flex"
               >
                 <X className="size-4" />
@@ -100,13 +102,13 @@ export function QuestionTextEditor({ value, onChange }: Props) {
               <input
                 value={b.lang}
                 onChange={(e) => update(b.id, { lang: e.target.value.trim() })}
-                placeholder="language (optional)"
+                placeholder={t('language (optional)')}
                 className="flex-1 bg-transparent text-xs text-slate-300 outline-none placeholder:text-slate-500"
               />
               <button
                 type="button"
                 onClick={() => remove(b.id)}
-                title="Remove code block"
+                title={t('Remove code block')}
                 className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:text-rose-400"
               >
                 <X className="size-4" />
@@ -116,7 +118,7 @@ export function QuestionTextEditor({ value, onChange }: Props) {
               rows={2}
               value={b.content}
               onChange={(e) => update(b.id, { content: e.target.value })}
-              placeholder="your code…"
+              placeholder={t('your code…')}
               spellCheck={false}
               className={cn(
                 'field-sizing-content w-full resize-none bg-transparent px-4 py-3',
@@ -129,10 +131,10 @@ export function QuestionTextEditor({ value, onChange }: Props) {
 
       <div className="flex justify-center gap-2 pt-1">
         <Button type="button" variant="ghost" size="sm" onClick={() => add('text')}>
-          <Plus className="size-3.5" /> Text
+          <Plus className="size-3.5" /> {t('Text')}
         </Button>
         <Button type="button" variant="ghost" size="sm" onClick={() => add('code')}>
-          <Code2 className="size-3.5" /> Code block
+          <Code2 className="size-3.5" /> {t('Code block')}
         </Button>
       </div>
     </div>

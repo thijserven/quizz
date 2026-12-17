@@ -2,6 +2,7 @@ import { X } from 'lucide-react';
 import { type KeyboardEvent, useId, useState } from 'react';
 import { Label } from '@/components/ui/label';
 import { tagChipStyle } from '@/helpers';
+import { useI18n } from '@/i18n';
 
 interface Props {
   value: string[];
@@ -16,13 +17,14 @@ interface Props {
  * derived from the tag text, so identical tags always share a color.
  */
 export function TagInput({ value, onChange, label, placeholder }: Props) {
+  const { t } = useI18n();
   const id = useId();
   const [text, setText] = useState('');
 
   function addTag(raw: string) {
     const tag = raw.trim();
     if (!tag) return;
-    const exists = value.some((t) => t.toLowerCase() === tag.toLowerCase());
+    const exists = value.some((x) => x.toLowerCase() === tag.toLowerCase());
     if (!exists) onChange([...value, tag]);
   }
 
@@ -74,7 +76,7 @@ export function TagInput({ value, onChange, label, placeholder }: Props) {
               type="button"
               onClick={() => removeTag(i)}
               className="ml-0.5 opacity-70 hover:opacity-100"
-              aria-label={`Remove ${tag}`}
+              aria-label={t('Remove {tag}', { tag })}
             >
               <X className="size-3" />
             </button>
