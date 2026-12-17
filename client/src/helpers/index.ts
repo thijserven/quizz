@@ -414,6 +414,7 @@ export function mapDbQuestionToImport(q: {
   matches?: string[] | null;
   tags?: string[] | null;
   wrong_others_score?: number | null;
+  ordering_partial_credit?: number | null;
 }): QuestionWithKey {
   return withKey({
     text: q.text,
@@ -438,6 +439,7 @@ export function mapDbQuestionToImport(q: {
     matches: q.matches ?? undefined,
     tags: q.tags ?? undefined,
     wrongOthersScore: q.wrong_others_score ?? undefined,
+    orderingPartialCredit: q.ordering_partial_credit === 0 ? false : undefined,
   });
 }
 

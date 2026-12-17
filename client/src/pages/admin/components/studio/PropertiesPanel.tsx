@@ -155,6 +155,33 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
         </section>
       )}
 
+      {type === 'ordering' && (
+        <section>
+          <SectionTitle icon={ListChecks}>{t('Ordering scoring')}</SectionTitle>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              onClick={() => onChange('orderingPartialCredit', undefined)}
+              className={cn(chip(q.orderingPartialCredit !== false), 'flex-1 text-center')}
+            >
+              {t('Per item')}
+            </button>
+            <button
+              type="button"
+              onClick={() => onChange('orderingPartialCredit', false)}
+              className={cn(chip(q.orderingPartialCredit === false), 'flex-1 text-center')}
+            >
+              {t('Full order only')}
+            </button>
+          </div>
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            {q.orderingPartialCredit === false
+              ? t('Points only when every item is in the right position.')
+              : t('Points for each item in the right position.')}
+          </p>
+        </section>
+      )}
+
       {/* Answer options mode */}
       {supportsMulti && (
         <section>

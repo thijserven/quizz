@@ -791,6 +791,8 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
             const perm = seededPerm(n, currentQ.id);
             const { matched, total } = scoreOrdering((chosenIndices ?? []) as number[], perm);
             fraction = total > 0 ? matched / total : 0;
+            // Full-order-only mode: no credit for a partly right order.
+            if (currentQ.ordering_partial_credit === 0 && fraction < 1) fraction = 0;
           } else {
             // matching: `matches` doubles as both the right-item pool and the
             // answer key — matches[i] is the correct right-hand text for

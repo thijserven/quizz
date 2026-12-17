@@ -266,7 +266,7 @@ The visual editor (**Quiz Studio**) is still there for manual tweaks after impor
 - **Base score** — configurable per question (default 500 pts) for a correct answer
 - **Speed bonus** — order-based: the first correct answer gets +200, decaying linearly down to +10 for the last
 - **Streak bonus** — from the 3rd consecutive correct answer, +50 pts per extra streak level
-- **Partial credit** — closest-to, fill-blank, ordering, and map questions award a fraction of the base score; speed/streak bonuses only apply to fully correct answers
+- **Partial credit** — closest-to, fill-blank, ordering (per item in the right position, or full order only via a per-question option), and map questions award a fraction of the base score; speed/streak bonuses only apply to fully correct answers
 - The host can remove a player's points for a specific question during the game
 
 All values (base score, bonus ranges, streak rules) are editable in the admin settings.

@@ -90,6 +90,7 @@ export function questionOps(q: ImportQuestion, onChange: ChangeFn) {
     // below would otherwise wipe the author's correctIndices back to [0].
     if (t === type) return;
     onChange('questionType', t);
+    if (t !== 'ordering') onChange('orderingPartialCredit', undefined);
     if (isSlideType(t)) {
       onChange('options', []);
       onChange('correctIndex', 0);

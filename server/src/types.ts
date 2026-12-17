@@ -99,6 +99,8 @@ export interface QuizQuestion {
   tags?: string[];
   /** hand_raise: points every other player gets when the host marks the raised hand wrong. */
   wrongOthersScore?: number;
+  /** ordering: false = points only for the full correct order; unset/true = points per item in its right place. */
+  orderingPartialCredit?: boolean;
 }
 
 export interface QuizImportPayload {
@@ -186,6 +188,7 @@ export interface DbQuestion {
   matches: string | null; // JSON string[], index-aligned with options, used for matching
   tags: string | null; // JSON string[] of free-form labels
   wrong_others_score: number | null; // hand_raise only
+  ordering_partial_credit: number | null; // ordering only; null/1 = per-item credit, 0 = full order only
 }
 
 export interface DbSession {

@@ -72,6 +72,7 @@ export interface Question {
   explanation_media_url?: string;
   explanation_media_type?: 'audio' | 'video';
   wrong_others_score?: number | null;
+  ordering_partial_credit?: number | null;
   range_min?: number;
   range_max?: number;
   question_type: QuestionType;
@@ -316,6 +317,8 @@ export interface ImportQuestion {
   tags?: string[];
   /** hand_raise: points every other player gets when the raised hand is judged wrong. */
   wrongOthersScore?: number;
+  /** ordering: false = points only for the full correct order; unset/true = points per item in its right place. */
+  orderingPartialCredit?: boolean;
 }
 
 export interface ImportPayload {

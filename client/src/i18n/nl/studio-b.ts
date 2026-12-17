@@ -24,6 +24,12 @@ export default {
   'Base score': 'Basisscore',
   'Points for others if wrong': 'Punten voor anderen bij fout antwoord',
   'Every other player gets (0 = nobody)': 'Elke andere speler krijgt (0 = niemand)',
+  'Ordering scoring': 'Score bij ordenen',
+  'Per item': 'Per item',
+  'Full order only': 'Alleen volledige volgorde',
+  'Points only when every item is in the right position.':
+    'Alleen punten als elk item op de juiste plek staat.',
+  'Points for each item in the right position.': 'Punten voor elk item op de juiste plek.',
   'Answer options': 'Antwoordopties',
   'Single select': 'Enkele keuze',
   'Multi-select': 'Meerdere keuzes',

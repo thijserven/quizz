@@ -300,6 +300,11 @@ const QUIZ_IMPORT_SCHEMA_OBJECT = {
           type: 'integer',
           description: 'hand_raise only: points every other player gets when the host judges wrong',
         },
+        orderingPartialCredit: {
+          type: 'boolean',
+          description:
+            'ordering only: false = points only when the whole order is right; default true = points per item in its correct position',
+        },
         rangeMin: { type: 'number', description: 'closest_to slider minimum' },
         rangeMax: { type: 'number', description: 'closest_to slider maximum' },
         mediaUrl: {
