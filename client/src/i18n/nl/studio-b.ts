@@ -3,7 +3,7 @@ export default {
   'Slide type': 'Type dia',
   'Single Choice': 'Enkele keuze',
   'Multiple Answers': 'Meerdere antwoorden',
-  'True / False': 'Waar / Onwaar',
+  'True / False': 'Waar / Niet waar',
   'Open Text': 'Open tekst',
   'Closest Number': 'Dichtstbijzijnde getal',
   'Fill the Blank': 'Vul de lege plek in',

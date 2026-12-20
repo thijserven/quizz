@@ -12,7 +12,7 @@ export default {
   'Eliminate 2 wrong answers': 'Haal 2 foute antwoorden weg',
   'Enter a whole number from {min} to {max}.': 'Vul een geheel getal in van {min} tot {max}.',
   'Exact match!': 'Precies goed!',
-  False: 'Onwaar',
+  False: 'Niet waar',
   'Final Podium': 'Eindpodium',
   'Final Scores': 'Eindscores',
   'First question coming up': 'De eerste vraag komt eraan',

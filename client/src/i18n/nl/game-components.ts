@@ -20,7 +20,7 @@ export default {
 
   // QuestionDisplay
   True: 'Waar',
-  False: 'Onwaar',
+  False: 'Niet waar',
   'Question {current} of {total}': 'Vraag {current} van {total}',
   '{answered} / {total} answered': '{answered} / {total} geantwoord',
   'Reading time: choices appear in {seconds}s': 'Leestijd: antwoorden verschijnen over {seconds}s',
@@ -72,7 +72,7 @@ export default {
   '{count} questions': '{count} vragen',
   'Single Choice': 'Meerkeuze',
   'Multiple Answers': 'Meerdere antwoorden',
-  'True / False': 'Waar / Onwaar',
+  'True / False': 'Waar / Niet waar',
   'Open Text': 'Open vraag',
   'Closest Number': 'Dichtstbijzijnde getal',
   'Fill the Blank': 'Invullen',

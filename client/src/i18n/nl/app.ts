@@ -73,7 +73,7 @@ export default {
   OK: 'OK',
   'Single Choice': 'Meerkeuze',
   'Multiple Answers': 'Meerdere antwoorden',
-  'True / False': 'Waar / Onwaar',
+  'True / False': 'Waar / Niet waar',
   'Open Text': 'Open vraag',
   'Closest Number': 'Dichtstbijzijnde getal',
   'Fill the Blank': 'Vul het gat in',

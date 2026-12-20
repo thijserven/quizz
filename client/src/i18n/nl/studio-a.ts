@@ -64,7 +64,7 @@ export default {
   'Add a photo — players guess where it was taken':
     'Voeg een foto toe — spelers raden waar die is genomen',
   True: 'Waar',
-  False: 'Onwaar',
+  False: 'Niet waar',
   'Correct Answer *': 'Juist antwoord *',
   'e.g. Paris (case-insensitive)': 'bijv. Parijs (hoofdletterongevoelig)',
   'Range Min *': 'Bereik min *',
