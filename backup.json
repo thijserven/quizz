@@ -1,0 +1,1271 @@
+{
+  "title": "🧑🏻‍🎄🎄 Kerst Quiz 2026 🔔🎁",
+  "language": "nl",
+  "questions": [
+    {
+      "text": "🧑🏻‍🎄🎄 Kerst Quiz 2026 🔔🎁",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/quiz.webp",
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "title_slide",
+      "matches": ["", ""]
+    },
+    {
+      "text": "🚨 Regels & Uitleg 🚨",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/rules.jpg",
+      "explanation": "<ol><li><p>Telefoons mogen alleen gebruikt worden om antwoorden op de vragen in te vullen.</p></li><li><p>Bij een goed gegeven antwoord word in de basis 500 punten verdient</p></li><li><p>Hoe sneller je antwoordt hoe meer bonus punten er verdient worden.</p></li></ol><p></p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "🤓 Kerst Feitjes 🎄",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/santa_think.jpg",
+      "explanation": "<ul><li><p>10 multiple-choice vragen over feitjes die met kerst te maken hebben.</p></li><li><p>Let op, er is maar <strong>1</strong> antwoord juist!</p></li></ul><p></p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Hoe hoog was de hoogste kerstboom ooit volgens het huidige Guinness World Record?",
+      "options": ["32,8 meter", "29,3 meter", "45,7 meter", "64,6 meter"],
+      "correctIndex": 3,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/guinness.webp",
+      "explanation": "<p>Het officiële <a target=\"_blank\" rel=\"noopener\" class=\"gQWhZ\" href=\"https://www.guinnessworldrecords.com/world-records/77271-tallest-christmas-tree\">Guinness World Record</a> voor de hoogste echte kerstboom staat op naam van een Douglasspar van <strong><u>64,6 meter</u></strong> hoog uit december 1950 bij het Northgate Shopping Center in Seattle, VS.</p>",
+      "explanationImageUrl": "/media/northgate.jpg",
+      "questionType": "multiple_choice"
+    },
+    {
+      "text": "Niet alle van de negen rendieren die we nu kennen, hoorden er volgens het oorspronkelijke gedicht: \"A Visit from St. Nicholas\" bij. Welk rendier is pas later toegevoegd?",
+      "options": ["Dancer", "Dasher", "Rudolph", "Comet", "Vixen", "Cupid"],
+      "correctIndex": 2,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/visit_st_nic.jpg",
+      "explanation": "<p>Oorspronkelijk waren het er acht uit het gedicht <em>A Visit from St. Nicholas</em> (1823): Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner en Blitzen. Door het lied <strong><em><u>Rudolph</u></em></strong><em> the Red-Nosed Reindeer</em> groeide hij uit tot het negende vaste rendier.</p>",
+      "questionType": "multiple_choice"
+    },
+    {
+      "text": "Voor welke gelegenheid werd het bekende lied: \"Jingle Bells\" geschreven?",
+      "options": ["Kerst", "Thanksgiving", "Pasen", "Suikerfeest"],
+      "correctIndex": 1,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p>James Lord Pierpont schreef het nummer in 1857 onder de titel <em>One Horse Open Sleigh</em> voor <strong><u>Thanksgiving</u></strong>. Het lied gaat over arrensleeraces in de sneeuw en noemt het woord 'kerst' geen enkele keer.</p>",
+      "questionType": "multiple_choice",
+      "mediaUrl": "https://www.youtube.com/watch?v=3CWJNqyub3o",
+      "mediaType": "video"
+    },
+    {
+      "text": "Wat is de hoogste locatie waar ooit live een kerstnummer is gespeeld?",
+      "options": [
+        "In de Zwitserse Alpen",
+        "In een vliegtuig",
+        "Op de 163e verdieping van de Burj Khalifa",
+        "In de ruimte"
+      ],
+      "correctIndex": 3,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/christmas_band.jpg",
+      "explanation": "<p>In december 1965 smokkelden de Amerikaanse astronauten Wally Schirra en Thomas Stafford een miniatuur-mondharmonica en een stel belletjes mee aan boord van de Gemini 6A. Ze verrasten de vluchtleiding op aarde door plotseling <em>Jingle Bells</em> vanuit de ruimte te spelen — de allereerste livemuziek in de ruimte.</p>",
+      "explanationMediaUrl": "https://youtu.be/RmsOmqf7Hso?si=LE3iivNsXAv6WjRr&t=46",
+      "explanationMediaType": "video",
+      "questionType": "multiple_choice"
+    },
+    {
+      "text": "In welk seizoen werd de kersthit: \"White Christmas\" van Bing Crosby geschreven.",
+      "options": ["Lente", "Zomer", "Herfst", "Winter"],
+      "correctIndex": 1,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p>Het nummer <em>White Christmas</em> werd door Irving Berlin geschreven in een bloedhete <strong><u>zomer</u></strong> (naar verluidt bij het zwembad van een hotel in Arizona), terwijl hij verlangde naar een klassieke winter.</p>",
+      "questionType": "multiple_choice",
+      "mediaUrl": "https://www.youtube.com/watch?v=LwT3LS1e9aY",
+      "mediaType": "video"
+    },
+    {
+      "text": "Wan welk materiaal werden de eerste kunstmatige kerstbomen gemaakt?",
+      "options": ["Ganzenveren", "Stro", "Versnipperd papier", "Varkensharen"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/tree.jpg",
+      "explanation": "<p>Voordat de plastic of metalen kerstboom bestond, maakten Duitsers aan het eind van de 19e eeuw bomen van groengeverfde ganzenveren.</p>",
+      "explanationImageUrl": "/media/goose_tree.jpg",
+      "questionType": "multiple_choice"
+    },
+    {
+      "text": "Waar komt de Engelse naam Santa Claus vandaan?",
+      "options": [
+        "Van de Latijnse woorden voor \"heilige nacht\".",
+        "Van een Duitse goedheiligman genaamd Klaus.",
+        "Van een 19e-eeuwse Schotse volksheld genaamd Sandy Claus.",
+        "Van de Nederlandse naam Sinterklaas, meegenomen door Nederlandse kolonisten in Noord-Amerika."
+      ],
+      "correctIndex": 3,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/santa.webp",
+      "explanation": "<p><em>Santa Claus</em> is een verengelsing van <strong><u>Sinterklaas</u></strong>, die via Nederlandse immigranten in Nieuw-Nederland (het latere New York) bekend werd.</p>",
+      "questionType": "multiple_choice"
+    },
+    {
+      "text": "Wat eten Japanners traditiegetrouw tijdens kerst?",
+      "options": ["Beef wellington", "Kalkoen", "KFC", "MC Donalds"],
+      "correctIndex": 2,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/japan_christmas.jpg",
+      "explanation": "<p>In Japan is kerst geen officiële feestdag, maar sinds de jaren '70 is een bucket van <strong><u>KFC</u></strong> op kerstavond uitgegroeid tot een enorm populaire traditie dankzij de marketingcampagne <em>\"Kurisumasu ni wa kentakkii!\"</em> (\"Kerstmis met Kentucky!\").</p>",
+      "explanationImageUrl": "/media/japan_kfc.jpg",
+      "questionType": "multiple_choice"
+    },
+    {
+      "text": "Wat is een kersttraditie in Noorwegen?",
+      "options": [
+        "Een vis aan de kerstboom hangen",
+        "Naakt in een berg sneeuw springen",
+        "Onder een laag ijs door duiken",
+        "Bezems en dweilen verstoppen"
+      ],
+      "correctIndex": 3,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/norway_christmas.jpg",
+      "explanation": "<p>Volgens oud volksgeloof in Noorwegen zwerven heksen en boze geesten rond kerstavond op zoek naar een <strong><u>bezemsteel of dweil</u></strong> om op rond te vliegen, waardoor mensen die spullen opbergen voor een rustige kerst.</p>",
+      "questionType": "multiple_choice"
+    },
+    {
+      "text": "Wat deed de Amerikaanse overheid in 1927 voor de kerstman",
+      "options": [
+        "Een officieel vliegbrevet verstrekken",
+        "Een vergunning voor het gebruik van lichtsignalen op kerstavond verlenen",
+        "Een gigantische kerstboom ter ere van de kerstman opzetten",
+        "Een officiële poststempel maken voor brieven aan de Noordpool."
+      ],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/1927.jpg",
+      "explanation": "<p>In 1927 verstrekte de Amerikaanse overheid daadwerkelijk een <strong><u>officieel vliegbrevet</u></strong> aan de kerstman, inclusief kaarten van de luchtroutes en een belofte om alle landingsbanen vrij te houden.</p>",
+      "explanationImageUrl": "/media/flying.jpg",
+      "questionType": "multiple_choice"
+    },
+    {
+      "text": "Current standings",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "questionType": "standings_slide"
+    },
+    {
+      "text": "🗺️ Waar op de kaart? 🌎",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/waar_kaart.jpg",
+      "explanation": "<p>Markeer op de kaart waar de locatie op de afbeelding is. Hoe dichter je bij de juiste locatie komt hoe meer punten je verdient! </p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Waar op de kaart is dit?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/eiffel.jpg",
+      "explanation": "<p><strong><u>De Eiffeltoren</u></strong></p><p>Parijs, 🇫🇷 Frankrijk</p><p></p>",
+      "questionType": "geo",
+      "geo": {
+        "lat": 48.85824582522516,
+        "lng": 2.2945225238800053
+      }
+    },
+    {
+      "text": "Waar op de kaart is dit?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/santa_village.jpg",
+      "explanation": "<p><strong><u>Santa Village</u></strong></p><p>Joulupukin Pajakyla, 🇫🇮 Finland</p><p></p>",
+      "questionType": "geo",
+      "geo": {
+        "lat": 66.54398366271461,
+        "lng": 25.84733784198761
+      }
+    },
+    {
+      "text": "Waar op de kaart is dit?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/sphere.jpg",
+      "explanation": "<p><strong><u>The Sphere</u></strong></p><p>Las Vegas, 🇺🇸 Verenigde Staten</p><p></p>",
+      "questionType": "geo",
+      "geo": {
+        "lat": 36.12155322757154,
+        "lng": -115.16239285469057
+      }
+    },
+    {
+      "text": "Waar op de kaart is dit?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/winter_efteling.avif",
+      "explanation": "<p><strong><u>Langnek (Efteling)</u></strong></p><p>Kaatsheuvel, 🇳🇱 Nederland</p><p></p>",
+      "questionType": "geo",
+      "geo": {
+        "lat": 51.649659523433115,
+        "lng": 5.047713518142701
+      }
+    },
+    {
+      "text": "Waar op de kaart is dit?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/opera_house.jpg",
+      "explanation": "<p><strong><u>Opera House</u></strong></p><p>Sydney, 🇦🇺 Australië</p><p></p>",
+      "questionType": "geo",
+      "geo": {
+        "lat": -33.85713023215893,
+        "lng": 151.21515512466434
+      }
+    },
+    {
+      "text": "Current standings",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "questionType": "standings_slide"
+    },
+    {
+      "text": "🙋🏻 Dit weet mijn teammate 🙋🏻‍♀️",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/elf_classroom.webp",
+      "explanation": "<ul><li><p>Per ronde mag <strong>1 teamlid</strong> (de <em>caller</em>) zijn of haar hand opsteken als diegene denkt dat <strong>de rest van het team</strong> het antwoord op de vraag weet.</p></li><li><p>Vanaf dat moment krijgt <strong>de rest van het team</strong> <strong>5 seconden</strong> om het juiste antwoord te geven.</p></li><li><p>Is het antwoord <strong>goed</strong>? Dan krijgt het team <strong>500 punten</strong>.</p></li><li><p>Is het antwoord <strong>fout</strong>? Of lukt het het team niet om binnen 5 seconden te antwoorden. Dan krijgen <strong>alle andere teams elk 200 punten</strong>.</p></li><li><p>Als de <strong>rest van het team </strong>uit <strong>meer dan 1 persoon</strong> bestaat telt het antwoord van de persoon die <strong>als eerste roept</strong>.</p></li><li><p>Elke ronde schuift de rol van <em>caller</em> binnen elk team door naar het volgende teamlid.</p></li><li><p>Zodra iedereen aan de beurt is geweest, begint de volgorde weer opnieuw bij de eerste <em>caller</em>.</p></li><li><p>De caller mag uiteraard niet met de rest van het team overleggen.</p></li></ul><p></p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Welke maand begint in Nederland officieel de winter?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/winter.avif",
+      "questionType": "hand_raise",
+      "correctAnswer": "December",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "Hoe heet deze vrolijke sneeuwpop uit de populaire Disney film:  Frozen?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/olaf.webp",
+      "questionType": "hand_raise",
+      "correctAnswer": "Olaf",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "Wat is natuurkundig gezien de koudst mogelijke temperatuur in graden celsius (°C)?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/zero_k.jpg",
+      "questionType": "hand_raise",
+      "correctAnswer": "−273.15 (Decimalen hoeven niet correct te zijn)",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "Welk jaar was de laatste elfstedentocht geschaatst?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/11_steden.jpg",
+      "questionType": "hand_raise",
+      "correctAnswer": "1997",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "Van welke bekende serie is dit personage?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/ice_king.avif",
+      "questionType": "hand_raise",
+      "correctAnswer": "Game of Thrones",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "Hoe noem je deze bolvormige hutten gemaakt van gestapelde blokken sneeuw?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/igloo.webp",
+      "questionType": "hand_raise",
+      "correctAnswer": "Igloo",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "Wie won dit jaar op de Olympische Spelen in Milaan de gouden medialle op de 1000 meter schaatsen voor de vrouwen?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/schaatsen.jpeg",
+      "questionType": "hand_raise",
+      "correctAnswer": "Jutta Leerdam",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "In welke Russische stad wist het Rode Leger, mede door de extreme kou, de nazi's tijdens de Tweede Wereldoorlog eindelijk terug te dringen?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/stalingrad.jpg",
+      "questionType": "hand_raise",
+      "correctAnswer": "Moskou of Stalingrad beide goed",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "Hoe heet de hoogste berg van de Alpen?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/mont_blanc.jpg",
+      "questionType": "hand_raise",
+      "correctAnswer": "Mont Blanc",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "Tegen wat voor object botste de Titanic in 1912 met het zinken als gevolg?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 5,
+      "imageUrl": "/media/titanic.jpg",
+      "questionType": "hand_raise",
+      "correctAnswer": "Ijsberg",
+      "wrongOthersScore": 200
+    },
+    {
+      "text": "Huidige ranglijst",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "questionType": "standings_slide"
+    },
+    {
+      "text": "📅 2026 op een rij 📅",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/2026.jpg",
+      "explanation": "<ul><li><p>Je ziet zometeen 10 foto’s van <strong><u>gebeurtenissen uit 2026</u></strong>, gelabeld van A t/m J.</p></li><li><p>Zet de letters in <strong><u>chronologische volgorde</u></strong> (van vroeg in 2026 naar laat in 2026).</p></li><li><p><strong><u>200 punten</u></strong> per correct gepositioneerde gebeurtenis.</p></li><li><p>Jullie krijgen hiervoor maximaal <strong><u>10 minuten de tijd.</u></strong></p></li></ul><p></p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Zet de gebeurtenissen op de juiste volgorde",
+      "options": ["B", "J", "F", "G", "E", "C", "H", "I", "A", "D"],
+      "correctIndex": 0,
+      "baseScore": 200,
+      "timeSec": 600,
+      "imageUrl": "/media/2026_recap.png",
+      "explanation": "<ul><li><p><strong>B – Arrestatie van Nicolás Maduro:</strong> Nicolás Maduro en zijn vrouw Cilia Flores worden bij een Amerikaanse actie in Caracas gevangengenomen (voorgeleiding in New York volgde op 5 januari 2026) — <strong>3 januari 2026</strong>.</p></li><li><p><strong>J – Ontdekking bij CERN:</strong> De LHCb-samenwerking bij CERN publiceert op deze datum de ontdekking van een nieuw protonachtig deeltje — <strong>17 maart 2026</strong>.</p></li><li><p><strong>F – Lancering van Artemis II:</strong> NASA lanceert de bemande Artemis II-missie rond de maan vanaf het Kennedy Space Center (maanpassage op 6 april, landing in de Stille Oceaan op 11 april 2026) — <strong>1 april 2026</strong>.</p></li><li><p><strong>G – Parlementsverkiezingen in Hongarije:</strong> Péter Magyar boekt met de Tisza-partij een historische verkiezingsoverwinning — <strong>12 april 2026</strong>.</p></li><li><p><strong>E – Finale WK Voetbal 2026:</strong> Spanje wint de WK-finale in New York/New Jersey met 1–0 na verlenging van Argentinië — <strong>19 juli 2026</strong>.</p></li><li><p><strong>C – Totale zonsverduistering:</strong> Zonsverduistering met totaliteit in onder meer delen van Spanje, IJsland, Groenland en Rusland — <strong>12 augustus 2026</strong>.</p></li><li><p><strong>H – Grote landelijke protesten in Frankrijk:</strong> Landelijke demonstraties en onlusten escaleerden op deze dag (na eerdere acties op 6 oktober en gevolgd door verdere actiedagen in oktober) — <strong>17 oktober 2026</strong>.</p></li><li><p><strong>I – Kimi Antonelli wereldkampioen Formule 1:</strong> Kimi Antonelli stelt tijdens de Grand Prix van Mexico-Stad zijn wereldtitel veilig als jongste F1-kampioen ooit (en krijgt de trofee op 12 december 2026 tijdens het FIA-gala in Shanghai) — <strong>1 november 2026</strong>.</p></li><li><p><strong>A – Wereldwijde release van <em>Grand Theft Auto VI</em>:</strong> Rockstar Games brengt <em>GTA VI</em> uit — <strong>19 november 2026</strong>.</p></li><li><p><strong>D – <em>Avengers: Doomsday</em>:</strong> De film beleeft zijn wereldpremière in Los Angeles, gevolgd door de bioscooprelease in onder meer Nederland op 16 december 2026 en in de Verenigde Staten op 18 december 2026 — <strong>14 december 2026</strong>.</p></li></ul><p></p>",
+      "questionType": "ordering"
+    },
+    {
+      "text": "Huidige ranglijst",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "questionType": "standings_slide"
+    },
+    {
+      "text": "🎤 Kerstmis Karaoke 🎵",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/photo-grandpa-grey-beard-hold-600nw-1847878891.jpg",
+      "explanation": "<ul><li><p>Per vraag speelt een liedje af.</p></li><li><p>Dit liedje stopt op een onbekend moment met afspelen.</p></li><li><p>Ga verder waar de video word onderbroken.</p></li><li><p>De rest van de teams bepaald door te stemmen of de songteksten goed genoeg zijn gezongen.</p></li><li><p>Als de meerderheid vind dat het lied goed genoeg zijn gezongen krijgt het uitvoerende team <strong><u>500 punten.</u></strong></p></li><li><p>Het gaat om de <strong><u>correctheid van de songtekst</u></strong>, niet om of je mooi kan zingen of niet 😉</p></li></ul><p></p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=aAkMkVFwAoo",
+      "mediaType": "video"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=b7k0a5hYnSI",
+      "mediaType": "video"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ddo1QrywHIs",
+      "mediaType": "video"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=O0SEhQgAnds",
+      "mediaType": "video"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=SuE3tQNUtXs",
+      "mediaType": "video"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=BwX8OS4cegU",
+      "mediaType": "video"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=nBmhCIW7KCA",
+      "mediaType": "video"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=J9abt3xpdDU",
+      "mediaType": "video"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=5pij8Oc9l4M",
+      "mediaType": "video"
+    },
+    {
+      "text": "Ga verder waar het liedje stopt",
+      "options": ["👍", "👎"],
+      "correctIndex": 0,
+      "baseScore": 0,
+      "timeSec": 600,
+      "questionType": "poll",
+      "mediaUrl": "https://www.youtube.com/watch?v=bG9z-atG7gc",
+      "mediaType": "video"
+    },
+    {
+      "text": "Huidige ranglijst",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "questionType": "standings_slide"
+    },
+    {
+      "text": "✅ Waar of niet waar? ❌",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/truefalse.webp",
+      "explanation": "<ul><li><p>Zijn de volgende stellingen waar, of niet waar?</p></li><li><p>Lees de vragen goed!</p></li></ul><p></p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Het kerstliedje \"All I Want for Christmas Is You\" van Mariah Carey werd in slechts 15 minuten geschreven.",
+      "options": ["True", "False"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "explanation": "<p>Althans, dat beweert haar co-schrijver Walter Afanasieff; het is nog steeds een van de meest winstgevende kerstliedjes ooit.</p>",
+      "questionType": "true_false",
+      "mediaUrl": "https://www.youtube.com/watch?v=aAkMkVFwAoo",
+      "mediaType": "video"
+    },
+    {
+      "text": "De huid van een ijsbeer is zwart.",
+      "options": ["True", "False"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/polarbear.jpg",
+      "explanationImageUrl": "/media/polarbearblack.webp",
+      "questionType": "true_false"
+    },
+    {
+      "text": "De Kerstman draagt pas sinds een Coca-Cola-reclame uit 1931 een rood pak.",
+      "options": ["True", "False"],
+      "correctIndex": 1,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/cocacolasante.webp",
+      "explanation": "<p>Hoewel de beroemde Coca-Cola-reclames van Haddon Sundblom (vanaf 1931) het huidige beeld van de Kerstman enorm populair maakten, werd hij daarvoor al regelmatig in een rood pak afgebeeld – onder andere door cartoonist Thomas Nast eind 19e eeuw.</p>",
+      "questionType": "true_false"
+    },
+    {
+      "text": "Sneeuwvlokken zijn wit van kleur.",
+      "options": ["True", "False"],
+      "correctIndex": 1,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/snow.jpg",
+      "explanation": "<p>Afzonderlijke sneeuwvlokken zijn <strong>niet echt wit </strong>— ze zijn <strong>transparant</strong> (kleurloos). Dat een sneeuwdek er toch wit uitziet, is een optisch effect veroorzaakt door de weerkaatsing van het licht tussen vele losse sneeuwvlokken.</p>",
+      "explanationImageUrl": "/media/snowflake.jpg",
+      "questionType": "true_false"
+    },
+    {
+      "text": "De kans op een 'witte kerst' in Nederland (officieel gemeten door het KNMI in De Bilt) is historisch gezien ongeveer 25%.",
+      "options": ["True", "False"],
+      "correctIndex": 1,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/sneeuwnl.avif",
+      "explanation": "<p>De kans is veel kleiner: sinds 1901 is het maar 8 keer voorgekomen, wat neerkomt op ongeveer 6 à 7%.</p>",
+      "questionType": "true_false"
+    },
+    {
+      "text": "Op de Zuidpool is het in december hartje zomer.",
+      "options": ["True", "False"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/southpole.jpg",
+      "explanation": "<p>Door de kanteling van de aardas zijn de seizoenen op het zuidelijk halfrond precies omgedraaid ten opzichte van ons.</p>",
+      "questionType": "true_false"
+    },
+    {
+      "text": "De kans dat je getroffen word door de bliksem is groter dan dat je de hoofdprijs wint in de loterij.",
+      "options": ["True", "False"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/truck.webp",
+      "explanation": "<ul><li><p>De gemiddelde kans op blikseminslag wordt in Nederland vaak rond <strong>1 op 3 miljoen</strong> geschat.</p></li><li><p>De jackpotkans wordt rond <strong>1 op 7,1 miljoen</strong> geschat.</p></li></ul><p></p>",
+      "questionType": "true_false"
+    },
+    {
+      "text": "Een gemiddelde vuurpijl kan tot zo'n 450 km/u halen.",
+      "options": ["True", "False"],
+      "correctIndex": 1,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/vuurpijl.jpg",
+      "explanation": "<p>Alhoewel een vuurpijl wel degelijk snel de lucht in vliegt is echter 450 km/u nogal overdreven. De gemiddelde vuurpijl haalt snelheden van rond de 240 km/u.</p><p></p>",
+      "questionType": "true_false"
+    },
+    {
+      "text": "Mannetjes pinguïns geven vrouwtjes soms een mooie kiezelsteen als \"huwelijksaanzoek\".",
+      "options": ["True", "False"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/pinguin.jpg",
+      "explanation": "<p>Mannetjes (zoals bij ezelspinguïns) geven vrouwtjes inderdaad soms een mooie kiezelsteen dit word gezien als een liefdevol gebaar of een soort \"huwelijksaanzoek\", deze steen wordt dan vervolgens gebruikt om een nest van te bouwen.</p>",
+      "questionType": "true_false"
+    },
+    {
+      "text": "In Oostenrijk vieren mensen elk jaar op 5 december een traditie rond Kerstmis waarbij verklede figuren als duivels door de straten trekken.",
+      "options": ["True", "False"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/austria.jpg",
+      "explanation": "<p>Deze traditie heet: <strong>Krampus</strong>, Krampus is een duistere folklorefiguur uit de Alpenlanden (vooral Oostenrijk, Zuid-Tirol en delen van Beieren) die rond de adventstijd opduikt als het tegenwicht van Sint-Nicolaas. Waar de goedheiligman cadeaus uitdeelt aan brave kinderen, draait het bij Krampus om tuchtiging en het afschrikken van kattenkwaad.</p>",
+      "explanationImageUrl": "/media/krompus.jpg",
+      "questionType": "true_false"
+    },
+    {
+      "text": "Huidige ranglijst",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "questionType": "standings_slide"
+    },
+    {
+      "text": "🥇 De Top 5 van 2026 🥇",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/top5.jpg",
+      "explanation": "<ul><li><p>Zet de 5 items per vraag op de juiste top 5 volgorde.</p></li><li><p><strong><u>100 punten</u></strong> per item op de juiste positie!</p></li></ul><p></p>",
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Waar zocht Nederland het meest naar?",
+      "options": [
+        "WK Voetbal 2026",
+        "Olympische Winterspelen 2026",
+        "B&B Vol Liefde",
+        "Ben Saunders",
+        "Oplichting"
+      ],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Welke artiesten werden het meest gestreamd in Nederland?",
+      "options": ["Lil Kleine", "Frenna", "Ronnie Flex", "Bruno Mars", "Drake"],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Welke muziekvideo's werden het meest bekeken op YouTube in Nederland?",
+      "options": [
+        "Dai Dai – Shakira & Burna Boy",
+        "Cheerio – Justen de Wildt",
+        "Zwoele Zomernachten – Rutger van Barneveld",
+        "Raindance – Dave ft. Tems",
+        "Moët Dat Nou – Robert van Hemert & Donnie"
+      ],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Welke podcasts waren het populairst in Nederland?",
+      "options": [
+        "Geuze & Gorgels",
+        "Zembla Podcast: Op zoek naar Marlotte",
+        "Napleiten",
+        "Moordzaken",
+        "NRC Vandaag"
+      ],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Welke YouTube-video's werden het meest bekeken in Nederland?",
+      "options": [
+        "Bankzitters zijn weer een dag gamer – Bankzitters",
+        "100 uur in de koudste stad ter wereld – FrankVD",
+        "PSG vs. Bayern – Ziggo Sport",
+        "Giel op de vlucht – StukTV",
+        "Stiekem overnachten in de supermarkt – Maxime & Sophie"
+      ],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Welke Nederlandse sporters werden het meest gezocht?",
+      "options": [
+        "Virgil van Dijk",
+        "Jutta Leerdam",
+        "Memphis Depay",
+        "Rico Verhoeven",
+        "Femke Kok"
+      ],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Welke films en series waren trending in Nederland?",
+      "options": [
+        "B&B Vol Liefde",
+        "Married at First Sight",
+        "The Odyssey",
+        "Stranger Things",
+        "Wuthering Heights"
+      ],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Welke concerten en festivals werden het meest gezocht in Nederland?",
+      "options": ["Bruno Mars", "De Toppers", "Pinkpop", "Harry Styles", "Lowlands"],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Welke jongerentaalwoorden waren het populairst in 2026?",
+      "options": ["Huss huss huss", "Lowkey", "Peak", "Wesh", "Erg of menu"],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Welke boeken werden het meest gelezen?",
+      "options": [
+        "De Camino – Anya Niewierra",
+        "Liften naar de hemel – Lex Paleaux",
+        "Narcis – Judith Fanto",
+        "Terugkeer – Michael Berg",
+        "Aan het einde van de oorlog – Bert Natter"
+      ],
+      "correctIndex": 0,
+      "baseScore": 100,
+      "timeSec": 60,
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "ordering"
+    },
+    {
+      "text": "Huidige ranglijst",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "questionType": "standings_slide"
+    },
+    {
+      "text": "🍿 Raad de scène 🎥",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/scene.jpg",
+      "explanation": "<ul><li><p>Elke vraag bevat een screenshot uit een scene van een film of serie.</p></li><li><p>Vul de <strong>volledige naam</strong> van de film of serie in.</p></li><li><p>Het antwoord is <strong>niet hoofdlettergevoelig</strong>.</p></li><li><p>Let goed op dat je <strong>geen typfouten</strong> maakt!</p></li></ul><p></p>",
+      "rangeMin": 1,
+      "rangeMax": 100,
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/grinch.webp",
+      "questionType": "open_text",
+      "correctAnswer": "How the Grinch Stole Christmas"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/elf.webp",
+      "questionType": "open_text",
+      "correctAnswer": "Elf"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/carnaval.jpg",
+      "questionType": "open_text",
+      "correctAnswer": "Carnaval"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/homealone.jpg",
+      "questionType": "open_text",
+      "correctAnswer": "Home Alone"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/polarexpr.jpg",
+      "questionType": "open_text",
+      "correctAnswer": "The Polar Express"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/doomsaday.jpg",
+      "questionType": "open_text",
+      "correctAnswer": "Avengers Doomsday"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/shrek.jpg",
+      "questionType": "open_text",
+      "correctAnswer": "Shrek"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/loveactually.webp",
+      "questionType": "open_text",
+      "correctAnswer": "Love Actually"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/narnia.jpg",
+      "questionType": "open_text",
+      "correctAnswer": "Narnia"
+    },
+    {
+      "text": "Uit welke film of serie is dit screenshot?",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "imageUrl": "/media/ebenezer.webp",
+      "questionType": "open_text",
+      "correctAnswer": "Ebenezer"
+    },
+    {
+      "text": "Huidige ranglijst",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "questionType": "standings_slide",
+      "matches": ["", "", "", ""]
+    },
+    {
+      "text": "🔗 Maak de matches 🔗",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/match.avif",
+      "explanation": "<ul><li><p>Welke items horen bij elkaar?</p></li><li><p>Kijk goed wat de relaties tussen de 2 kolommen zijn!</p></li><li><p>Voor alle vragen in de categorie worden de <span style=\"color: rgb(255, 167, 0);\"><strong><u>punten verdubbeld</u></strong></span>!</p></li></ul><p></p>",
+      "questionType": "title_slide",
+      "matches": ["", "", "", ""]
+    },
+    {
+      "text": "Welke woorden horen bij elkaar?",
+      "options": ["Polen", "Oostenrijk", "Litouwen", "Letland", "Estland", "Wit-Rusland"],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Land &amp; hoofdstad van het land</p>",
+      "questionType": "matching",
+      "matches": ["Warschau", "Wenen", "Vilnius", "Riga", "Tallinn", "Minsk "]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": ["Mario", "Jut", "Suske", "Bonnie", "Buurman", "Bassie"],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Bekende duo's</p>",
+      "questionType": "matching",
+      "matches": ["Luigi", "Jul", "Wiske", "Clyde", "Buurman", "Adriaan"]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": ["Beren", "Geld", "Breken", "Dronken", "Neus", "Deur"],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Woorden die rijmen</p>",
+      "questionType": "matching",
+      "matches": ["Veren", "Belt", "Steken", "Pronken", "Reus", "Kleur"]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": ["Zoet", "Zout", "Zuur", "Umami", "Bitter"],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Smaken &amp; eten die die smaak hebben</p>",
+      "questionType": "matching",
+      "matches": ["Honing", "Chips", "Citroen", "Sojasaus", "Koffie"]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": [
+        "Luke Skywalker",
+        "Thijs Erven",
+        "Lex Pelzer",
+        "Ares",
+        "Willem Alexander",
+        "Thor"
+      ],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Vader &amp; zoon</p>",
+      "questionType": "matching",
+      "matches": [
+        "Darth Vader",
+        "Marcel Erven",
+        "Jeffrey Pelzer",
+        "Zeus",
+        "Claus van Amsberg ",
+        "Odin"
+      ]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": ["Iron Man", "Superman", "Spiderman", "Hulk", "Batman", "Black Widow"],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Superhelden naam &amp; echte naamedq</p>",
+      "questionType": "matching",
+      "matches": [
+        "Tony Stark",
+        "Clark Kent",
+        "Peter Parker",
+        "Bruce Banner",
+        "Bruce Wayne",
+        "Natasha Romanoff"
+      ]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": ["Canada", "Hawaï", "Tunesië", "Oostenrijk", "Cyprus", "Australië"],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Landen &amp; gerechten die bedacht zijn in dat land</p>",
+      "questionType": "matching",
+      "matches": ["Pizza Hawaii", "Poke Bowl", "Shakshuka", "Croissant", "Halloumi", "Pavlova"]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": ["Peugeot", "Coca-Cola", "Yamaha", "IKEA", "Volkswagen", "Lamborghini"],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Bedrijven &amp; producten die ze maken of ooit gemaakt hebben.  </p>",
+      "questionType": "matching",
+      "matches": ["Pepermolens", "Fanta", "Pianos", "Gehaktballetjes", "Curryworsten", "Tractoren"]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": [
+        "Irish Coffee",
+        "Espresso Martini",
+        "Long Island Ice Tea",
+        "Tequilla Sunrise",
+        "Moscow Mule",
+        "Pornstar Martini"
+      ],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Cocktails &amp; de ingrediënten om de cocktail te maken</p>",
+      "questionType": "matching",
+      "matches": [
+        "Koffie, whiskey, suiker, room",
+        "Espresso, wodka, koffielikeur",
+        "Wodka, rum, gin, tequilla, tripple sec, citroensap, cola",
+        "Tequilla, sinaasappelsap, grenadinesiroop",
+        "Wodka, gemberbier, limoensap",
+        "Wodka, passievrucht, vanillelikeur, limoensap"
+      ]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": ["Lady Gaga", "Bruno Mars", "Elton John", "Snoop Dogg", "Marilyn Monroe", "P!nk"],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Artiesten naam &amp; echte naam</p>",
+      "questionType": "matching",
+      "matches": [
+        "Stefani Germanotta",
+        "Peter Gene Hernandez",
+        "Reginald Keneth Dwight",
+        "Calvin Broadus",
+        "Norma Jeane Mortenson",
+        "Alecia Beth Moore"
+      ]
+    },
+    {
+      "text": "Huidige ranglijst",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "questionType": "standings_slide"
+    },
+    {
+      "text": "🎶 Vertaal het liedje 💬",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/elfsing.avif",
+      "explanation": "<ul><li><p>Jullie zien dadelijk een stukje van de songteksten van bekende nummers vertaald naar een andere taal dan het origineel.</p></li><li><p>Raad de artiest en de titel van het lied.</p></li><li><p>Per vraag zijn er <strong><u>500 punten voor de juiste titel</u></strong>.</p></li></ul><p></p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nHet is die door de middernachtzon\nGekuste huid onder de ronde hemel \nZo, liggend op jouw borst\nHoud me vast, alsof ik de steentjes in je hand ben\nInitialen in het zand, ja\nDe zomer is nog niet voorbij\nNaakt zwemmen, met je hart wijd open\nDat is nu mijn favoriete moment\nWe hoeven het aan niemand te vertellen\nEen eindeloze middernachtzon\nEindeloze middernachtzon\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>Mignight Sun</u></strong> - Zara Larsson</p>",
+      "explanationMediaUrl": "https://youtu.be/uvY8fdgezLQ?si=hnduN02OMz7DfiYt&t=11",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nJe mag dansen, je mag swingen\nJe beleeft de tijd van je leven\nOoh, kijk dat meisje, zie haar daar staan\nHelemaal opgaand in de dansende koningin\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>Dancing Queen</u></strong> - ABBA</p>",
+      "explanationMediaUrl": "https://youtu.be/xFrGuyw1V8s?si=cvIE44mxnoRWebqR&t=18",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Dancing Queen",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nDo you have a moment for me?\nMake some time for me free\nEvery hour of the day\nI keep thinking of your smile\nOnly you make me happy\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>Heb Je Even Voor Mij</u></strong> - Frans Bauer</p>",
+      "explanationMediaUrl": "https://youtu.be/xR-hWde2YsY?si=U_1YfSWHCzAY7FD9&t=60",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Heb Je Even Voor Mij",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nOh, ik wil met iemand dansen\nIk wil de hitte voelen met iemand\nJa, ik wil met iemand dansen\nMet iemand die van me houdt\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>I Wanna Dance With Somebody</u></strong> - Whitney Houston</p>",
+      "explanationMediaUrl": "https://youtu.be/eH3giaIzONA?si=d3BXK5K5BLUmR3tq&t=86",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "I Wanna Dance With Somebody",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nOh, schat, geef me nog één kans (om je te laten zien dat ik van je houd)\nWil je me alsjeblieft weer in je hart toelaten?\nOh, lieverd, ik was blind toen ik je liet gaan (je liet gaan, schat)\nMaar nu ik je in zijn armen zie (wil ik je terug)\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>I Want You Back</u></strong> - Jackson 5</p>",
+      "explanationMediaUrl": "https://youtu.be/Lrb3bnlZPyk?si=eICZFsS6oCn_nq_x&t=49",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "I Want You Back",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nYou ask if I’d like a cigarette\nIt’s two in the morning; we’re lying on the bed\nIn a hotel in a city where no one can hear us\nWhere no one knows us and no one disturbs us\nOn the floor lies an empty bottle of wine\nAnd articles of clothing that could be yours or mine\nA dim, soft light, the radio playing low\nAnd this night has everything I could ever ask for in a night\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>Het Is Een Nacht</u></strong> - Guus Meeuwis</p>",
+      "explanationMediaUrl": "https://youtu.be/eIX2SZW4Ih8?si=iS9-TabDvfoF47Eu&t=16",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Het Is Een Nacht",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nYes, if I could go back in time, I’d do it with you\nI haven’t seen you in so long—how have you been?\nYou haven’t changed a bit\nOh, it feels familiar right away\nIf I could go back in time, I’d do it with you\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>Terug In De Tijd</u></strong> - Roel Erven</p>",
+      "explanationMediaUrl": "https://youtu.be/ERSCR2cuqAU?si=TxvNy4LyiHSZqiH0&t=33",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Terug In De Tijd",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nDo you have some time for me?\nThen I’ll sing a song for you\nAbout 99 balloons\nOn their way toward the horizon\nAre you perhaps thinking of me right now?\nThen I’ll sing a song for you\nAbout 99 balloons\nAnd how something like this can come from something like that\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>99 Luftballons</u></strong> - NENA</p>",
+      "explanationMediaUrl": "https://youtu.be/Fpu5a0Bl8eY?si=hC9OrquHf4swd635",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "99 Luftballons",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nBreathless through the night\nFeel what love does to us\nBreathless, steady-headed\nA grand spectacle for the two of us (wooh)\nToday we are eternal, a thousand feelings of joy\nEverything I am, I share with you\nWe are inseparable, immortal in a way\nCome, take my hand and walk with me\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>Atemlos durch die Nacht</u></strong> - Helene Fischer</p>",
+      "explanationMediaUrl": "https://youtu.be/haECT-SerHk?si=GQw063pbpv5pq6_V&t=129",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Atemlos durch die Nacht",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nWaar is je vader?\nZeg eens, waar is je vader?\nZonder dat hij ook maar een woord hoeft te zeggen\nWeet hij wat er mis is\nAch, lieve vader\nZeg eens, waar houd je je schuil?\nIk heb vast wel\nMijn vingers wel duizend keer geteld, hé\n\nWaar ben je, pap – waar ben je?\nWaar ben je, pap – waar ben je?\nWaar ben je, pap – waar ben je?\nWaar ben je, waar ben je, waar – pap – waar ben je?\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 30,
+      "explanation": "<p><strong><u>Papaoutai </u></strong>- Stromae</p>",
+      "explanationMediaUrl": "https://youtu.be/oiKj0Z_Xnjc?si=37v1W8eMjTkxKTVh&t=31",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Papaoutai",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    }
+  ]
+}

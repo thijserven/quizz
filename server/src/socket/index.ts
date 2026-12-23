@@ -779,6 +779,8 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
           // Partial-credit types: award a fraction of the base score, and the
           // speed/streak bonus only on a fully-correct answer.
           let fraction = 0;
+          // Ordering per-item mode: base_score is awarded per correctly placed item.
+          let scoreMultiplier = 1;
           if (currentQ.question_type === 'fill_blank') {
             const blanks = parseStringArray(currentQ.blanks).length
               ? (JSON.parse(currentQ.blanks ?? '[]') as string[][])
@@ -792,7 +794,11 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
             const { matched, total } = scoreOrdering((chosenIndices ?? []) as number[], perm);
             fraction = total > 0 ? matched / total : 0;
             // Full-order-only mode: no credit for a partly right order.
-            if (currentQ.ordering_partial_credit === 0 && fraction < 1) fraction = 0;
+            if (currentQ.ordering_partial_credit === 0) {
+              if (fraction < 1) fraction = 0;
+            } else {
+              scoreMultiplier = total;
+            }
           } else {
             // matching: `matches` doubles as both the right-item pool and the
             // answer key — matches[i] is the correct right-hand text for
@@ -804,7 +810,7 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
           }
 
           isCorrect = fraction >= 1;
-          score = Math.round(currentQ.base_score * fraction);
+          score = Math.round(currentQ.base_score * scoreMultiplier * fraction);
           const streak = applyStreakBonus(state, playerId, isCorrect);
           newStreak = streak.newStreak;
 

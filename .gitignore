@@ -16,4 +16,3 @@ docs
 
 # Runtime data (config with secrets, sqlite db)
 data/
-backup.json
