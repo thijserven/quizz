@@ -83,6 +83,7 @@ export default function GameControl() {
   const [screenCount, setScreenCount] = useState(0);
   const [answerKey, setAnswerKey] = useState<AnswerKey | null>(null);
   const [grading, setGrading] = useState<GradingPayload | null>(null);
+  const [imageZoomed, setImageZoomed] = useState(false);
 
   const questionTimer = useQuestionClock();
   const autoAdvanceTimer = useCountdown(0);
@@ -148,10 +149,14 @@ export default function GameControl() {
     setQuestion(data);
     setAnsweredCount(0);
     setNextPreview(null);
+    setImageZoomed(false);
     setPhase('question');
     autoAdvanceTimer.stop();
     questionTimer.begin(data);
   });
+
+  // Re-sent on reconnect so a reload keeps the zoom.
+  useSocketEvent<{ zoomed: boolean }>('game:image-zoom', (data) => setImageZoomed(data.zoomed));
 
   useSocketEvent<GradingPayload>('game:grading', (data) => {
     setGrading(data);
@@ -274,6 +279,12 @@ export default function GameControl() {
     if (!ok) return;
     socket.emit('admin:end-game', { sessionId: Number(sessionId), token });
   }, [sessionId, token, socket, confirm, t]);
+
+  const toggleImageZoom = useCallback(() => {
+    const zoomed = !imageZoomed;
+    setImageZoomed(zoomed);
+    socket.emit('admin:image-zoom', { sessionId: Number(sessionId), token, zoomed });
+  }, [imageZoomed, sessionId, token, socket]);
 
   const finishQuestion = useCallback(() => {
     socket.emit('admin:finish-question', { sessionId: Number(sessionId), token });
@@ -402,6 +413,8 @@ export default function GameControl() {
           answeredCount={answeredCount}
           totalPlayers={players.length}
           presentationMode={presentationMode}
+          imageZoomed={imageZoomed}
+          onToggleImageZoom={toggleImageZoom}
           onEndGame={endGame}
           onFinishQuestion={finishQuestion}
         >

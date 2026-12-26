@@ -387,14 +387,6 @@ export default function Settings() {
                   onValueChange={(value) => update('questionTimeSec', value)}
                 />
                 <IntegerInput
-                  label={t('Reading time (seconds)')}
-                  min={0}
-                  max={30}
-                  value={cfg.questionReadSec ?? 5}
-                  onValueChange={(value) => update('questionReadSec', value)}
-                  hint={t('Question shown alone before the choices and timer appear. 0 = off.')}
-                />
-                <IntegerInput
                   label={t('Max players per session')}
                   min={2}
                   max={500}

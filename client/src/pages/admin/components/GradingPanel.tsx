@@ -1,6 +1,7 @@
 import { Check, Eye, EyeOff, X } from 'lucide-react';
 import { useState } from 'react';
 import { AvatarDisplay } from '@/components/AvatarPicker';
+import { QuestionText } from '@/components/QuestionText';
 import { MainContent } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -38,7 +39,9 @@ export function GradingPanel({ grading, onGrade, onFinish, onEndGame }: Props) {
 
       <Card className="mb-4 w-full max-w-4xl">
         <CardContent className="p-6">
-          <p className="text-lg font-semibold">{grading.text}</p>
+          <div className="text-lg font-semibold">
+            <QuestionText text={grading.text} />
+          </div>
           {grading.correctAnswer && (
             <div className="mt-3">
               <Button

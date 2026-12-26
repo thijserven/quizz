@@ -4,6 +4,7 @@ import { AppAlert } from '@/components/AppAlert';
 import { ClosestGuessesList, LeaderboardList } from '@/components/game/LeaderboardList';
 import { QuestionDistribution } from '@/components/game/QuestionDistribution';
 import { Page } from '@/components/layout';
+import { QuestionText } from '@/components/QuestionText';
 import { Card, CardContent } from '@/components/ui/card';
 import { fmtNumber, useI18n } from '@/i18n';
 import { sound } from '@/lib/sound';
@@ -174,7 +175,9 @@ export function ResultsScreen({ results, playerId, autoAdvanceLeft, onReveal }: 
     <Page className="mx-auto w-full max-w-[600px] px-4 py-6">
       <Card className="mb-4 min-w-0 max-w-full">
         <CardContent className="p-6">
-          <p className="mb-3 text-sm text-muted-foreground">{results.questionText}</p>
+          <div className="mb-3 text-sm text-muted-foreground">
+            <QuestionText text={results.questionText} />
+          </div>
           <QuestionDistribution
             results={results}
             myChosenIndex={myEntry?.chosenIndex}

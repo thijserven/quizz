@@ -22,8 +22,6 @@ export interface AppConfig {
   streakMinimum: number;
   streakBonusBase: number;
   resultsAutoAdvanceSec: number;
-  /** Seconds the question is shown alone (no choices, no timer) before answering opens. 0 = off. */
-  questionReadSec: number;
   /** Show the "next quiz maker" random picker on the final podium screen */
   /** Base URL phones use to reach this app (QR/join link). Empty = host's browser origin. */
   publicUrl: string;
@@ -103,6 +101,8 @@ export interface QuizQuestion {
   orderingPartialCredit?: boolean;
   /** open_text: the host marks each answer right/wrong instead of auto-grading. */
   manualCheck?: boolean;
+  /** Seconds the question is shown alone before the answers appear. Unset = auto (from the text length). */
+  readSec?: number;
 }
 
 export interface QuizImportPayload {
@@ -192,6 +192,7 @@ export interface DbQuestion {
   wrong_others_score: number | null; // hand_raise only
   ordering_partial_credit: number | null; // ordering only; null/1 = per-item credit, 0 = full order only
   manual_check: number | null; // open_text only; 1 = host grades answers by hand
+  read_sec: number | null; // reading phase seconds; null = auto from text length
 }
 
 export interface DbSession {

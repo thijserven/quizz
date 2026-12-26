@@ -9,6 +9,8 @@ import {
   AlignLeft,
   AlignRight,
   Bold,
+  Code2,
+  CodeXml,
   Heading1,
   Heading2,
   Heading3,
@@ -32,6 +34,8 @@ interface Props {
   onChange: (value: string) => void;
   placeholder?: string;
   className?: string;
+  /** Extra classes for the editable area (e.g. larger centred text for titles). */
+  contentClassName?: string;
 }
 
 function Btn({
@@ -119,14 +123,25 @@ const Sep = () => <span className="mx-1 h-5 w-px bg-border" aria-hidden />;
  * WYSIWYG editor (TipTap). Emits HTML; empty content emits ''. Accepts legacy
  * plain text as `value` and upgrades it on first edit.
  */
-export function RichTextEditor({ value, onChange, placeholder, className }: Props) {
+export function RichTextEditor({
+  value,
+  onChange,
+  placeholder,
+  className,
+  contentClassName,
+}: Props) {
   const { t } = useI18n();
   const lastEmitted = useRef(value);
 
   const editor = useEditor({
     extensions: [
       // StarterKit v3 ships headings, lists, blockquote, underline, strike, link.
-      StarterKit.configure({ heading: { levels: [1, 2, 3] }, link: { openOnClick: false } }),
+      // horizontalRule off: its `___ ` input rule would eat fill-in-the-blank markers.
+      StarterKit.configure({
+        heading: { levels: [1, 2, 3] },
+        link: { openOnClick: false },
+        horizontalRule: false,
+      }),
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       TextStyle,
       Color,
@@ -136,7 +151,7 @@ export function RichTextEditor({ value, onChange, placeholder, className }: Prop
     content: toRichHtml(value),
     editorProps: {
       attributes: {
-        class: 'rich-text min-h-24 px-3 py-2.5 outline-none',
+        class: cn('rich-text min-h-24 px-3 py-2.5 outline-none', contentClassName),
       },
     },
     onUpdate: ({ editor: ed }) => {
@@ -168,6 +183,8 @@ export function RichTextEditor({ value, onChange, placeholder, className }: Prop
             h3: ed.isActive('heading', { level: 3 }),
             ul: ed.isActive('bulletList'),
             ol: ed.isActive('orderedList'),
+            code: ed.isActive('code'),
+            codeBlock: ed.isActive('codeBlock'),
             left: ed.isActive({ textAlign: 'left' }),
             center: ed.isActive({ textAlign: 'center' }),
             right: ed.isActive({ textAlign: 'right' }),
@@ -238,6 +255,18 @@ export function RichTextEditor({ value, onChange, placeholder, className }: Prop
           label={t('Numbered list')}
           active={s.ol}
           onClick={() => c().toggleOrderedList().run()}
+        />
+        <Btn
+          icon={CodeXml}
+          label={t('Inline code')}
+          active={s.code}
+          onClick={() => c().toggleCode().run()}
+        />
+        <Btn
+          icon={Code2}
+          label={t('Code block')}
+          active={s.codeBlock}
+          onClick={() => c().toggleCodeBlock().run()}
         />
         <Sep />
         <Btn

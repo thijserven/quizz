@@ -11,7 +11,6 @@ import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { ImportQuestion } from '@/types';
 import { MediaZone } from './MediaZone';
-import { QuestionTextEditor } from './QuestionTextEditor';
 import type { questionOps } from './questionOps';
 
 interface Props {
@@ -45,7 +44,13 @@ export function QuestionCanvas({ q, ops, onChange }: Props) {
   if (type === 'title_slide' || type === 'standings_slide' || type === 'hand_raise') {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-        <QuestionTextEditor value={q.text} onChange={(v) => onChange('text', v)} />
+        <RichTextEditor
+          className="mb-5"
+          contentClassName="min-h-16 text-center text-2xl font-extrabold tracking-tight"
+          value={q.text}
+          onChange={(v) => onChange('text', v)}
+          placeholder={t('Start typing your title…')}
+        />
         {type !== 'standings_slide' ? (
           <>
             <MediaZone
@@ -87,8 +92,14 @@ export function QuestionCanvas({ q, ops, onChange }: Props) {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-      {/* Question text — block editor (text lines + real code boxes). */}
-      <QuestionTextEditor value={q.text} onChange={(v) => onChange('text', v)} />
+      {/* Question text — rich text (formatting, colours, code). */}
+      <RichTextEditor
+        className="mb-5"
+        contentClassName="min-h-16 text-center text-2xl font-extrabold tracking-tight"
+        value={q.text}
+        onChange={(v) => onChange('text', v)}
+        placeholder={t('Start typing your question…')}
+      />
 
       <MediaZone
         q={q}

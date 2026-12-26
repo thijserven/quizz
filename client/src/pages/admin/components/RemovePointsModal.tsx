@@ -1,3 +1,4 @@
+import { plainText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n';
@@ -43,7 +44,7 @@ export function RemovePointsModal({ playerName, answers, onClose, onRemovePoints
                 className="flex items-center gap-3 rounded-lg border border-border bg-muted/50 px-3 py-2.5"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="mb-0.5 text-[0.9rem] font-semibold">{a.questionText}</p>
+                  <p className="mb-0.5 text-[0.9rem] font-semibold">{plainText(a.questionText)}</p>
                   <p className="text-sm text-muted-foreground">
                     {a.isCorrect ? t('Correct') : t('Wrong')} —{' '}
                     {t('{count} pts', { count: a.score })}

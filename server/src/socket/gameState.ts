@@ -50,6 +50,7 @@ export function createActiveSession(
     // so a cold rebuild after a server restart recomputes the SAME permutation —
     // stored display-slot answers stay decodable and options don't jump.
     answerSeed: session.id,
+    imageZoomed: false,
   };
 }
 
@@ -125,6 +126,8 @@ export interface ActiveSession {
   grading: GradingState | null;
   // Random seed mixed into the per-question answer-option shuffle (see shuffle.ts)
   answerSeed: number;
+  // Host zoomed the question image on the big screen (reset every question)
+  imageZoomed: boolean;
 }
 
 // pin → ActiveSession

@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { MainContent, Page, PageLoading, Subtitle } from '@/components/layout';
 import { StatusBadge } from '@/components/StatusBadge';
 import UserNav from '@/components/UserNav';
+import { plainText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuthFetch } from '@/hooks/useAuthFetch';
@@ -129,8 +130,8 @@ export default function PlaySessionDetail() {
                 return (
                   <div key={q.id} className="mb-3 border-b border-border pb-3 last:border-0">
                     <div className="text-sm font-semibold">
-                      {t('Q{n}:', { n: qi + 1 })} {q.text.slice(0, 80)}
-                      {q.text.length > 80 ? '…' : ''}
+                      {t('Q{n}:', { n: qi + 1 })} {plainText(q.text).slice(0, 80)}
+                      {plainText(q.text).length > 80 ? '…' : ''}
                     </div>
                     <div className="mt-1 text-sm">
                       {a == null ? (

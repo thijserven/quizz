@@ -138,6 +138,7 @@ export async function initDb(): Promise<void> {
     `ALTER TABLE questions ADD COLUMN wrong_others_score INTEGER`,
     `ALTER TABLE questions ADD COLUMN ordering_partial_credit INTEGER`,
     `ALTER TABLE questions ADD COLUMN manual_check INTEGER`,
+    `ALTER TABLE questions ADD COLUMN read_sec INTEGER`,
   ];
   for (const sql of columnMigrations) {
     try {

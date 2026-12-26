@@ -10,6 +10,7 @@ import { OptionText } from '@/components/OptionText';
 import { QuestionImage } from '@/components/QuestionImage';
 import { QuestionMedia } from '@/components/QuestionMedia';
 import { QuestionText } from '@/components/QuestionText';
+import { plainText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { countBlanks, hasQuestionImage, quadColor } from '@/helpers';
@@ -640,29 +641,31 @@ export function QuestionScreen({
               }}
             >
               <p className="text-[1.05rem] leading-loose">
-                {question.text.split(/_{3,}/).map((frag, fi) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: fragments are positional
-                  <span key={fi}>
-                    {frag}
-                    {fi < blankCount && (
-                      <input
-                        type="text"
-                        value={fillValues[fi] ?? ''}
-                        disabled={localSubmitted}
-                        onChange={(e) =>
-                          setFillValues((v) => {
-                            const n = [...v];
-                            n[fi] = e.target.value;
-                            return n;
-                          })
-                        }
-                        onKeyDown={(e) => e.key === 'Enter' && submitFill()}
-                        placeholder={`#${fi + 1}`}
-                        className="mx-1 inline-block w-[120px] rounded-md border border-border bg-background px-2 py-1 text-center align-middle text-base"
-                      />
-                    )}
-                  </span>
-                ))}
+                {plainText(question.text)
+                  .split(/_{3,}/)
+                  .map((frag, fi) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: fragments are positional
+                    <span key={fi}>
+                      {frag}
+                      {fi < blankCount && (
+                        <input
+                          type="text"
+                          value={fillValues[fi] ?? ''}
+                          disabled={localSubmitted}
+                          onChange={(e) =>
+                            setFillValues((v) => {
+                              const n = [...v];
+                              n[fi] = e.target.value;
+                              return n;
+                            })
+                          }
+                          onKeyDown={(e) => e.key === 'Enter' && submitFill()}
+                          placeholder={`#${fi + 1}`}
+                          className="mx-1 inline-block w-[120px] rounded-md border border-border bg-background px-2 py-1 text-center align-middle text-base"
+                        />
+                      )}
+                    </span>
+                  ))}
               </p>
               <Button
                 type="button"

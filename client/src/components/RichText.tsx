@@ -1,5 +1,6 @@
 import DOMPurify from 'dompurify';
 import { type CSSProperties, useMemo } from 'react';
+import { splitFenced } from '@/helpers';
 import { cn } from '@/lib/utils';
 
 const TAGS = [
@@ -77,13 +78,31 @@ export function isRichHtml(value: string): boolean {
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** Normalise stored text (plain or HTML) to HTML for the editor. */
+const inlineCode = (line: string) => escapeHtml(line).replace(/`([^`\n]+)`/g, '<code>$1</code>');
+
+/** Normalise stored text (plain, legacy ```fenced``` markdown, or HTML) to HTML for the editor. */
 export function toRichHtml(value: string): string {
   if (isRichHtml(value)) return value;
-  return value
-    .split(/\n/)
-    .map((line) => `<p>${escapeHtml(line)}</p>`)
+  const segments = splitFenced(value);
+  if (!segments.length) return '<p></p>';
+  return segments
+    .map((seg) =>
+      seg.type === 'code'
+        ? `<pre><code>${escapeHtml(seg.content)}</code></pre>`
+        : seg.content
+            .split('\n')
+            .map((line) => `<p>${inlineCode(line)}</p>`)
+            .join(''),
+    )
     .join('');
+}
+
+/** Stored text (plain or rich HTML) as one line of plain text, for lists and previews. */
+export function plainText(value: string): string {
+  if (!isRichHtml(value)) return value;
+  const spaced = value.replace(/<\/(p|h[1-3]|li|blockquote|pre)>|<br\s*\/?>|<hr\s*\/?>/gi, ' ');
+  const text = new DOMParser().parseFromString(spaced, 'text/html').body.textContent ?? '';
+  return text.replace(/\s+/g, ' ').trim();
 }
 
 /** Renders rich-text HTML safely. Plain legacy text keeps its line breaks. */

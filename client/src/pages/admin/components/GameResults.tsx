@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ClosestGuessesList, LeaderboardList } from '@/components/game/LeaderboardList';
 import { QuestionDistribution } from '@/components/game/QuestionDistribution';
 import { MainContent } from '@/components/layout';
+import { QuestionText } from '@/components/QuestionText';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n';
@@ -79,7 +80,9 @@ export function GameResults({
 
       <Card className="mb-4 w-full max-w-4xl">
         <CardContent className="p-6">
-          <p className="mb-3 text-sm text-muted-foreground">{results.questionText}</p>
+          <div className="mb-3 text-sm text-muted-foreground">
+            <QuestionText text={results.questionText} />
+          </div>
           {revealed ? (
             <QuestionDistribution results={results} />
           ) : (

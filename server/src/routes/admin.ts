@@ -117,7 +117,6 @@ adminRouter.put('/config', requireSuperAdmin, (req: Request, res: Response) => {
     'streakMinimum',
     'streakBonusBase',
     'resultsAutoAdvanceSec',
-    'questionReadSec',
   ];
   const publicUrl = req.body.publicUrl as unknown;
   if (publicUrl !== undefined) {
@@ -204,7 +203,7 @@ async function insertQuestion(
   const media = normalizeQuestionMedia(q.mediaType, q.mediaUrl);
   const expMedia = normalizeQuestionMedia(q.explanationMediaType, q.explanationMediaUrl);
   await db.run(
-    'INSERT INTO questions (quiz_id, text, options, correct_index, base_score, time_sec, order_index, image_url, question_type, correct_answer, correct_indices, explanation, range_min, range_max, media_url, media_type, blanks, geo, tags, matches, explanation_image_url, explanation_media_url, explanation_media_type, wrong_others_score, ordering_partial_credit, manual_check) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    'INSERT INTO questions (quiz_id, text, options, correct_index, base_score, time_sec, order_index, image_url, question_type, correct_answer, correct_indices, explanation, range_min, range_max, media_url, media_type, blanks, geo, tags, matches, explanation_image_url, explanation_media_url, explanation_media_type, wrong_others_score, ordering_partial_credit, manual_check, read_sec) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     quizId,
     q.text,
     JSON.stringify(q.options ?? []),
@@ -236,6 +235,9 @@ async function insertQuestion(
       : null,
     q.questionType === 'ordering' && q.orderingPartialCredit === false ? 0 : null,
     q.questionType === 'open_text' && q.manualCheck === true ? 1 : null,
+    !isSlideType(q.questionType) && Number.isSafeInteger(q.readSec) && (q.readSec as number) >= 0
+      ? Math.min(q.readSec as number, 60)
+      : null,
   );
 }
 

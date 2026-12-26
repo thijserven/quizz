@@ -10,6 +10,23 @@ export function normalizeImageUrl(url?: string | null): string | undefined {
   return trimmed || undefined;
 }
 
+/**
+ * Reading time for a question shown alone before its choices appear: 3 words/s
+ * (180 wpm, slightly slower than the ~200-250 wpm average so a group can keep
+ * up) plus 2s to orient, 4s minimum, 30s maximum. Keep in sync with the client
+ * copy in client/src/helpers/index.ts (used for the studio hint).
+ */
+export function autoReadSec(text: string): number {
+  // Question text may be rich-text HTML: tags (and `___` blanks) aren't words.
+  const words = text
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/```\w*/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.min(30, Math.max(4, Math.ceil(words / 3) + 2));
+}
+
 export function normalizeOptionalText(text?: string | null): string | undefined {
   const trimmed = text?.trim();
   return trimmed || undefined;

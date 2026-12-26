@@ -88,6 +88,13 @@ export default {
 
   // QuestionTextEditor
   'Start typing your question…': 'Begin met het typen van je vraag…',
+  'Start typing your title…': 'Begin met het typen van je titel…',
+  'Reading time': 'Leestijd',
+  Auto: 'Auto',
+  'Auto: about {sec}s, based on the question length.':
+    'Auto: ongeveer {sec}s, op basis van de lengte van de vraag.',
+  'Seconds the question is shown alone before the answers appear.':
+    'Seconden dat de vraag alleen te zien is voordat de antwoorden verschijnen.',
   'More text…': 'Meer tekst…',
   'Remove block': 'Blok verwijderen',
   'language (optional)': 'taal (optioneel)',
@@ -95,6 +102,7 @@ export default {
   'your code…': 'jouw code…',
   Text: 'Tekst',
   'Code block': 'Codeblok',
+  'Inline code': 'Inline code',
 
   // questionOps
   'Current standings': 'Huidige ranglijst',

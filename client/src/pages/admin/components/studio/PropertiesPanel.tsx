@@ -1,4 +1,4 @@
-import { ListChecks, type LucideIcon, Timer, Trophy } from 'lucide-react';
+import { BookOpen, ListChecks, type LucideIcon, Timer, Trophy } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { IntegerInput } from '@/components/Input';
 import { MediaPicker } from '@/components/MediaPicker';
@@ -9,7 +9,7 @@ import { TagInput } from '@/components/TagInput';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { hasQuestionImage, isSlideType } from '@/helpers';
+import { autoReadSec, hasQuestionImage, isSlideType } from '@/helpers';
 import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { ImportQuestion } from '@/types';
@@ -32,6 +32,7 @@ interface Props {
 }
 
 const TIME_PRESETS = [10, 20, 30, 60, 90];
+const READ_PRESETS = [5, 10, 15, 20, 30];
 const POINT_PRESETS: { label: string; value: number }[] = [
   { label: 'Standard', value: 500 },
   { label: 'Double', value: 1000 },
@@ -111,6 +112,48 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
             value={q.timeSec ?? 20}
             onValueChange={(value) => onChange('timeSec', value)}
           />
+        </section>
+      )}
+
+      {/* Reading time: question alone before the answers show. Auto = from text length. */}
+      {!isSlide && (
+        <section>
+          <SectionTitle icon={BookOpen}>{t('Reading time')}</SectionTitle>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => onChange('readSec', undefined)}
+              className={chip(q.readSec === undefined)}
+            >
+              {t('Auto')}
+            </button>
+            {READ_PRESETS.map((sec) => (
+              <button
+                key={sec}
+                type="button"
+                onClick={() => onChange('readSec', sec)}
+                className={chip(q.readSec === sec)}
+              >
+                {sec}s
+              </button>
+            ))}
+          </div>
+          <IntegerInput
+            noMargin
+            className="mt-2"
+            min={0}
+            max={60}
+            placeholder={t('Auto')}
+            value={q.readSec ?? autoReadSec(q.text)}
+            onValueChange={(value) => onChange('readSec', value)}
+          />
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            {q.readSec === undefined
+              ? t('Auto: about {sec}s, based on the question length.', {
+                  sec: autoReadSec(q.text),
+                })
+              : t('Seconds the question is shown alone before the answers appear.')}
+          </p>
         </section>
       )}
 

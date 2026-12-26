@@ -99,6 +99,7 @@ export function questionOps(q: ImportQuestion, onChange: ChangeFn) {
       onChange('mediaType', undefined);
       onChange('mediaUrl', undefined);
       onChange('tags', undefined);
+      onChange('readSec', undefined);
       if (t === 'hand_raise') {
         if (q.timeSec === undefined || q.timeSec < 5) onChange('timeSec', 10);
         if (!q.baseScore) onChange('baseScore', 500);

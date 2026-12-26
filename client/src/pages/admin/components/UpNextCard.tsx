@@ -1,4 +1,5 @@
 import { Flag, Music, Presentation, Video } from 'lucide-react';
+import { plainText } from '@/components/RichText';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n';
 import type { NextPreview } from '../../../types';
@@ -42,7 +43,7 @@ export function UpNextCard({ preview }: { preview: NextPreview }) {
             )}
           </span>
         )}
-        <span className="w-full text-[1.05rem] font-semibold">{preview.text}</span>
+        <span className="w-full text-[1.05rem] font-semibold">{plainText(preview.text ?? '')}</span>
       </CardContent>
     </Card>
   );

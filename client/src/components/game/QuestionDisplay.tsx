@@ -29,6 +29,10 @@ interface Props {
   readLeft?: number;
   /** Host controls shown in the top row of the full-screen (stage) layouts. */
   actions?: ReactNode;
+  /** Show the image as large as possible, keeping the timer in view. */
+  imageZoomed?: boolean;
+  /** Host only: clicking the image toggles the zoom. Absent = image isn't clickable. */
+  onToggleImageZoom?: () => void;
 }
 
 /** Read-only view of the live question, shared by the host console and the big screen. */
@@ -43,6 +47,8 @@ export function QuestionDisplay({
   reading = false,
   readLeft = 0,
   actions,
+  imageZoomed = false,
+  onToggleImageZoom,
 }: Props) {
   const { t, tn } = useI18n();
   const showImage = hasQuestionImage(question.imageUrl);
@@ -58,6 +64,47 @@ export function QuestionDisplay({
     question.questionType === 'true_false' && question.options.length === 0
       ? [t('True'), t('False')]
       : question.options;
+
+  const imageClick = showImage && !question.mediaType ? onToggleImageZoom : undefined;
+
+  if (imageZoomed && showImage && !question.mediaType && !(stage && reading)) {
+    return (
+      <div className="fixed inset-0 z-[70] flex flex-col gap-3 bg-background p-3 md:p-5">
+        <div className="flex shrink-0 items-center gap-4">
+          <span className="mono-label shrink-0">
+            {t('Question {current} of {total}', {
+              current: question.questionIndex + 1,
+              total: question.totalQuestions,
+            })}
+          </span>
+          {reading ? (
+            <span className="flex-1 text-center text-sm font-semibold text-muted-foreground">
+              {t('Reading time: choices appear in {seconds}s', { seconds: readLeft })}
+            </span>
+          ) : (
+            <TimerBar
+              timeLeft={timeLeft}
+              totalSec={question.timeSec}
+              className="flex-1 gap-4"
+              silent={silent}
+            />
+          )}
+          <span className="shrink-0 text-muted-foreground">
+            {t('{answered} / {total} answered', { answered: answeredCount, total: totalPlayers })}
+          </span>
+          {actions && <div className="flex shrink-0 gap-2">{actions}</div>}
+        </div>
+        <div className="flex min-h-0 flex-1 items-center justify-center">
+          <QuestionImage
+            src={question.imageUrl}
+            alt={t('Question')}
+            className="q-compact-img"
+            onClick={onToggleImageZoom}
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (stage && reading) {
     return (
@@ -101,7 +148,11 @@ export function QuestionDisplay({
             {question.mediaType ? (
               <QuestionMedia url={question.mediaUrl} kind={question.mediaType} />
             ) : (
-              <QuestionImage src={question.imageUrl} className="q-compact-img" />
+              <QuestionImage
+                src={question.imageUrl}
+                className="q-compact-img"
+                onClick={imageClick}
+              />
             )}
           </div>
         )}
@@ -132,7 +183,11 @@ export function QuestionDisplay({
               <QuestionMedia url={question.mediaUrl} kind={question.mediaType} className="mb-5" />
             )
           : showImage && (
-              <QuestionImage src={question.imageUrl} className="question-image-host mb-5" />
+              <QuestionImage
+                src={question.imageUrl}
+                className="question-image-host mb-5"
+                onClick={imageClick}
+              />
             )}
 
         {/* Big centered question */}

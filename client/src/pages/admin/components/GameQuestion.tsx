@@ -14,6 +14,8 @@ interface Props {
   totalPlayers: number;
   /** Presentation mode: the big screen plays media and sound, not the host console. */
   presentationMode?: boolean;
+  imageZoomed: boolean;
+  onToggleImageZoom: () => void;
   onEndGame: () => void;
   onFinishQuestion: () => void;
   children?: ReactNode;
@@ -27,6 +29,8 @@ export function GameQuestion({
   answeredCount,
   totalPlayers,
   presentationMode,
+  imageZoomed,
+  onToggleImageZoom,
   onEndGame,
   onFinishQuestion,
   children,
@@ -58,6 +62,8 @@ export function GameQuestion({
             answeredCount={answeredCount}
             totalPlayers={totalPlayers}
             actions={controls}
+            imageZoomed={imageZoomed}
+            onToggleImageZoom={onToggleImageZoom}
           />
         </div>
       </div>
@@ -79,6 +85,9 @@ export function GameQuestion({
         totalPlayers={totalPlayers}
         hideMedia={presentationMode}
         silent={presentationMode}
+        actions={controls}
+        imageZoomed={imageZoomed}
+        onToggleImageZoom={onToggleImageZoom}
       />
     </MainContent>
   );

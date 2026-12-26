@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { MedalIcon } from '@/components/game/MedalIcon';
 import { MainContent, Page, PageLoading, Subtitle } from '@/components/layout';
 import { StatusBadge } from '@/components/StatusBadge';
+import { plainText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { fmtDateTime, fmtNumber, useI18n } from '@/i18n';
@@ -122,8 +123,8 @@ export default function SessionDetail() {
                   <div key={q.id} className="mb-4">
                     <div className="mb-1 flex items-center justify-between">
                       <span className="text-sm font-semibold">
-                        {t('Q{n}', { n: qi + 1 })}: {q.text.slice(0, 60)}
-                        {q.text.length > 60 ? '…' : ''}
+                        {t('Q{n}', { n: qi + 1 })}: {plainText(q.text).slice(0, 60)}
+                        {plainText(q.text).length > 60 ? '…' : ''}
                       </span>
                       <span className="text-xs text-muted-foreground">
                         {correct}/{players.length} ({pct}%)

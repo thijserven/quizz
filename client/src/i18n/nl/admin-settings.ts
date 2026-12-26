@@ -56,9 +56,6 @@ export default {
   'Default timing and session limits for new games.':
     'Standaardtijden en limieten voor nieuwe spellen.',
   'Question time (seconds)': 'Vraagtijd (seconden)',
-  'Reading time (seconds)': 'Leestijd (seconden)',
-  'Question shown alone before the choices and timer appear. 0 = off.':
-    'Vraag wordt eerst alleen getoond voordat de antwoorden en timer verschijnen. 0 = uit.',
   'Max players per session': 'Max. spelers per spel',
   'Results screen': 'Resultaatscherm',
   'How long to show results before auto-advancing. Set to 0 for manual-only (admin clicks Next).':

@@ -85,8 +85,8 @@ export function isImageUrl(value?: string | null): value is string {
 }
 
 // Fenced code block: ```lang\n…code…\n``` (lang optional). Single source of
-// truth for both the game renderer (QuestionText) and the studio block editor
-// (QuestionTextEditor) so their split semantics can't drift apart.
+// truth for both the game renderer (QuestionText) and the rich-text editor's
+// legacy-markdown upgrade (toRichHtml) so their split semantics can't drift apart.
 const FENCE = /```([a-zA-Z0-9+#.-]*)\n?([\s\S]*?)```/g;
 
 export interface FencedSegment {
@@ -277,6 +277,21 @@ export function tagChipStyle(tag: string): {
 }
 
 /** Count the `___` blank markers (3+ underscores) in fill-in-the-blank text. */
+/**
+ * Reading time the game picks when a question has no explicit one: 3 words/s
+ * plus 2s, 4–30s. Mirrors `autoReadSec` in server/src/utils.ts.
+ */
+export function autoReadSec(text: string): number {
+  // Question text may be rich-text HTML: tags (and `___` blanks) aren't words.
+  const words = text
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/```\w*/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.min(30, Math.max(4, Math.ceil(words / 3) + 2));
+}
+
 export function countBlanks(text: string): number {
   return (text.match(/_{3,}/g) ?? []).length;
 }
@@ -416,6 +431,7 @@ export function mapDbQuestionToImport(q: {
   wrong_others_score?: number | null;
   ordering_partial_credit?: number | null;
   manual_check?: number | null;
+  read_sec?: number | null;
 }): QuestionWithKey {
   return withKey({
     text: q.text,
@@ -442,6 +458,7 @@ export function mapDbQuestionToImport(q: {
     wrongOthersScore: q.wrong_others_score ?? undefined,
     orderingPartialCredit: q.ordering_partial_credit === 0 ? false : undefined,
     manualCheck: q.manual_check === 1 ? true : undefined,
+    readSec: q.read_sec ?? undefined,
   });
 }
 

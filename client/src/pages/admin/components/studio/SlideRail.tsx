@@ -2,6 +2,7 @@ import { Copy, GripVertical, MoreHorizontal, Plus, Trash2 } from 'lucide-react';
 import { DropdownMenu } from 'radix-ui';
 import type { QuestionWithKey } from '@/helpers';
 import { isSlideType, quadColor } from '@/helpers';
+import { plainText } from '@/components/RichText';
 import { usePointerReorder } from '@/hooks/usePointerReorder';
 import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
@@ -106,7 +107,8 @@ export function SlideRail({
                       : 'mb-2 min-h-[2.2em] text-[0.7rem]',
                   )}
                 >
-                  {q.text || (isSlideType(type) ? t('Untitled slide') : t('Untitled question'))}
+                  {plainText(q.text) ||
+                    (isSlideType(type) ? t('Untitled slide') : t('Untitled question'))}
                 </div>
                 {!isSlideType(type) && (
                   <div className="grid grid-cols-2 gap-1">

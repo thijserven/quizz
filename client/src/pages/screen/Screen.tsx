@@ -64,6 +64,7 @@ export default function Screen() {
   const [online, setOnline] = useState(true);
   const [unlocked, setUnlocked] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [imageZoomed, setImageZoomed] = useState(false);
 
   const questionTimer = useQuestionClock();
 
@@ -143,9 +144,12 @@ export default function Screen() {
   useSocketEvent<QuestionPayload>('game:question', (data) => {
     if (question?.questionId !== data.questionId) setAnsweredCount(0);
     setQuestion(data);
+    setImageZoomed(false);
     setPhase('question');
     questionTimer.begin(data);
   });
+
+  useSocketEvent<{ zoomed: boolean }>('game:image-zoom', (data) => setImageZoomed(data.zoomed));
 
   useSocketEvent<SlidePayload>('game:slide', (data) => {
     setSlide(data);
@@ -221,6 +225,7 @@ export default function Screen() {
             timeLeft={questionTimer.seconds}
             reading={questionTimer.reading}
             readLeft={questionTimer.readLeft}
+            imageZoomed={imageZoomed}
             answeredCount={answeredCount}
             totalPlayers={totalPlayers || players.length}
           />

@@ -27,7 +27,7 @@ import type {
   QuestionType,
   QuizIntro,
 } from '../types';
-import { normalizeImageUrl } from '../utils';
+import { autoReadSec, normalizeImageUrl } from '../utils';
 import {
   type ActiveSession,
   activeSessions,
@@ -351,6 +351,21 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
         showResults(io, state, currentQ.id);
       }
     });
+
+    // ─── Admin: zoom the question image on the big screen ─────────────────────
+    socket.on(
+      'admin:image-zoom',
+      async (data: { sessionId: number; token: string; zoomed: boolean }) => {
+        const auth = await requireAdminAuth(socket, data.token, data.sessionId);
+        if (!auth) return;
+
+        const state = getStateBySessionId(data.sessionId);
+        if (!state || state.status !== 'active' || state.questionPhase !== 'question') return;
+
+        state.imageZoomed = data.zoomed === true;
+        io.to(`screen:${state.sessionId}`).emit('game:image-zoom', { zoomed: state.imageZoomed });
+      },
+    );
 
     // ─── Admin: end game ──────────────────────────────────────────────────────
     socket.on('admin:end-game', async (data: { sessionId: number; token: string }) => {
@@ -1410,6 +1425,7 @@ function restoreQuestionPhase(socket: Socket, state: ActiveSession, locale: stri
       remainingSec(state.questionStartedAt, readSec + originalTimeSec),
     ),
   });
+  if (state.imageZoomed) socket.emit('game:image-zoom', { zoomed: true });
 }
 
 /**
@@ -1591,6 +1607,7 @@ function sendQuestion(io: SocketServer, state: ActiveSession, index: number): vo
   state.playerFiftyFiftyIndices = new Map();
   state.handRaise = null;
   state.grading = null;
+  state.imageZoomed = false;
 
   const q = state.questions[index];
   state.currentQuestionIndex = index;
@@ -2129,6 +2146,11 @@ function originalToSlot(q: DbQuestion, answerSeed: number, index: number): numbe
   return inv[index] ?? index;
 }
 
+/** Per-question reading time; unset = auto from the question length. */
+function readSecFor(q: DbQuestion): number {
+  return Math.max(0, Math.min(60, q.read_sec ?? autoReadSec(q.text)));
+}
+
 function buildQuestionPayload(
   q: DbQuestion,
   index: number,
@@ -2143,7 +2165,8 @@ function buildQuestionPayload(
     options: JSON.parse(q.options) as string[],
     timeSec: q.time_sec,
     // Reading phase: players see the question alone first, then choices + timer.
-    readSec: Math.max(0, Math.min(30, Math.round(config.questionReadSec ?? 0))),
+    // Derived from the base-locale question so every locale shares one window.
+    readSec: readSecFor(questions[index] ?? q),
     imageUrl: normalizeImageUrl(q.image_url),
     questionType: q.question_type,
     mediaUrl: q.media_url ?? undefined,

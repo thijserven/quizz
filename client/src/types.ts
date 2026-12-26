@@ -74,6 +74,7 @@ export interface Question {
   wrong_others_score?: number | null;
   ordering_partial_credit?: number | null;
   manual_check?: number | null;
+  read_sec?: number | null;
   range_min?: number;
   range_max?: number;
   question_type: QuestionType;
@@ -338,6 +339,8 @@ export interface ImportQuestion {
   orderingPartialCredit?: boolean;
   /** open_text: the host marks each answer right/wrong by hand. */
   manualCheck?: boolean;
+  /** Seconds the question is shown alone before the answers appear. Unset = auto from the text length. */
+  readSec?: number;
 }
 
 export interface ImportPayload {
@@ -396,6 +399,5 @@ export interface AppConfig {
   streakMinimum: number;
   streakBonusBase: number;
   resultsAutoAdvanceSec: number;
-  questionReadSec?: number;
   publicUrl: string;
 }

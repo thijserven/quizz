@@ -310,6 +310,11 @@ const QUIZ_IMPORT_SCHEMA_OBJECT = {
           description:
             'open_text only: true = the host marks each typed answer right or wrong by hand after the question (correctAnswer then optional, shown to the host as a hint); default false = auto-graded against correctAnswer',
         },
+        readSec: {
+          type: 'integer',
+          description:
+            'Seconds the question is shown alone before the answers appear (0-60). Omit for auto: based on the length of the question text at a normal reading pace',
+        },
         rangeMin: { type: 'number', description: 'closest_to slider minimum' },
         rangeMax: { type: 'number', description: 'closest_to slider maximum' },
         mediaUrl: {

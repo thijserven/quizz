@@ -1505,6 +1505,34 @@
 .rich-text a {
   text-decoration: underline;
 }
+.rich-text code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  font-weight: 500;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.08em 0.35em;
+}
+.rich-text pre {
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  overflow-x: auto;
+  white-space: pre;
+}
+.rich-text pre code {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
 .rich-text mark {
   color: inherit;
   border-radius: 0.2em;

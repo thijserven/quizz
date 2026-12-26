@@ -21,7 +21,7 @@
       "baseScore": 500,
       "timeSec": 20,
       "imageUrl": "/media/rules.jpg",
-      "explanation": "<ol><li><p>Telefoons mogen alleen gebruikt worden om antwoorden op de vragen in te vullen.</p></li><li><p>Hoe sneller je antwoordt hoe meer bonus punten er verdient worden.</p></li><li><p>Bij vraagtypes wat geen multiple-choice zijn vergeet niet op het einde op de knop: <strong><u>INDIENEN</u></strong> te klikken om je antwoord vast te zetten.</p></li></ol><p></p>",
+      "explanation": "<ol><li><p>Telefoons mogen alleen gebruikt worden om antwoorden op de vragen in te vullen.</p></li><li><p>Snelheid speelt ook een rol! Het snelste team wat de vraag correct beantwoord krijgt <strong><u>200 bonus</u></strong> punten. De snelste teams daarna krijgen ook bonus punten maar steeds minder.</p></li><li><p>Bij vraagtypes wat geen multiple-choice zijn vergeet niet op het einde op de knop: <strong><u>INDIENEN</u></strong> te klikken om je antwoord vast te zetten.</p></li></ol><p></p>",
       "questionType": "title_slide"
     },
     {
@@ -169,14 +169,14 @@
       "baseScore": 500,
       "timeSec": 20,
       "imageUrl": "/media/waar_kaart.jpg",
-      "explanation": "<p>Markeer op de kaart waar de locatie op de afbeelding is. Hoe dichter je bij de juiste locatie komt hoe meer punten je verdient! </p>",
+      "explanation": "<ul><li><p><strong><u>Markeer op de kaart</u></strong> waar de locatie op de afbeelding is. </p></li><li><p>Je kan de locatie op enkele meters nauwkeurig invullen.</p></li><li><p>Hoe dichter je bij de juiste locatie komt hoe meer punten je verdient!</p></li><li><p>Hoe <strong><u>sneller</u></strong> je antwoord hoe meer punten je verdient!</p></li><li><p>Vergeet na het plaatsen van de marker niet om op de knop: <strong><u>INDIENEN</u></strong> te tikken!</p></li></ul><p></p>",
       "questionType": "title_slide"
     },
     {
       "text": "Waar op de kaart is dit?",
       "options": [],
       "correctIndex": 0,
-      "baseScore": 500,
+      "baseScore": 1000,
       "timeSec": 60,
       "imageUrl": "/media/eiffel.jpg",
       "explanation": "<p><strong><u>De Eiffeltoren</u></strong></p><p>Parijs, 🇫🇷 Frankrijk</p><p></p>",
@@ -190,7 +190,7 @@
       "text": "Waar op de kaart is dit?",
       "options": [],
       "correctIndex": 0,
-      "baseScore": 500,
+      "baseScore": 1000,
       "timeSec": 60,
       "imageUrl": "/media/santa_village.jpg",
       "explanation": "<p><strong><u>Santa Village</u></strong></p><p>Joulupukin Pajakyla, 🇫🇮 Finland</p><p></p>",
@@ -204,7 +204,7 @@
       "text": "Waar op de kaart is dit?",
       "options": [],
       "correctIndex": 0,
-      "baseScore": 500,
+      "baseScore": 1000,
       "timeSec": 60,
       "imageUrl": "/media/sphere.jpg",
       "explanation": "<p><strong><u>The Sphere</u></strong></p><p>Las Vegas, 🇺🇸 Verenigde Staten</p><p></p>",
@@ -218,7 +218,7 @@
       "text": "Waar op de kaart is dit?",
       "options": [],
       "correctIndex": 0,
-      "baseScore": 500,
+      "baseScore": 1000,
       "timeSec": 60,
       "imageUrl": "/media/winter_efteling.avif",
       "explanation": "<p><strong><u>Langnek (Efteling)</u></strong></p><p>Kaatsheuvel, 🇳🇱 Nederland</p><p></p>",
@@ -232,7 +232,7 @@
       "text": "Waar op de kaart is dit?",
       "options": [],
       "correctIndex": 0,
-      "baseScore": 500,
+      "baseScore": 1000,
       "timeSec": 60,
       "imageUrl": "/media/opera_house.jpg",
       "explanation": "<p><strong><u>Opera House</u></strong></p><p>Sydney, 🇦🇺 Australië</p><p></p>",
@@ -275,7 +275,7 @@
       "wrongOthersScore": 200
     },
     {
-      "text": "Wat is natuurkundig gezien de koudst mogelijke temperatuur in graden celsius (°C)?",
+      "text": "<p>Wat is natuurkundig gezien de koudst mogelijke temperatuur in graden celsius (°C)?</p>",
       "options": [],
       "correctIndex": 0,
       "baseScore": 500,
@@ -669,7 +669,8 @@
       "timeSec": 30,
       "imageUrl": "/media/grinch.webp",
       "questionType": "open_text",
-      "correctAnswer": "How the Grinch Stole Christmas"
+      "correctAnswer": "How the Grinch Stole Christmas",
+      "manualCheck": true
     },
     {
       "text": "Uit welke film of serie is dit screenshot?",
@@ -679,7 +680,8 @@
       "timeSec": 30,
       "imageUrl": "/media/elf.webp",
       "questionType": "open_text",
-      "correctAnswer": "Elf"
+      "correctAnswer": "Elf",
+      "manualCheck": true
     },
     {
       "text": "Uit welke film of serie is dit screenshot?",
@@ -689,7 +691,8 @@
       "timeSec": 30,
       "imageUrl": "/media/carnaval.jpg",
       "questionType": "open_text",
-      "correctAnswer": "Carnaval"
+      "correctAnswer": "Carnaval",
+      "manualCheck": true
     },
     {
       "text": "Uit welke film of serie is dit screenshot?",
@@ -699,7 +702,8 @@
       "timeSec": 30,
       "imageUrl": "/media/homealone.jpg",
       "questionType": "open_text",
-      "correctAnswer": "Home Alone"
+      "correctAnswer": "Home Alone",
+      "manualCheck": true
     },
     {
       "text": "Uit welke film of serie is dit screenshot?",
@@ -709,7 +713,8 @@
       "timeSec": 30,
       "imageUrl": "/media/polarexpr.jpg",
       "questionType": "open_text",
-      "correctAnswer": "The Polar Express"
+      "correctAnswer": "The Polar Express",
+      "manualCheck": true
     },
     {
       "text": "Uit welke film of serie is dit screenshot?",
@@ -719,7 +724,8 @@
       "timeSec": 30,
       "imageUrl": "/media/doomsaday.jpg",
       "questionType": "open_text",
-      "correctAnswer": "Avengers Doomsday"
+      "correctAnswer": "Avengers Doomsday",
+      "manualCheck": true
     },
     {
       "text": "Uit welke film of serie is dit screenshot?",
@@ -729,7 +735,8 @@
       "timeSec": 30,
       "imageUrl": "/media/shrek.jpg",
       "questionType": "open_text",
-      "correctAnswer": "Shrek"
+      "correctAnswer": "Shrek",
+      "manualCheck": true
     },
     {
       "text": "Uit welke film of serie is dit screenshot?",
@@ -739,7 +746,8 @@
       "timeSec": 30,
       "imageUrl": "/media/loveactually.webp",
       "questionType": "open_text",
-      "correctAnswer": "Love Actually"
+      "correctAnswer": "Love Actually",
+      "manualCheck": true
     },
     {
       "text": "Uit welke film of serie is dit screenshot?",
@@ -749,7 +757,8 @@
       "timeSec": 30,
       "imageUrl": "/media/narnia.jpg",
       "questionType": "open_text",
-      "correctAnswer": "Narnia"
+      "correctAnswer": "Narnia",
+      "manualCheck": true
     },
     {
       "text": "Uit welke film of serie is dit screenshot?",
@@ -759,7 +768,8 @@
       "timeSec": 30,
       "imageUrl": "/media/ebenezer.webp",
       "questionType": "open_text",
-      "correctAnswer": "Ebenezer"
+      "correctAnswer": "Ebenezer",
+      "manualCheck": true
     },
     {
       "text": "🎶 Vertaal het liedje 💬",
@@ -770,6 +780,176 @@
       "imageUrl": "/media/elfsing.avif",
       "explanation": "<ul><li><p>Jullie zien dadelijk een stukje van de songteksten van bekende nummers vertaald naar een andere taal dan het origineel.</p></li><li><p>Raad de artiest en de titel van het lied.</p></li><li><p>Per vraag zijn er <strong><u>500 punten voor de juiste titel</u></strong>.</p></li></ul><p></p>",
       "questionType": "title_slide"
+    },
+    {
+      "text": "<p>🇳🇱 Raad de vlag 🇳🇱</p>",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 20,
+      "imageUrl": "/media/flags.webp",
+      "explanation": "<ul><li><p>Bij welk land hoort de vlag die je ziet?</p></li></ul><ul><li><p><strong><u>500</u></strong> punten per juist antwoord</p></li></ul><p></p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Duitsland", "Oostenrijk", "Zimbabwe", "België"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/de.webp",
+      "explanation": "<p><strong><u>Duitsland</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Zweden", "Finland", "Noorwegen", "Litouwen"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/swe.webp",
+      "explanation": "<p><strong><u>Zweden</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Turkije", "Marokko", "Egypte", "Cyprus"],
+      "correctIndex": 1,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/maroc.webp",
+      "explanation": "<p><strong><u>Marokko</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Nederland", "Luxemburg", "Frankrijk", "Lichtenstein"],
+      "correctIndex": 1,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/lxm.webp",
+      "explanation": "<p><strong><u>Luxemburg</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Niger", "India", "Pakistan", "Madagascar"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/niger.webp",
+      "explanation": "<p><strong><u>Niger</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Engeland", "Groenland", "Georgië", "Guernsey"],
+      "correctIndex": 2,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/georgie.webp",
+      "explanation": "<p><strong><u>Georgië</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Indonesië", "Polen", "Monaco", "Vaticaanstad"],
+      "correctIndex": 2,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/mon.webp",
+      "explanation": "<p><strong><u>Monaco</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Venezuela", "Colombia", "Mexico", "Equador"],
+      "correctIndex": 3,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/equa.webp",
+      "explanation": "<p><strong><u>Equador</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Australië", "Nieuw Zeeland", "Amerikaans Samoa", "Guam"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/aus.webp",
+      "explanation": "<p><strong><u>Australië</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
+    },
+    {
+      "text": "<p>Van welk land is deze vlag?</p>",
+      "options": ["Tsjaad", "Roemenië", "Andorra", "Turkije"],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "imageUrl": "/media/tsjaad.webp",
+      "explanation": "<p><strong><u>Tsjaad</u></strong></p>",
+      "questionType": "multiple_choice",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ],
+      "readSec": 3
     },
     {
       "text": "Welk liedje is dit?\n```\nHet is die door de middernachtzon\nGekuste huid onder de ronde hemel \nZo, liggend op jouw borst\nHoud me vast, alsof ik de steentjes in je hand ben\nInitialen in het zand, ja\nDe zomer is nog niet voorbij\nNaakt zwemmen, met je hart wijd open\nDat is nu mijn favoriete moment\nWe hoeven het aan niemand te vertellen\nEen eindeloze middernachtzon\nEindeloze middernachtzon\n```",
@@ -785,7 +965,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "Welk liedje is dit?\n```\nJe mag dansen, je mag swingen\nJe beleeft de tijd van je leven\nOoh, kijk dat meisje, zie haar daar staan\nHelemaal opgaand in de dansende koningin\n```",
@@ -801,7 +982,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "Welk liedje is dit?\n```\nDo you have a moment for me?\nMake some time for me free\nEvery hour of the day\nI keep thinking of your smile\nOnly you make me happy\n```",
@@ -817,7 +999,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "Welk liedje is dit?\n```\nOh, ik wil met iemand dansen\nIk wil de hitte voelen met iemand\nJa, ik wil met iemand dansen\nMet iemand die van me houdt\n```",
@@ -833,7 +1016,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "Welk liedje is dit?\n```\nOh, schat, geef me nog één kans (om je te laten zien dat ik van je houd)\nWil je me alsjeblieft weer in je hart toelaten?\nOh, lieverd, ik was blind toen ik je liet gaan (je liet gaan, schat)\nMaar nu ik je in zijn armen zie (wil ik je terug)\n```",
@@ -849,7 +1033,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "Welk liedje is dit?\n```\nYou ask if I’d like a cigarette\nIt’s two in the morning; we’re lying on the bed\nIn a hotel in a city where no one can hear us\nWhere no one knows us and no one disturbs us\nOn the floor lies an empty bottle of wine\nAnd articles of clothing that could be yours or mine\nA dim, soft light, the radio playing low\nAnd this night has everything I could ever ask for in a night\n```",
@@ -865,7 +1050,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "Welk liedje is dit?\n```\nYes, if I could go back in time, I’d do it with you\nI haven’t seen you in so long—how have you been?\nYou haven’t changed a bit\nOh, it feels familiar right away\nIf I could go back in time, I’d do it with you\n```",
@@ -881,7 +1067,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "Welk liedje is dit?\n```\nDo you have some time for me?\nThen I’ll sing a song for you\nAbout 99 balloons\nOn their way toward the horizon\nAre you perhaps thinking of me right now?\nThen I’ll sing a song for you\nAbout 99 balloons\nAnd how something like this can come from something like that\n```",
@@ -897,7 +1084,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "Welk liedje is dit?\n```\nBreathless through the night\nFeel what love does to us\nBreathless, steady-headed\nA grand spectacle for the two of us (wooh)\nToday we are eternal, a thousand feelings of joy\nEverything I am, I share with you\nWe are inseparable, immortal in a way\nCome, take my hand and walk with me\n```",
@@ -913,7 +1101,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "Welk liedje is dit?\n```\nWaar is je vader?\nZeg eens, waar is je vader?\nZonder dat hij ook maar een woord hoeft te zeggen\nWeet hij wat er mis is\nAch, lieve vader\nZeg eens, waar houd je je schuil?\nIk heb vast wel\nMijn vingers wel duizend keer geteld, hé\n\nWaar ben je, pap – waar ben je?\nWaar ben je, pap – waar ben je?\nWaar ben je, pap – waar ben je?\nWaar ben je, waar ben je, waar – pap – waar ben je?\n```",
@@ -929,7 +1118,8 @@
       "blanks": [
         ["Midnight Sun", "midnight sun"],
         ["Zara Larsson", "zara larsson"]
-      ]
+      ],
+      "manualCheck": true
     },
     {
       "text": "🔗 Maak de matches 🔗",
@@ -941,6 +1131,16 @@
       "explanation": "<ul><li><p>Welke items horen bij elkaar?</p></li><li><p>Kijk goed wat de relaties tussen de 2 kolommen zijn!</p></li><li><p>Voor alle vragen in de categorie worden de <span style=\"color: rgb(255, 167, 0);\"><strong><u>punten verdubbeld</u></strong></span>!</p></li></ul><p></p>",
       "questionType": "title_slide",
       "matches": ["", "", "", ""]
+    },
+    {
+      "text": "Welke items horen bij elkaar?",
+      "options": ["Zoet", "Zout", "Zuur", "Umami", "Bitter"],
+      "correctIndex": 0,
+      "baseScore": 1000,
+      "timeSec": 90,
+      "explanation": "<p>Smaken &amp; eten die die smaak hebben</p>",
+      "questionType": "matching",
+      "matches": ["Honing", "Chips", "Citroen", "Sojasaus", "Koffie"]
     },
     {
       "text": "Welke woorden horen bij elkaar?",
@@ -974,13 +1174,13 @@
     },
     {
       "text": "Welke items horen bij elkaar?",
-      "options": ["Zoet", "Zout", "Zuur", "Umami", "Bitter"],
+      "options": ["Nederland", "Verenigde Staten", "Zuid-Korea", "China", "Japan", "Mexico"],
       "correctIndex": 0,
       "baseScore": 1000,
       "timeSec": 90,
-      "explanation": "<p>Smaken &amp; eten die die smaak hebben</p>",
+      "explanation": "<p>Artiesten naam &amp; echte naam</p>",
       "questionType": "matching",
-      "matches": ["Honing", "Chips", "Citroen", "Sojasaus", "Koffie"]
+      "matches": ["Euro", "Dollar", "Won", "Yuan", "Yen", "Peso"]
     },
     {
       "text": "Welke items horen bij elkaar?",
@@ -1065,23 +1265,6 @@
         "Tequilla, sinaasappelsap, grenadinesiroop",
         "Wodka, gemberbier, limoensap",
         "Wodka, passievrucht, vanillelikeur, limoensap"
-      ]
-    },
-    {
-      "text": "Welke items horen bij elkaar?",
-      "options": ["Lady Gaga", "Bruno Mars", "Elton John", "Snoop Dogg", "Marilyn Monroe", "P!nk"],
-      "correctIndex": 0,
-      "baseScore": 1000,
-      "timeSec": 90,
-      "explanation": "<p>Artiesten naam &amp; echte naam</p>",
-      "questionType": "matching",
-      "matches": [
-        "Stefani Germanotta",
-        "Peter Gene Hernandez",
-        "Reginald Keneth Dwight",
-        "Calvin Broadus",
-        "Norma Jeane Mortenson",
-        "Alecia Beth Moore"
       ]
     }
   ]

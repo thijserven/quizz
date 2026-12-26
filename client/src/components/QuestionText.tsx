@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
+import { isRichHtml, RichText } from '@/components/RichText';
 import { splitFenced } from '@/helpers';
 
 // Inline code: `code` (single line, no backticks inside)
@@ -29,10 +30,12 @@ function renderInline(text: string, keyBase: string): ReactNode[] {
  * Renders question text with markdown-style code support:
  *   - fenced ```blocks``` become <pre> code blocks (whitespace preserved)
  *   - `inline` spans become <code>
- * Everything else renders as plain text. No wrapper element — drops straight
- * into whatever container already styles the question.
+ * Text saved by the rich text editor (HTML) is sanitised and rendered as such.
+ * Everything else renders as plain text. Plain text has no wrapper element —
+ * drops straight into whatever container already styles the question.
  */
 export function QuestionText({ text }: { text: string }) {
+  if (isRichHtml(text)) return <RichText html={text} />;
   const parts: ReactNode[] = splitFenced(text).map((seg, i) =>
     seg.type === 'code' ? (
       // biome-ignore lint/suspicious/noArrayIndexKey: static per render
