@@ -21,6 +21,7 @@ import type {
   SlidePayload,
 } from '@/types';
 import { CountdownScreen } from '../play/components/CountdownScreen';
+import { GradingWaitScreen } from '../play/components/GradingWaitScreen';
 import { ScreenEnded } from './components/ScreenEnded';
 import { ScreenLobby } from './components/ScreenLobby';
 import { ScreenResults } from './components/ScreenResults';
@@ -35,7 +36,8 @@ interface ScreenState {
   quizIntro?: QuizIntro;
 }
 
-type Phase = 'connecting' | 'lobby' | 'countdown' | 'question' | 'results' | 'slide' | 'ended';
+type Phase =
+  'connecting' | 'lobby' | 'countdown' | 'question' | 'grading' | 'results' | 'slide' | 'ended';
 
 function toggleFullscreen() {
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
@@ -133,6 +135,11 @@ export default function Screen() {
     setPhase('countdown');
   });
 
+  useSocketEvent<unknown>('game:grading-wait', () => {
+    setPhase('grading');
+    questionTimer.stop();
+  });
+
   useSocketEvent<QuestionPayload>('game:question', (data) => {
     if (question?.questionId !== data.questionId) setAnsweredCount(0);
     setQuestion(data);
@@ -219,6 +226,7 @@ export default function Screen() {
           />
         </div>
       )}
+      {phase === 'grading' && <GradingWaitScreen />}
       {phase === 'results' && results && <ScreenResults results={results} />}
       {phase === 'slide' && slide && (
         <div className="flex flex-1 flex-col justify-center p-4 lg:p-8">

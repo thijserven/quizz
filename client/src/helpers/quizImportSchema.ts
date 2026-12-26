@@ -305,6 +305,11 @@ const QUIZ_IMPORT_SCHEMA_OBJECT = {
           description:
             'ordering only: false = points only when the whole order is right; default true = points per item in its correct position',
         },
+        manualCheck: {
+          type: 'boolean',
+          description:
+            'open_text only: true = the host marks each typed answer right or wrong by hand after the question (correctAnswer then optional, shown to the host as a hint); default false = auto-graded against correctAnswer',
+        },
         rangeMin: { type: 'number', description: 'closest_to slider minimum' },
         rangeMax: { type: 'number', description: 'closest_to slider maximum' },
         mediaUrl: {

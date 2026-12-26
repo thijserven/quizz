@@ -316,7 +316,7 @@ export function validateQuizQuestions(questions: ImportQuestion[]): string | nul
     if (!q.text.trim()) {
       return translate('Question {n} has no text', { n: i + 1 });
     }
-    if (type === 'open_text' && !q.correctAnswer?.trim()) {
+    if (type === 'open_text' && !q.manualCheck && !q.correctAnswer?.trim()) {
       return translate('Question {n} needs a correct answer', { n: i + 1 });
     }
     if (
@@ -415,6 +415,7 @@ export function mapDbQuestionToImport(q: {
   tags?: string[] | null;
   wrong_others_score?: number | null;
   ordering_partial_credit?: number | null;
+  manual_check?: number | null;
 }): QuestionWithKey {
   return withKey({
     text: q.text,
@@ -440,6 +441,7 @@ export function mapDbQuestionToImport(q: {
     tags: q.tags ?? undefined,
     wrongOthersScore: q.wrong_others_score ?? undefined,
     orderingPartialCredit: q.ordering_partial_credit === 0 ? false : undefined,
+    manualCheck: q.manual_check === 1 ? true : undefined,
   });
 }
 

@@ -155,7 +155,9 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
           leaderboard: buildLeaderboard(players, state.playerAvatars),
         });
       } else if (session.status === 'active') {
-        if (state.questionPhase === 'results' && state.lastResultsPayload) {
+        if (state.questionPhase === 'grading' && state.grading) {
+          await emitGrading(io, state);
+        } else if (state.questionPhase === 'results' && state.lastResultsPayload) {
           restoreResultsPhase(socket, state, 'base');
           emitNextPreview(io, state);
         } else if (await restoreSlide(socket, state, 'base', true)) {
@@ -241,6 +243,10 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
       });
 
       if (session.status !== 'active') return;
+      if (state.questionPhase === 'grading') {
+        socket.emit('game:grading-wait', { questionId: state.grading?.questionId });
+        return;
+      }
       if (state.questionPhase === 'results' && state.lastResultsPayload) {
         restoreResultsPhase(socket, state, 'base');
         return;
@@ -310,6 +316,8 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
 
       const state = getStateBySessionId(data.sessionId);
       if (!state || state.status !== 'active') return;
+      // Answers are still being checked: the host must finish that first.
+      if (state.grading) return;
 
       // Cancel auto-advance timer if admin manually advances
       if (state.resultsTimer) {
@@ -825,6 +833,10 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
             state.correctAnswerCount.set(questionId, correctCount + 1);
             score += streak.bonus;
           }
+        } else if (currentQ.question_type === 'open_text' && currentQ.manual_check === 1) {
+          // Graded by the host after the question; score, streak and speed bonus happen then.
+          newStreak = state.playerStreaks.get(playerId) ?? 0;
+          if (!(chosenText ?? '').trim()) return;
         } else {
           if (currentQ.question_type === 'open_text') {
             const submitted = (chosenText ?? '').toLowerCase().trim();
@@ -1051,6 +1063,95 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
       },
     );
 
+    // ─── Admin: mark one open answer right/wrong (manual check) ─────────────────
+    socket.on(
+      'admin:grade-answer',
+      async (data: {
+        sessionId: number;
+        token: string;
+        questionId: number;
+        playerId: number;
+        correct: boolean | null;
+      }) => {
+        const auth = await requireAdminAuth(socket, data.token, data.sessionId);
+        if (!auth) return;
+
+        const state = getStateBySessionId(data.sessionId);
+        const g = state?.grading;
+        if (!state || !g || g.finishing || g.questionId !== data.questionId) return;
+        if (typeof data.correct === 'boolean') g.verdicts.set(data.playerId, data.correct);
+        else g.verdicts.delete(data.playerId);
+        await emitGrading(io, state);
+      },
+    );
+
+    // ─── Admin: finish the manual check, score the answers, show results ────────
+    socket.on('admin:grading-finish', async (data: { sessionId: number; token: string }) => {
+      const auth = await requireAdminAuth(socket, data.token, data.sessionId);
+      if (!auth) return;
+
+      const state = getStateBySessionId(data.sessionId);
+      const g = state?.grading;
+      if (!state || !g || g.finishing) return;
+      const q = state.questions.find((x) => x.id === g.questionId);
+      if (!q) return;
+      // Set before any await so a double click can't score twice.
+      g.finishing = true;
+
+      const answers = await db.all<Array<{ player_id: number; chosen_index: number }>>(
+        'SELECT player_id, chosen_index FROM answers WHERE session_id = ? AND question_id = ? ORDER BY answer_order',
+        state.sessionId,
+        q.id,
+      );
+      const totalPlayers = Math.max(state.playerSockets.size, 1);
+      let correctCount = 0;
+      for (const a of answers) {
+        if (a.chosen_index === -2) continue; // pass joker: already scored
+        const isCorrect = g.verdicts.get(a.player_id) === true;
+        const streak = applyStreakBonus(state, a.player_id, isCorrect);
+        if (!isCorrect) {
+          io.to(`player:${a.player_id}`).emit('player:answer-graded', {
+            isCorrect: false,
+            score: 0,
+            streak: streak.newStreak,
+          });
+          continue;
+        }
+        const score =
+          q.base_score +
+          computeSpeedBonus(
+            correctCount,
+            totalPlayers,
+            config.speedBonusMax,
+            config.speedBonusMin,
+          ) +
+          streak.bonus;
+        correctCount++;
+        io.to(`player:${a.player_id}`).emit('player:answer-graded', {
+          isCorrect: true,
+          score,
+          streak: streak.newStreak,
+        });
+        await db.run(
+          'UPDATE answers SET is_correct = 1, score = ? WHERE session_id = ? AND question_id = ? AND player_id = ?',
+          score,
+          state.sessionId,
+          q.id,
+          a.player_id,
+        );
+        if (score > 0) {
+          await db.run(
+            'UPDATE players SET total_score = total_score + ? WHERE id = ?',
+            score,
+            a.player_id,
+          );
+        }
+      }
+      state.correctAnswerCount.set(q.id, correctCount);
+      state.grading = null;
+      showResults(io, state, q.id, true);
+    });
+
     // ─── Player: lobby emoji reaction ───────────────────────────────────────────
     socket.on('player:reaction', (data: { sessionId: number; playerId: number; emoji: string }) => {
       const state = getStateBySessionId(data.sessionId);
@@ -1191,6 +1292,47 @@ async function recordAnswer(opts: {
     }
     showResults(io, state, questionId);
   }
+}
+
+/** Host-only list of every player's open answer, with the verdicts so far. */
+async function emitGrading(io: SocketServer, state: ActiveSession): Promise<void> {
+  const g = state.grading;
+  const q = g && state.questions.find((x) => x.id === g.questionId);
+  if (!g || !q || !state.adminSocketId) return;
+  const [players, answers] = await Promise.all([
+    getRankedPlayers(state.sessionId),
+    db.all<Array<{ player_id: number; chosen_index: number; chosen_text: string | null }>>(
+      'SELECT player_id, chosen_index, chosen_text FROM answers WHERE session_id = ? AND question_id = ?',
+      state.sessionId,
+      q.id,
+    ),
+  ]);
+  const byPlayer = new Map(answers.map((a) => [a.player_id, a]));
+  io.to(state.adminSocketId).emit('game:grading', {
+    questionId: q.id,
+    text: q.text,
+    correctAnswer: q.correct_answer?.trim() || null,
+    entries: players.map((p) => {
+      const a = byPlayer.get(p.id);
+      return {
+        playerId: p.id,
+        username: p.username,
+        avatar: state.playerAvatars.get(p.id) ?? p.avatar ?? undefined,
+        answer: a?.chosen_text ?? null,
+        skipped: a?.chosen_index === -2,
+        verdict: g.verdicts.get(p.id) ?? null,
+      };
+    }),
+  });
+}
+
+/** Open question with manual check: players wait while the host marks each answer. */
+function startGrading(io: SocketServer, state: ActiveSession, q: DbQuestion): void {
+  if (state.grading?.questionId === q.id) return;
+  state.grading = { questionId: q.id, verdicts: new Map(), finishing: false };
+  state.questionPhase = 'grading';
+  io.to(`session:${state.sessionId}`).emit('game:grading-wait', { questionId: q.id });
+  void emitGrading(io, state);
 }
 
 /** Tell the host how many presentation screens are connected to the game. */
@@ -1377,6 +1519,11 @@ async function emitReconnectGameState(
     jokersUsed: myJokersUsed,
   });
 
+  if (state.questionPhase === 'grading') {
+    socket.emit('game:grading-wait', { questionId: state.grading?.questionId });
+    return;
+  }
+
   if (state.questionPhase === 'results' && state.lastResultsPayload) {
     restoreResultsPhase(socket, state, locale);
     return;
@@ -1443,6 +1590,7 @@ function sendQuestion(io: SocketServer, state: ActiveSession, index: number): vo
   // Reset per-question per-player 50/50 state
   state.playerFiftyFiftyIndices = new Map();
   state.handRaise = null;
+  state.grading = null;
 
   const q = state.questions[index];
   state.currentQuestionIndex = index;
@@ -1646,9 +1794,22 @@ async function restoreSlide(
   return true;
 }
 
-function showResults(io: SocketServer, state: ActiveSession, questionId: number): void {
+/**
+ * `graded` is set once the host finished a manual check; without it, an open_text
+ * question with manual check goes to the grading step instead of the results.
+ */
+function showResults(
+  io: SocketServer,
+  state: ActiveSession,
+  questionId: number,
+  graded = false,
+): void {
   const q = state.questions.find((x) => x.id === questionId);
   if (!q) return;
+  if (!graded && q.question_type === 'open_text' && q.manual_check === 1) {
+    startGrading(io, state, q);
+    return;
+  }
 
   Promise.all([
     getRankedPlayers(state.sessionId),

@@ -21,13 +21,22 @@ import type {
 import { AnsweredScreen } from './components/AnsweredScreen';
 import { CountdownScreen } from './components/CountdownScreen';
 import { EndedScreen } from './components/EndedScreen';
+import { GradingWaitScreen } from './components/GradingWaitScreen';
 import { PodiumScreen } from './components/PodiumScreen';
 import { QuestionScreen } from './components/QuestionScreen';
 import { ResultsScreen } from './components/ResultsScreen';
 import { WaitingScreen } from './components/WaitingScreen';
 
 type Phase =
-  'waiting' | 'countdown' | 'question' | 'answered' | 'results' | 'slide' | 'podium' | 'ended';
+  | 'waiting'
+  | 'countdown'
+  | 'question'
+  | 'answered'
+  | 'grading'
+  | 'results'
+  | 'slide'
+  | 'podium'
+  | 'ended';
 
 export default function Game() {
   const { sessionId } = useParams<{ sessionId: string }>();
@@ -156,6 +165,18 @@ export default function Game() {
       setPhase('answered');
       questionTimer.stop();
     },
+  );
+
+  // Open question checked by hand: wait for the host, then learn the verdict.
+  useSocketEvent<unknown>('game:grading-wait', () => {
+    setReconnecting(false);
+    setPhase('grading');
+    questionTimer.stop();
+  });
+
+  useSocketEvent<{ isCorrect: boolean; score: number; streak?: number }>(
+    'player:answer-graded',
+    (data) => setAnswerResult(data),
   );
 
   useSocketEvent<QuestionResults>('game:question-results', (data) => {
@@ -382,6 +403,8 @@ export default function Game() {
           totalPlayers={totalPlayers}
         />
       );
+
+    if (phase === 'grading') return <GradingWaitScreen />;
 
     if (phase === 'results' && results)
       return (

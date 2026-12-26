@@ -7,6 +7,8 @@ import { QuestionMedia } from '@/components/QuestionMedia';
 import { RichTextEditor } from '@/components/RichTextEditor';
 import { TagInput } from '@/components/TagInput';
 import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import { hasQuestionImage, isSlideType } from '@/helpers';
 import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
@@ -152,6 +154,27 @@ export function PropertiesPanel({ q, ops, onChange }: Props) {
             value={q.wrongOthersScore ?? 0}
             onValueChange={(value) => onChange('wrongOthersScore', value > 0 ? value : undefined)}
           />
+        </section>
+      )}
+
+      {type === 'open_text' && (
+        <section>
+          <SectionTitle icon={ListChecks}>{t('Answer checking')}</SectionTitle>
+          <div className="flex items-center justify-between gap-3">
+            <Label htmlFor="manual-check" className="text-[0.85rem] font-semibold">
+              {t('Check answer manually')}
+            </Label>
+            <Switch
+              id="manual-check"
+              checked={q.manualCheck === true}
+              onCheckedChange={(on) => onChange('manualCheck', on ? true : undefined)}
+            />
+          </div>
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            {q.manualCheck
+              ? t('After the question the host marks every answer right or wrong.')
+              : t('Answers are checked automatically against the correct answer.')}
+          </p>
         </section>
       )}
 

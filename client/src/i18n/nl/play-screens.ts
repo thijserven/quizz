@@ -33,6 +33,7 @@ export default {
   'Q{n}/{total}': 'V{n}/{total}',
   'Question {n} of {total}': 'Vraag {n} van {total}',
   'Question Skipped': 'Vraag overgeslagen',
+  'The host is checking the answers…': 'De host controleert de antwoorden…',
   'Range: {min} – {max}': 'Bereik: {min} – {max}',
   'React with {emoji}': 'Reageer met {emoji}',
   'Reorder — drag or use arrow keys': 'Herordenen — sleep of gebruik de pijltjestoetsen',

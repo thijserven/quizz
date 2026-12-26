@@ -73,6 +73,7 @@ export interface Question {
   explanation_media_type?: 'audio' | 'video';
   wrong_others_score?: number | null;
   ordering_partial_credit?: number | null;
+  manual_check?: number | null;
   range_min?: number;
   range_max?: number;
   question_type: QuestionType;
@@ -227,6 +228,22 @@ export interface QuestionResults {
   autoAdvanceSec: number;
 }
 
+/** Host-only list of open answers to mark right or wrong (manual check). */
+export interface GradingPayload {
+  questionId: number;
+  text: string;
+  correctAnswer: string | null;
+  entries: Array<{
+    playerId: number;
+    username: string;
+    avatar?: string;
+    answer: string | null;
+    /** Player used the pass joker instead of answering. */
+    skipped: boolean;
+    verdict: boolean | null;
+  }>;
+}
+
 /** Host-only answer for the live question (presentation mode). */
 export type AnswerKey = Pick<
   QuestionResults,
@@ -319,6 +336,8 @@ export interface ImportQuestion {
   wrongOthersScore?: number;
   /** ordering: false = points only for the full correct order; unset/true = points per item in its right place. */
   orderingPartialCredit?: boolean;
+  /** open_text: the host marks each answer right/wrong by hand. */
+  manualCheck?: boolean;
 }
 
 export interface ImportPayload {

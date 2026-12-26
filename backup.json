@@ -21,7 +21,7 @@
       "baseScore": 500,
       "timeSec": 20,
       "imageUrl": "/media/rules.jpg",
-      "explanation": "<ol><li><p>Telefoons mogen alleen gebruikt worden om antwoorden op de vragen in te vullen.</p></li><li><p>Bij een goed gegeven antwoord word in de basis 500 punten verdient</p></li><li><p>Hoe sneller je antwoordt hoe meer bonus punten er verdient worden.</p></li></ol><p></p>",
+      "explanation": "<ol><li><p>Telefoons mogen alleen gebruikt worden om antwoorden op de vragen in te vullen.</p></li><li><p>Hoe sneller je antwoordt hoe meer bonus punten er verdient worden.</p></li><li><p>Bij vraagtypes wat geen multiple-choice zijn vergeet niet op het einde op de knop: <strong><u>INDIENEN</u></strong> te klikken om je antwoord vast te zetten.</p></li></ol><p></p>",
       "questionType": "title_slide"
     },
     {
@@ -163,14 +163,6 @@
       "questionType": "multiple_choice"
     },
     {
-      "text": "Current standings",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "questionType": "standings_slide"
-    },
-    {
       "text": "🗺️ Waar op de kaart? 🌎",
       "options": [],
       "correctIndex": 0,
@@ -249,14 +241,6 @@
         "lat": -33.85713023215893,
         "lng": 151.21515512466434
       }
-    },
-    {
-      "text": "Current standings",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "questionType": "standings_slide"
     },
     {
       "text": "🙋🏻 Dit weet mijn teammate 🙋🏻‍♀️",
@@ -379,14 +363,6 @@
       "wrongOthersScore": 200
     },
     {
-      "text": "Huidige ranglijst",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "questionType": "standings_slide"
-    },
-    {
       "text": "📅 2026 op een rij 📅",
       "options": [],
       "correctIndex": 0,
@@ -405,132 +381,6 @@
       "imageUrl": "/media/2026_recap.png",
       "explanation": "<ul><li><p><strong>B – Arrestatie van Nicolás Maduro:</strong> Nicolás Maduro en zijn vrouw Cilia Flores worden bij een Amerikaanse actie in Caracas gevangengenomen (voorgeleiding in New York volgde op 5 januari 2026) — <strong>3 januari 2026</strong>.</p></li><li><p><strong>J – Ontdekking bij CERN:</strong> De LHCb-samenwerking bij CERN publiceert op deze datum de ontdekking van een nieuw protonachtig deeltje — <strong>17 maart 2026</strong>.</p></li><li><p><strong>F – Lancering van Artemis II:</strong> NASA lanceert de bemande Artemis II-missie rond de maan vanaf het Kennedy Space Center (maanpassage op 6 april, landing in de Stille Oceaan op 11 april 2026) — <strong>1 april 2026</strong>.</p></li><li><p><strong>G – Parlementsverkiezingen in Hongarije:</strong> Péter Magyar boekt met de Tisza-partij een historische verkiezingsoverwinning — <strong>12 april 2026</strong>.</p></li><li><p><strong>E – Finale WK Voetbal 2026:</strong> Spanje wint de WK-finale in New York/New Jersey met 1–0 na verlenging van Argentinië — <strong>19 juli 2026</strong>.</p></li><li><p><strong>C – Totale zonsverduistering:</strong> Zonsverduistering met totaliteit in onder meer delen van Spanje, IJsland, Groenland en Rusland — <strong>12 augustus 2026</strong>.</p></li><li><p><strong>H – Grote landelijke protesten in Frankrijk:</strong> Landelijke demonstraties en onlusten escaleerden op deze dag (na eerdere acties op 6 oktober en gevolgd door verdere actiedagen in oktober) — <strong>17 oktober 2026</strong>.</p></li><li><p><strong>I – Kimi Antonelli wereldkampioen Formule 1:</strong> Kimi Antonelli stelt tijdens de Grand Prix van Mexico-Stad zijn wereldtitel veilig als jongste F1-kampioen ooit (en krijgt de trofee op 12 december 2026 tijdens het FIA-gala in Shanghai) — <strong>1 november 2026</strong>.</p></li><li><p><strong>A – Wereldwijde release van <em>Grand Theft Auto VI</em>:</strong> Rockstar Games brengt <em>GTA VI</em> uit — <strong>19 november 2026</strong>.</p></li><li><p><strong>D – <em>Avengers: Doomsday</em>:</strong> De film beleeft zijn wereldpremière in Los Angeles, gevolgd door de bioscooprelease in onder meer Nederland op 16 december 2026 en in de Verenigde Staten op 18 december 2026 — <strong>14 december 2026</strong>.</p></li></ul><p></p>",
       "questionType": "ordering"
-    },
-    {
-      "text": "Huidige ranglijst",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "questionType": "standings_slide"
-    },
-    {
-      "text": "🎤 Kerstmis Karaoke 🎵",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "imageUrl": "/media/photo-grandpa-grey-beard-hold-600nw-1847878891.jpg",
-      "explanation": "<ul><li><p>Per vraag speelt een liedje af.</p></li><li><p>Dit liedje stopt op een onbekend moment met afspelen.</p></li><li><p>Ga verder waar de video word onderbroken.</p></li><li><p>De rest van de teams bepaald door te stemmen of de songteksten goed genoeg zijn gezongen.</p></li><li><p>Als de meerderheid vind dat het lied goed genoeg zijn gezongen krijgt het uitvoerende team <strong><u>500 punten.</u></strong></p></li><li><p>Het gaat om de <strong><u>correctheid van de songtekst</u></strong>, niet om of je mooi kan zingen of niet 😉</p></li></ul><p></p>",
-      "questionType": "title_slide"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=aAkMkVFwAoo",
-      "mediaType": "video"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=b7k0a5hYnSI",
-      "mediaType": "video"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=Ddo1QrywHIs",
-      "mediaType": "video"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=O0SEhQgAnds",
-      "mediaType": "video"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=SuE3tQNUtXs",
-      "mediaType": "video"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=BwX8OS4cegU",
-      "mediaType": "video"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=nBmhCIW7KCA",
-      "mediaType": "video"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=J9abt3xpdDU",
-      "mediaType": "video"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=5pij8Oc9l4M",
-      "mediaType": "video"
-    },
-    {
-      "text": "Ga verder waar het liedje stopt",
-      "options": ["👍", "👎"],
-      "correctIndex": 0,
-      "baseScore": 0,
-      "timeSec": 600,
-      "questionType": "poll",
-      "mediaUrl": "https://www.youtube.com/watch?v=bG9z-atG7gc",
-      "mediaType": "video"
-    },
-    {
-      "text": "Huidige ranglijst",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "questionType": "standings_slide"
     },
     {
       "text": "✅ Waar of niet waar? ❌",
@@ -644,14 +494,6 @@
       "explanation": "<p>Deze traditie heet: <strong>Krampus</strong>, Krampus is een duistere folklorefiguur uit de Alpenlanden (vooral Oostenrijk, Zuid-Tirol en delen van Beieren) die rond de adventstijd opduikt als het tegenwicht van Sint-Nicolaas. Waar de goedheiligman cadeaus uitdeelt aan brave kinderen, draait het bij Krampus om tuchtiging en het afschrikken van kattenkwaad.</p>",
       "explanationImageUrl": "/media/krompus.jpg",
       "questionType": "true_false"
-    },
-    {
-      "text": "Huidige ranglijst",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "questionType": "standings_slide"
     },
     {
       "text": "🥇 De Top 5 van 2026 🥇",
@@ -808,14 +650,6 @@
       "questionType": "ordering"
     },
     {
-      "text": "Huidige ranglijst",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "questionType": "standings_slide"
-    },
-    {
       "text": "🍿 Raad de scène 🎥",
       "options": [],
       "correctIndex": 0,
@@ -928,13 +762,174 @@
       "correctAnswer": "Ebenezer"
     },
     {
-      "text": "Huidige ranglijst",
+      "text": "🎶 Vertaal het liedje 💬",
       "options": [],
       "correctIndex": 0,
       "baseScore": 500,
       "timeSec": 20,
-      "questionType": "standings_slide",
-      "matches": ["", "", "", ""]
+      "imageUrl": "/media/elfsing.avif",
+      "explanation": "<ul><li><p>Jullie zien dadelijk een stukje van de songteksten van bekende nummers vertaald naar een andere taal dan het origineel.</p></li><li><p>Raad de artiest en de titel van het lied.</p></li><li><p>Per vraag zijn er <strong><u>500 punten voor de juiste titel</u></strong>.</p></li></ul><p></p>",
+      "questionType": "title_slide"
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nHet is die door de middernachtzon\nGekuste huid onder de ronde hemel \nZo, liggend op jouw borst\nHoud me vast, alsof ik de steentjes in je hand ben\nInitialen in het zand, ja\nDe zomer is nog niet voorbij\nNaakt zwemmen, met je hart wijd open\nDat is nu mijn favoriete moment\nWe hoeven het aan niemand te vertellen\nEen eindeloze middernachtzon\nEindeloze middernachtzon\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>Mignight Sun</u></strong> - Zara Larsson</p>",
+      "explanationMediaUrl": "https://youtu.be/uvY8fdgezLQ?si=hnduN02OMz7DfiYt&t=11",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "midnight sun",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nJe mag dansen, je mag swingen\nJe beleeft de tijd van je leven\nOoh, kijk dat meisje, zie haar daar staan\nHelemaal opgaand in de dansende koningin\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>Dancing Queen</u></strong> - ABBA</p>",
+      "explanationMediaUrl": "https://youtu.be/xFrGuyw1V8s?si=cvIE44mxnoRWebqR&t=18",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Dancing Queen",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nDo you have a moment for me?\nMake some time for me free\nEvery hour of the day\nI keep thinking of your smile\nOnly you make me happy\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>Heb Je Even Voor Mij</u></strong> - Frans Bauer</p>",
+      "explanationMediaUrl": "https://youtu.be/xR-hWde2YsY?si=U_1YfSWHCzAY7FD9&t=60",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Heb Je Even Voor Mij",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nOh, ik wil met iemand dansen\nIk wil de hitte voelen met iemand\nJa, ik wil met iemand dansen\nMet iemand die van me houdt\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>I Wanna Dance With Somebody</u></strong> - Whitney Houston</p>",
+      "explanationMediaUrl": "https://youtu.be/eH3giaIzONA?si=d3BXK5K5BLUmR3tq&t=86",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "I Wanna Dance With Somebody",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nOh, schat, geef me nog één kans (om je te laten zien dat ik van je houd)\nWil je me alsjeblieft weer in je hart toelaten?\nOh, lieverd, ik was blind toen ik je liet gaan (je liet gaan, schat)\nMaar nu ik je in zijn armen zie (wil ik je terug)\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>I Want You Back</u></strong> - Jackson 5</p>",
+      "explanationMediaUrl": "https://youtu.be/Lrb3bnlZPyk?si=eICZFsS6oCn_nq_x&t=49",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "I Want You Back",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nYou ask if I’d like a cigarette\nIt’s two in the morning; we’re lying on the bed\nIn a hotel in a city where no one can hear us\nWhere no one knows us and no one disturbs us\nOn the floor lies an empty bottle of wine\nAnd articles of clothing that could be yours or mine\nA dim, soft light, the radio playing low\nAnd this night has everything I could ever ask for in a night\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>Het Is Een Nacht</u></strong> - Guus Meeuwis</p>",
+      "explanationMediaUrl": "https://youtu.be/eIX2SZW4Ih8?si=iS9-TabDvfoF47Eu&t=16",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Het Is Een Nacht",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nYes, if I could go back in time, I’d do it with you\nI haven’t seen you in so long—how have you been?\nYou haven’t changed a bit\nOh, it feels familiar right away\nIf I could go back in time, I’d do it with you\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>Terug In De Tijd</u></strong> - Roel Erven</p>",
+      "explanationMediaUrl": "https://youtu.be/ERSCR2cuqAU?si=TxvNy4LyiHSZqiH0&t=33",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Terug In De Tijd",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nDo you have some time for me?\nThen I’ll sing a song for you\nAbout 99 balloons\nOn their way toward the horizon\nAre you perhaps thinking of me right now?\nThen I’ll sing a song for you\nAbout 99 balloons\nAnd how something like this can come from something like that\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>99 Luftballons</u></strong> - NENA</p>",
+      "explanationMediaUrl": "https://youtu.be/Fpu5a0Bl8eY?si=hC9OrquHf4swd635",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "99 Luftballons",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nBreathless through the night\nFeel what love does to us\nBreathless, steady-headed\nA grand spectacle for the two of us (wooh)\nToday we are eternal, a thousand feelings of joy\nEverything I am, I share with you\nWe are inseparable, immortal in a way\nCome, take my hand and walk with me\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>Atemlos durch die Nacht</u></strong> - Helene Fischer</p>",
+      "explanationMediaUrl": "https://youtu.be/haECT-SerHk?si=GQw063pbpv5pq6_V&t=129",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Atemlos durch die Nacht",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
+    },
+    {
+      "text": "Welk liedje is dit?\n```\nWaar is je vader?\nZeg eens, waar is je vader?\nZonder dat hij ook maar een woord hoeft te zeggen\nWeet hij wat er mis is\nAch, lieve vader\nZeg eens, waar houd je je schuil?\nIk heb vast wel\nMijn vingers wel duizend keer geteld, hé\n\nWaar ben je, pap – waar ben je?\nWaar ben je, pap – waar ben je?\nWaar ben je, pap – waar ben je?\nWaar ben je, waar ben je, waar – pap – waar ben je?\n```",
+      "options": [],
+      "correctIndex": 0,
+      "baseScore": 500,
+      "timeSec": 60,
+      "explanation": "<p><strong><u>Papaoutai </u></strong>- Stromae</p>",
+      "explanationMediaUrl": "https://youtu.be/oiKj0Z_Xnjc?si=37v1W8eMjTkxKTVh&t=31",
+      "explanationMediaType": "video",
+      "questionType": "open_text",
+      "correctAnswer": "Papaoutai",
+      "blanks": [
+        ["Midnight Sun", "midnight sun"],
+        ["Zara Larsson", "zara larsson"]
+      ]
     },
     {
       "text": "🔗 Maak de matches 🔗",
@@ -1087,184 +1082,6 @@
         "Calvin Broadus",
         "Norma Jeane Mortenson",
         "Alecia Beth Moore"
-      ]
-    },
-    {
-      "text": "Huidige ranglijst",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "questionType": "standings_slide"
-    },
-    {
-      "text": "🎶 Vertaal het liedje 💬",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 20,
-      "imageUrl": "/media/elfsing.avif",
-      "explanation": "<ul><li><p>Jullie zien dadelijk een stukje van de songteksten van bekende nummers vertaald naar een andere taal dan het origineel.</p></li><li><p>Raad de artiest en de titel van het lied.</p></li><li><p>Per vraag zijn er <strong><u>500 punten voor de juiste titel</u></strong>.</p></li></ul><p></p>",
-      "questionType": "title_slide"
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nHet is die door de middernachtzon\nGekuste huid onder de ronde hemel \nZo, liggend op jouw borst\nHoud me vast, alsof ik de steentjes in je hand ben\nInitialen in het zand, ja\nDe zomer is nog niet voorbij\nNaakt zwemmen, met je hart wijd open\nDat is nu mijn favoriete moment\nWe hoeven het aan niemand te vertellen\nEen eindeloze middernachtzon\nEindeloze middernachtzon\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>Mignight Sun</u></strong> - Zara Larsson</p>",
-      "explanationMediaUrl": "https://youtu.be/uvY8fdgezLQ?si=hnduN02OMz7DfiYt&t=11",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "midnight sun",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
-      ]
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nJe mag dansen, je mag swingen\nJe beleeft de tijd van je leven\nOoh, kijk dat meisje, zie haar daar staan\nHelemaal opgaand in de dansende koningin\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>Dancing Queen</u></strong> - ABBA</p>",
-      "explanationMediaUrl": "https://youtu.be/xFrGuyw1V8s?si=cvIE44mxnoRWebqR&t=18",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "Dancing Queen",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
-      ]
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nDo you have a moment for me?\nMake some time for me free\nEvery hour of the day\nI keep thinking of your smile\nOnly you make me happy\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>Heb Je Even Voor Mij</u></strong> - Frans Bauer</p>",
-      "explanationMediaUrl": "https://youtu.be/xR-hWde2YsY?si=U_1YfSWHCzAY7FD9&t=60",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "Heb Je Even Voor Mij",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
-      ]
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nOh, ik wil met iemand dansen\nIk wil de hitte voelen met iemand\nJa, ik wil met iemand dansen\nMet iemand die van me houdt\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>I Wanna Dance With Somebody</u></strong> - Whitney Houston</p>",
-      "explanationMediaUrl": "https://youtu.be/eH3giaIzONA?si=d3BXK5K5BLUmR3tq&t=86",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "I Wanna Dance With Somebody",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
-      ]
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nOh, schat, geef me nog één kans (om je te laten zien dat ik van je houd)\nWil je me alsjeblieft weer in je hart toelaten?\nOh, lieverd, ik was blind toen ik je liet gaan (je liet gaan, schat)\nMaar nu ik je in zijn armen zie (wil ik je terug)\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>I Want You Back</u></strong> - Jackson 5</p>",
-      "explanationMediaUrl": "https://youtu.be/Lrb3bnlZPyk?si=eICZFsS6oCn_nq_x&t=49",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "I Want You Back",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
-      ]
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nYou ask if I’d like a cigarette\nIt’s two in the morning; we’re lying on the bed\nIn a hotel in a city where no one can hear us\nWhere no one knows us and no one disturbs us\nOn the floor lies an empty bottle of wine\nAnd articles of clothing that could be yours or mine\nA dim, soft light, the radio playing low\nAnd this night has everything I could ever ask for in a night\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>Het Is Een Nacht</u></strong> - Guus Meeuwis</p>",
-      "explanationMediaUrl": "https://youtu.be/eIX2SZW4Ih8?si=iS9-TabDvfoF47Eu&t=16",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "Het Is Een Nacht",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
-      ]
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nYes, if I could go back in time, I’d do it with you\nI haven’t seen you in so long—how have you been?\nYou haven’t changed a bit\nOh, it feels familiar right away\nIf I could go back in time, I’d do it with you\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>Terug In De Tijd</u></strong> - Roel Erven</p>",
-      "explanationMediaUrl": "https://youtu.be/ERSCR2cuqAU?si=TxvNy4LyiHSZqiH0&t=33",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "Terug In De Tijd",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
-      ]
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nDo you have some time for me?\nThen I’ll sing a song for you\nAbout 99 balloons\nOn their way toward the horizon\nAre you perhaps thinking of me right now?\nThen I’ll sing a song for you\nAbout 99 balloons\nAnd how something like this can come from something like that\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>99 Luftballons</u></strong> - NENA</p>",
-      "explanationMediaUrl": "https://youtu.be/Fpu5a0Bl8eY?si=hC9OrquHf4swd635",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "99 Luftballons",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
-      ]
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nBreathless through the night\nFeel what love does to us\nBreathless, steady-headed\nA grand spectacle for the two of us (wooh)\nToday we are eternal, a thousand feelings of joy\nEverything I am, I share with you\nWe are inseparable, immortal in a way\nCome, take my hand and walk with me\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>Atemlos durch die Nacht</u></strong> - Helene Fischer</p>",
-      "explanationMediaUrl": "https://youtu.be/haECT-SerHk?si=GQw063pbpv5pq6_V&t=129",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "Atemlos durch die Nacht",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
-      ]
-    },
-    {
-      "text": "Welk liedje is dit?\n```\nWaar is je vader?\nZeg eens, waar is je vader?\nZonder dat hij ook maar een woord hoeft te zeggen\nWeet hij wat er mis is\nAch, lieve vader\nZeg eens, waar houd je je schuil?\nIk heb vast wel\nMijn vingers wel duizend keer geteld, hé\n\nWaar ben je, pap – waar ben je?\nWaar ben je, pap – waar ben je?\nWaar ben je, pap – waar ben je?\nWaar ben je, waar ben je, waar – pap – waar ben je?\n```",
-      "options": [],
-      "correctIndex": 0,
-      "baseScore": 500,
-      "timeSec": 30,
-      "explanation": "<p><strong><u>Papaoutai </u></strong>- Stromae</p>",
-      "explanationMediaUrl": "https://youtu.be/oiKj0Z_Xnjc?si=37v1W8eMjTkxKTVh&t=31",
-      "explanationMediaType": "video",
-      "questionType": "open_text",
-      "correctAnswer": "Papaoutai",
-      "blanks": [
-        ["Midnight Sun", "midnight sun"],
-        ["Zara Larsson", "zara larsson"]
       ]
     }
   ]

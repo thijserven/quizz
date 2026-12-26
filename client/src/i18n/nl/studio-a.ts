@@ -66,6 +66,7 @@ export default {
   True: 'Waar',
   False: 'Niet waar',
   'Correct Answer *': 'Juist antwoord *',
+  'Correct Answer (shown to the host)': 'Juist antwoord (zichtbaar voor de host)',
   'e.g. Paris (case-insensitive)': 'bijv. Parijs (hoofdletterongevoelig)',
   'Range Min *': 'Bereik min *',
   'Range Max *': 'Bereik max *',

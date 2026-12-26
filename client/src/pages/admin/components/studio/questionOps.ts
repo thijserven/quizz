@@ -91,6 +91,7 @@ export function questionOps(q: ImportQuestion, onChange: ChangeFn) {
     if (t === type) return;
     onChange('questionType', t);
     if (t !== 'ordering') onChange('orderingPartialCredit', undefined);
+    if (t !== 'open_text') onChange('manualCheck', undefined);
     if (isSlideType(t)) {
       onChange('options', []);
       onChange('correctIndex', 0);

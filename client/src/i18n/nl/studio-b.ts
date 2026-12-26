@@ -24,6 +24,12 @@ export default {
   'Base score': 'Basisscore',
   'Points for others if wrong': 'Punten voor anderen bij fout antwoord',
   'Every other player gets (0 = nobody)': 'Elke andere speler krijgt (0 = niemand)',
+  'Answer checking': 'Antwoord controleren',
+  'Check answer manually': 'Antwoord handmatig controleren',
+  'After the question the host marks every answer right or wrong.':
+    'Na de vraag markeert de host elk antwoord als goed of fout.',
+  'Answers are checked automatically against the correct answer.':
+    'Antwoorden worden automatisch vergeleken met het juiste antwoord.',
   'Ordering scoring': 'Score bij ordenen',
   'Per item': 'Per item',
   'Full order only': 'Alleen volledige volgorde',

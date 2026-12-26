@@ -131,7 +131,7 @@ export function QuestionCanvas({ q, ops, onChange }: Props) {
 
       {type === 'open_text' && (
         <Input
-          label={t('Correct Answer *')}
+          label={q.manualCheck ? t('Correct Answer (shown to the host)') : t('Correct Answer *')}
           value={q.correctAnswer ?? ''}
           onChange={(e) => onChange('correctAnswer', e.target.value)}
           placeholder={t('e.g. Paris (case-insensitive)')}

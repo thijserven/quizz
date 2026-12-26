@@ -101,6 +101,8 @@ export interface QuizQuestion {
   wrongOthersScore?: number;
   /** ordering: false = points only for the full correct order; unset/true = points per item in its right place. */
   orderingPartialCredit?: boolean;
+  /** open_text: the host marks each answer right/wrong instead of auto-grading. */
+  manualCheck?: boolean;
 }
 
 export interface QuizImportPayload {
@@ -189,6 +191,7 @@ export interface DbQuestion {
   tags: string | null; // JSON string[] of free-form labels
   wrong_others_score: number | null; // hand_raise only
   ordering_partial_credit: number | null; // ordering only; null/1 = per-item credit, 0 = full order only
+  manual_check: number | null; // open_text only; 1 = host grades answers by hand
 }
 
 export interface DbSession {

@@ -20,6 +20,7 @@ import type {
   FinalLeaderboardEntry,
   GameEndedPayload,
   GameSettings,
+  GradingPayload,
   HandRaiseState,
   NextPreview,
   PlayerInfo,
@@ -37,6 +38,7 @@ import { GameLobby } from './components/GameLobby';
 import { GameQuestion } from './components/GameQuestion';
 import { GameResults } from './components/GameResults';
 import { GameSlide } from './components/GameSlide';
+import { GradingPanel } from './components/GradingPanel';
 import { PresentationActionBar, PresentationPanel } from './components/PresentationControls';
 import { RemovePointsModal } from './components/RemovePointsModal';
 
@@ -56,7 +58,7 @@ interface PlayerAnswer {
   isCorrect: boolean;
 }
 
-type Phase = 'lobby' | 'countdown' | 'question' | 'results' | 'slide' | 'ended';
+type Phase = 'lobby' | 'countdown' | 'question' | 'grading' | 'results' | 'slide' | 'ended';
 
 export default function GameControl() {
   const { sessionId } = useParams<{ sessionId: string }>();
@@ -80,6 +82,7 @@ export default function GameControl() {
   const [nextPreview, setNextPreview] = useState<NextPreview | null>(null);
   const [screenCount, setScreenCount] = useState(0);
   const [answerKey, setAnswerKey] = useState<AnswerKey | null>(null);
+  const [grading, setGrading] = useState<GradingPayload | null>(null);
 
   const questionTimer = useQuestionClock();
   const autoAdvanceTimer = useCountdown(0);
@@ -148,6 +151,13 @@ export default function GameControl() {
     setPhase('question');
     autoAdvanceTimer.stop();
     questionTimer.begin(data);
+  });
+
+  useSocketEvent<GradingPayload>('game:grading', (data) => {
+    setGrading(data);
+    setPhase('grading');
+    questionTimer.stop();
+    autoAdvanceTimer.stop();
   });
 
   useSocketEvent<SlidePayload>('game:slide', (data) => {
@@ -269,6 +279,24 @@ export default function GameControl() {
     socket.emit('admin:finish-question', { sessionId: Number(sessionId), token });
   }, [sessionId, token, socket]);
 
+  const gradeAnswer = useCallback(
+    (playerId: number, correct: boolean | null) => {
+      if (!grading) return;
+      socket.emit('admin:grade-answer', {
+        sessionId: Number(sessionId),
+        token,
+        questionId: grading.questionId,
+        playerId,
+        correct,
+      });
+    },
+    [sessionId, token, socket, grading],
+  );
+
+  const finishGrading = useCallback(() => {
+    socket.emit('admin:grading-finish', { sessionId: Number(sessionId), token });
+  }, [sessionId, token, socket]);
+
   const judgeHandRaise = useCallback(
     (correct: boolean) => {
       socket.emit('admin:hand-raise-judge', { sessionId: Number(sessionId), token, correct });
@@ -381,6 +409,14 @@ export default function GameControl() {
             <AnswerKeyPanel key={question.questionId} answerKey={answerKey} />
           )}
         </GameQuestion>
+      )}
+      {phase === 'grading' && grading && (
+        <GradingPanel
+          grading={grading}
+          onGrade={gradeAnswer}
+          onFinish={finishGrading}
+          onEndGame={endGame}
+        />
       )}
       {phase === 'results' && results && (
         <GameResults

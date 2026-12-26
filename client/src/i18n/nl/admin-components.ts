@@ -16,6 +16,9 @@ export default {
   False: 'Niet waar',
   'Hide answer': 'Antwoord verbergen',
   'Show answer': 'Antwoord tonen',
+  // GradingPanel
+  'Check answers': 'Antwoorden controleren',
+  'Show results': 'Resultaten tonen',
   // GameEnded
   'Final Podium': 'Eindpodium',
   'Final Leaderboard': 'Eindranglijst',

@@ -41,6 +41,7 @@ export function createActiveSession(
     lastQuestionPayload: null,
     lastResultsPayload: null,
     handRaise: null,
+    grading: null,
     gameSettings: defaultGameSettings(),
     playerJokersUsed: new Map(),
     playerFiftyFiftyIndices: new Map(),
@@ -64,6 +65,14 @@ export interface HandRaiseState {
   endsAt: number | null;
   /** Host's verdict, set when phase is resolved. */
   outcome: 'correct' | 'wrong' | null;
+}
+
+/** Host's manual check of an `open_text` question: verdicts are held here and applied on finish. */
+export interface GradingState {
+  questionId: number;
+  /** playerId → verdict; absent = not checked yet. */
+  verdicts: Map<number, boolean>;
+  finishing: boolean;
 }
 
 export interface ActiveSession {
@@ -100,7 +109,7 @@ export interface ActiveSession {
   resultsShownAt: number | null;
   status: 'waiting' | 'active' | 'finished';
   // Current phase within an active game
-  questionPhase: 'question' | 'results' | 'slide' | null;
+  questionPhase: 'question' | 'results' | 'slide' | 'grading' | null;
   // Last payloads for reconnecting players
   lastQuestionPayload: object | null;
   lastResultsPayload: object | null;
@@ -112,6 +121,8 @@ export interface ActiveSession {
   playerFiftyFiftyIndices: Map<number, number[]>;
   // Current hand_raise slide state, or null when the current row isn't one
   handRaise: HandRaiseState | null;
+  // Set while the host is checking open answers by hand; null otherwise
+  grading: GradingState | null;
   // Random seed mixed into the per-question answer-option shuffle (see shuffle.ts)
   answerSeed: number;
 }
