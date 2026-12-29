@@ -758,8 +758,8 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
             currentQ.base_score,
             correctCount,
             Math.max(state.playerSockets.size, 1),
-            config.speedBonusMax,
-            config.speedBonusMin,
+            speedBonusRange(state).max,
+            speedBonusRange(state).min,
           );
           isCorrect = scored.isCorrect;
           score = scored.score;
@@ -782,8 +782,8 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
             currentQ.base_score,
             correctCount,
             Math.max(state.playerSockets.size, 1),
-            config.speedBonusMax,
-            config.speedBonusMin,
+            speedBonusRange(state).max,
+            speedBonusRange(state).min,
           );
           isCorrect = scored.isCorrect;
           score = scored.score;
@@ -842,8 +842,8 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
             score += computeSpeedBonus(
               correctCount,
               Math.max(state.playerSockets.size, 1),
-              config.speedBonusMax,
-              config.speedBonusMin,
+              speedBonusRange(state).max,
+              speedBonusRange(state).min,
             );
             state.correctAnswerCount.set(questionId, correctCount + 1);
             score += streak.bonus;
@@ -884,8 +884,8 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
             score += computeSpeedBonus(
               correctCount,
               Math.max(state.playerSockets.size, 1),
-              config.speedBonusMax,
-              config.speedBonusMin,
+              speedBonusRange(state).max,
+              speedBonusRange(state).min,
             );
             state.correctAnswerCount.set(questionId, correctCount + 1);
             score += streak.bonus;
@@ -1137,8 +1137,8 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
           computeSpeedBonus(
             correctCount,
             totalPlayers,
-            config.speedBonusMax,
-            config.speedBonusMin,
+            speedBonusRange(state).max,
+            speedBonusRange(state).min,
           ) +
           streak.bonus;
         correctCount++;
@@ -1206,6 +1206,13 @@ export function setupSockets(httpServer: HttpServer): SocketServer {
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
+
+/** Speed bonus bounds for this game; 0/0 means no bonus when the host disabled it. */
+function speedBonusRange(state: ActiveSession): { max: number; min: number } {
+  return state.gameSettings.speedBonusEnabled === false
+    ? { max: 0, min: 0 }
+    : { max: config.speedBonusMax, min: config.speedBonusMin };
+}
 
 /**
  * Advance (or reset) the player's consecutive-correct streak and compute the

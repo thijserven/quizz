@@ -23,6 +23,7 @@ interface Props {
 export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
   const { t } = useI18n();
   const [baseScore, setBaseScore] = useState(config.defaultBaseScore);
+  const [speedEnabled, setSpeedEnabled] = useState(true);
   const [streakEnabled, setStreakEnabled] = useState(config.streakBonusEnabled);
   const [streakBase, setStreakBase] = useState(config.streakBonusBase);
   const [passEnabled, setPassEnabled] = useState(false);
@@ -32,6 +33,7 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
 
   const defaultSettings: GameSettings = {
     baseScore: config.defaultBaseScore,
+    speedBonusEnabled: true,
     streakBonusEnabled: config.streakBonusEnabled,
     streakBonusBase: config.streakBonusBase,
     jokersEnabled: { pass: false, fiftyFifty: false },
@@ -39,6 +41,7 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
 
   const currentSettings: GameSettings = {
     baseScore,
+    speedBonusEnabled: speedEnabled,
     streakBonusEnabled: streakEnabled,
     streakBonusBase: streakBase,
     jokersEnabled: { pass: passEnabled, fiftyFifty: fiftyFiftyEnabled },
@@ -100,6 +103,23 @@ export function PreGameSettingsModal({ config, onConfirm, onCancel }: Props) {
               onValueChange={setBaseScore}
               hint={t('Points awarded to each player when the Pass joker is used')}
             />
+
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id="speed-bonus-enabled"
+                className="mt-0.5"
+                checked={speedEnabled}
+                onCheckedChange={(v) => setSpeedEnabled(v === true)}
+              />
+              <div>
+                <Label htmlFor="speed-bonus-enabled" className="font-semibold">
+                  {t('Enable speed bonus')}
+                </Label>
+                <p className="text-sm text-muted-foreground">
+                  {t('Extra points for the fastest correct answers')}
+                </p>
+              </div>
+            </div>
 
             <div className="space-y-3">
               <div className="flex items-center gap-3">

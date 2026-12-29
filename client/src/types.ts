@@ -378,6 +378,7 @@ export interface QuizIntro {
 
 export interface GameSettings {
   baseScore?: number;
+  speedBonusEnabled?: boolean;
   streakBonusEnabled?: boolean;
   streakBonusBase?: number;
   showLeaderboardAfterQuestion?: boolean;

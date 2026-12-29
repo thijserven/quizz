@@ -61,6 +61,8 @@ export default {
   'Points awarded to each player when the Pass joker is used':
     'Punten voor elke speler wanneer de pas-joker wordt gebruikt',
   'Enable streak bonus': 'Reeksbonus inschakelen',
+  'Enable speed bonus': 'Snelheidsbonus inschakelen',
+  'Extra points for the fastest correct answers': 'Extra punten voor de snelste goede antwoorden',
   'Points per streak level above minimum': 'Punten per reeksniveau boven het minimum',
   Jokers: 'Jokers',
   'Activate jokers from the game control panel during gameplay. Each joker can be used once per game.':
